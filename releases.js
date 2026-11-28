@@ -1,8 +1,9 @@
 import { siteConfig } from './config.js?v=20261128-v0876';
 import { trackEvent } from './analytics.js';
-import { t } from './i18n.js?v=20261123-v0871';
+import { translate } from './i18n.js?v=20261128-heroes';
 
 const moduleRoot = new URL('./', import.meta.url);
+const t = phrase => translate(phrase, globalThis.document?.documentElement?.lang);
 const messages = Object.freeze({
   loading: 'Consultando as versões públicas disponíveis para Android…',
   unavailable: 'O APK será disponibilizado aqui quando houver uma versão pública válida no GitHub Releases.',

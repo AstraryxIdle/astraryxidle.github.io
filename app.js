@@ -1,4 +1,4 @@
-import { mountReleases } from './releases.js?v=20261128-v0876';
+import { mountReleases } from './releases.js?v=20261128-heroes';
 import { mountAnalytics, trackEvent } from './analytics.js';
 import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261128-heroes';
 mountLanguagePicker();

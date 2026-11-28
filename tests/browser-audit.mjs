@@ -101,10 +101,20 @@ try {
     check(before!==after,width+' lightbox next did not change image');
     await page.keyboard.press('Escape');
     check(!(await dialog.isVisible()),width+' lightbox did not close');
-    const morvann=page.locator('img[alt^="Morvann"]');
-    await morvann.scrollIntoViewIfNeeded();
-    await morvann.evaluate(img=>img.decode());
-    check(await morvann.evaluate(img=>img.naturalWidth>0),width+' Morvann image missing');
+    await page.locator('[data-hero-pick="morvann"]').click();
+    const profile=page.locator('[data-hero-profile]');
+    await page.locator('[data-hero-profile][data-active-hero="morvann"]').waitFor();
+    const sprite=profile.locator('[data-profile-sprite]');
+    check(await sprite.getAttribute('aria-label')==='Morvann · 0°',width+' missed front pose');
+    await profile.getByRole('button',{name:'Vista 180°'}).click();
+    check(await sprite.getAttribute('aria-label')==='Morvann · 180°',width+' missed rear pose');
+    const tabs=profile.getByRole('tab');
+    check(await tabs.count()===6,width+' expected six hero skills');
+    await tabs.first().press('End');
+    check(await tabs.last().getAttribute('aria-selected')==='true',width+' skill tabs did not respond to keyboard');
+    await page.locator('[data-hero-pick="mira"]').click();
+    await page.locator('[data-hero-profile][data-active-hero="mira"]').waitFor();
+    check(await profile.locator('[data-profile-skill-name]').innerText()==='Projétil Arcano',width+' wrong skill shown');
     if(width===390||width===1440) {
       await page.goto(base,{waitUntil:'networkidle'});
       const broken = await page.evaluate(async () => {
@@ -130,6 +140,7 @@ try {
       check((await page.locator('h1').innerText()).includes('Morgana'), 'v0.8.6.9 title missing');
       check((await page.locator('img[src="media/morgana-eclipse-promo.svg"]').count()) === 1,'Morgana promo missing');
       const gif = page.locator('img[src="media/morgana-eclipse.gif"]');
+      await gif.scrollIntoViewIfNeeded();
       await gif.evaluate(img => img.decode());
       check(await gif.evaluate(img => img.naturalWidth > 0),'Morgana GIF missing');
       check((await page.locator('a[href*="releases/tag/v0.8.6.9"]').count()) >= 1,'Morgana APK link missing');
