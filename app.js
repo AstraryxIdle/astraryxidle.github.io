@@ -1,6 +1,6 @@
-import { mountReleases } from './releases.js?v=20261128-heroes';
+import { mountReleases } from './releases.js?v=20261128-v0877';
 import { mountAnalytics, trackEvent } from './analytics.js';
-import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261128-heroes';
+import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261128-v0877';
 mountLanguagePicker();
 mountAnalytics();
 document.addEventListener('click', event => {
@@ -140,7 +140,7 @@ function mountCardFilter(groupSelector, buttonAttribute, itemSelector, itemAttri
   document.addEventListener('astraforge:languagechange', () => update(group.querySelector('button[aria-pressed="true"]')?.getAttribute(buttonAttribute) || 'todos'));
 }
 if (document.querySelector('[data-hero-profile]')) {
-  import('./hero-showcase.js?v=20261128-heroes');
+  import('./hero-showcase.js?v=20261128-v0877');
 } else {
   mountCardFilter('[data-hero-filter]', 'data-hero-role', '.character[data-hero-category]', 'data-hero-category', '[data-hero-count]', 'heróis');
 }

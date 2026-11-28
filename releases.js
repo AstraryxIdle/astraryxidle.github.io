@@ -1,6 +1,6 @@
-import { siteConfig } from './config.js?v=20261128-v0876';
+import { siteConfig } from './config.js?v=20261128-v0877';
 import { trackEvent } from './analytics.js';
-import { translate } from './i18n.js?v=20261128-heroes';
+import { translate } from './i18n.js?v=20261128-v0877';
 
 const moduleRoot = new URL('./', import.meta.url);
 const t = phrase => translate(phrase, globalThis.document?.documentElement?.lang);

@@ -23,14 +23,14 @@ test('visitor can reach APK early without losing release validation', () => {
   for (const hook of ['data-release-version','data-release-status','data-release-download','data-release-notes','data-release-action','data-release-size'])
     assert.ok(home.includes(hook), 'Missing release hook: ' + hook);
   assert.match(home,/releases\.js|app\.js/);
-  assert.ok(read('config.js').includes("previewVersion: '0.8.7.6'"));
+  assert.ok(read('config.js').includes("previewVersion: '0.8.7.7'"));
   assert.match(read('releases.js'),/selectPublicApkRelease/);
 });
 
 test('illustrated notes cover both APKs and use the current universal download', () => {
   assert.ok(home.includes('class="release-notes-feature"'));
   assert.ok(home.includes('aria-labelledby="release-notes-feature-title"'));
-  assert.ok(home.includes('href="updates/v0.8.7.6/index.html">Explorar todas as novidades'));
+  assert.ok(home.includes('href="updates/v0.8.7.7/index.html">Explorar todas as novidades'));
   assert.ok(home.includes('Astraryx Idle 0.8.7.6'));
   const current = read('updates/v0.8.7.6/index.html');
   assert.ok(current.includes('releases/download/v0.8.7.6/Astraryx-Idle-v0.8.7.6-universal.apk'));
@@ -129,7 +129,7 @@ test('public editorial update metadata is current, unique, and has notes pages',
     paths.add(update.path);
     assert.ok(existsSync(resolve(root,update.path)), 'Missing notes '+update.path);
   }
-  for (const [index, slug] of ['v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
+  for (const [index, slug] of ['v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
     assert.equal(content.updates[index].slug, slug);
     assert.equal(content.updates[index].release_confirmed, true);
   }
@@ -156,4 +156,14 @@ test('the homepage links to the current cinematic notes and past releases remain
   assert.ok(existsSync(resolve(root,'updates/v0.8.1/index.html')));
   assert.ok(read('updates/v0.8.1/index.html').includes('Ainda não há APK público'));
   assert.ok(read('assets/css/editorial-2026.css').includes('.portal-news-grid'));
+});
+
+test('Grondar patch notes include the current universal APK and the loot schedule', () => {
+  const page = read('updates/v0.8.7.7/index.html');
+  assert.match(page, /Astraryx-Idle-v0\.8\.7\.7-universal\.apk/);
+  assert.match(page, /29 de novembro/);
+  assert.match(page, /top 10/);
+  for (const name of ['arena.webp','lobby.webp','anel.webp','fortaleza.webp']) {
+    assert.ok(existsSync(resolve(root, 'updates/v0.8.7.7/media', name)));
+  }
 });
