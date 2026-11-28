@@ -1,6 +1,6 @@
-import { mountReleases } from './releases.js?v=20261127-v0875';
+import { mountReleases } from './releases.js?v=20261128-v0876';
 import { mountAnalytics, trackEvent } from './analytics.js';
-import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261127-v0875';
+import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261128-v0876';
 mountLanguagePicker();
 mountAnalytics();
 document.addEventListener('click', event => {
