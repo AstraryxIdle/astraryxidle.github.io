@@ -1,6 +1,6 @@
 import { mountReleases } from './releases.js?v=20261128-v0876';
 import { mountAnalytics, trackEvent } from './analytics.js';
-import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261128-v0876';
+import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261128-heroes';
 mountLanguagePicker();
 mountAnalytics();
 document.addEventListener('click', event => {
@@ -139,7 +139,11 @@ function mountCardFilter(groupSelector, buttonAttribute, itemSelector, itemAttri
   update('todos');
   document.addEventListener('astraforge:languagechange', () => update(group.querySelector('button[aria-pressed="true"]')?.getAttribute(buttonAttribute) || 'todos'));
 }
-mountCardFilter('[data-hero-filter]', 'data-hero-role', '.character[data-hero-category]', 'data-hero-category', '[data-hero-count]', 'heróis');
+if (document.querySelector('[data-hero-profile]')) {
+  import('./hero-showcase.js?v=20261128-heroes');
+} else {
+  mountCardFilter('[data-hero-filter]', 'data-hero-role', '.character[data-hero-category]', 'data-hero-category', '[data-hero-count]', 'heróis');
+}
 mountCardFilter('[data-gallery-filter]', 'data-gallery-category', '.gallery [data-gallery-type]', 'data-gallery-type', '[data-gallery-count]', 'capturas');
 
 /** Search local patch history without requests or external services. */

@@ -62,7 +62,7 @@ test('illustrated notes cover both APKs and use the current universal download',
   assert.ok(read('sitemap.xml').includes('/updates/v0.8.7.3/'));
   assert.ok(read('sitemap.xml').includes('/updates/v0.8.7.4/'));
   assert.ok(read('sitemap.xml').includes('/updates/v0.8.7.5/'));
-  assert.ok(home.includes('<h3>Morgana</h3>'));
+  assert.ok(home.includes('data-hero-pick="morgana"'));
   assert.ok(existsSync(resolve(root,'updates/v0.8.6.9/media/morgana-eclipse-promo.svg')));
   assert.ok(existsSync(resolve(root,'updates/v0.8.6.9/media/morgana-eclipse.gif')));
   assert.ok(existsSync(resolve(root,'updates/v0.8.6.9/index.html')));
@@ -71,17 +71,29 @@ test('illustrated notes cover both APKs and use the current universal download',
   assert.ok(css.includes('@media (max-width:510px)'));
 });
 
-test('Morvann is included with the canonical public sprite and support text', () => {
-  assert.match(home,/updates\/v0\.7\.0\/assets\/characters\/hero-morvann\.webp/);
+test('Morvann uses the in-game turntable and the download still lists installer help', () => {
+  assert.match(home,/assets\/heroes-360\/morvann\/retrato\.webp/);
+  assert.ok(existsSync(resolve(root,'assets/heroes-360/morvann/vistas.webp')));
   assert.match(home,/App não instalado/);
   assert.ok(existsSync(resolve(root,'updates/v0.7.0/assets/characters/hero-morvann.webp')));
 });
 
-test('v0.7.4 heroes have portrait assets, skill lists, and detail links', () => {
-  for (const [name,anchor] of [['Vaelor','vaelor'],['Ceryndra','ceryndra']]) {
-    assert.ok(home.includes('<h3>'+name+'</h3>'));
-    assert.ok(home.includes('updates/v0.7.4/index.html#'+anchor));
-    assert.ok(existsSync(resolve(root, 'assets/characters/hero_'+name.toLowerCase()+'.png')));
+test('each current hero has a compatible rotation sheet, a background and six localized skills', () => {
+  const catalog = JSON.parse(read('data/hero-fichas.json'));
+  assert.equal(catalog.version, 1);
+  assert.equal(catalog.heroes.length, 13);
+  assert.equal(new Set(catalog.heroes.map(hero=>hero.id)).size, 13);
+  for (const hero of catalog.heroes) {
+    const folder = 'assets/heroes-360/' + hero.slug + '/';
+    assert.ok(home.includes('href="#heroi-' + hero.slug + '"'));
+    assert.ok(hero.cell.every(size => size > 0));
+    for (const file of ['vistas.webp','cenario.webp','retrato.webp']) assert.ok(existsSync(resolve(root, folder + file)));
+    assert.equal(hero.skills.length, 6);
+    for (const skill of hero.skills) {
+      assert.ok(existsSync(resolve(root, folder + 'skills/' + skill.id + '.webp')));
+      assert.ok(skill.name['pt-BR'] && skill.name.en && skill.description['pt-BR'] && skill.description.en);
+      assert.ok(skill.level > 0 && skill.cooldown >= 0);
+    }
   }
   assert.ok(home.includes('13 heróis'));
 });
@@ -135,9 +147,9 @@ test('public editorial update metadata is current, unique, and has notes pages',
 });
 
 
-test('new Forge notes, archived previews and cinematic news are linked', () => {
-  assert.ok(home.includes('class="portal-news"'));
-  assert.ok(home.includes('href="updates/v0.8.6.5/index.html"'));
+test('the homepage links to the current cinematic notes and past releases remain reachable', () => {
+  assert.ok(home.includes('class="release-notes-feature"'));
+  assert.ok(history.includes('href="v0.8.6.5/index.html"'));
   assert.ok(history.includes('href="v0.8.1/index.html"'));
   assert.ok(history.includes('Arquivo histórico · V0.8.1'));
   assert.ok(existsSync(resolve(root,'updates/v0.8.0/index.html')));
