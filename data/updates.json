@@ -3,6 +3,19 @@
   "locale": "pt-BR",
   "updates": [
     {
+      "version": "0.8.8.0",
+      "slug": "v0.8.8.0",
+      "title": "Os heróis da Forja",
+      "title_origin": "Notas ilustradas da versão oficial",
+      "summary": "Fichas dos 13 heróis, nova trilha de Ascensão e prólogo revisado.",
+      "status": "published_beta",
+      "status_label": "Beta pública com APK",
+      "release_confirmed": true,
+      "published_at": "2026-11-30T20:01:38Z",
+      "document_date": "2026-11-30",
+      "path": "updates/v0.8.8.0/index.html"
+    },
+    {
       "version": "0.8.7.7",
       "slug": "v0.8.7.7",
       "title": "Grondar, o Devorador de Ferro",

@@ -1,5 +1,13 @@
 // Curated English copy for the public website. The original Portuguese stays in HTML.
 const english = {
+  "Fichas dos 13 heróis, nova trilha de Ascensão e prólogo revisado.": "Profiles for all 13 heroes, a new Ascension track, and a revised prologue.",
+  "Astraryx Idle v0.8.8.0. Fichas dos 13 heróis, nova trilha de Ascensão e prólogo revisado.": "Astraryx Idle v0.8.8.0. Profiles for all 13 heroes, a new Ascension track, and a revised prologue.",
+  "0.8.8.0 · APK publicado": "0.8.8.0 · APK available",
+  "Ler notas V0.8.8.0": "Read V0.8.8.0 notes",
+  "Ler notas V0.8.8.0 →": "Read V0.8.8.0 notes →",
+  "Nova atualização · V0.8.8.0": "New update · V0.8.8.0",
+  "Atualização anterior · V0.8.7.7": "Previous update · V0.8.7.7",
+  "ATUALIZAÇÃO EM DESTAQUE · V0.8.8.0": "FEATURED UPDATE · V0.8.8.0",
   "Notas da atualização de Astraryx Idle": "Astraryx Idle patch notes",
   "Grondar, o Devorador de Ferro": "Grondar, the Iron Devourer",
   "Grondar reconstruído, dez anéis épicos e ajustes nos chefes da campanha.": "Rebuilt Grondar, ten epic rings, and balance updates for campaign bosses.",
