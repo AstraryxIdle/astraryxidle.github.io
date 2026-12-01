@@ -265,3 +265,23 @@
 @media (prefers-reduced-motion: reduce) {
   .portal-home *, .portal-home *::before, .portal-home *::after { scroll-behavior: auto !important; }
 }
+.portal-home .release-notes-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(86px, 25%, 144px);
+  align-items: center;
+  gap: 1rem;
+  border-color: #a384c285;
+  border-left-color: #c6a3e5;
+  background: linear-gradient(118deg, #312338, #1c2237 80%);
+}
+
+.release-note-capture {
+  width: 100%;
+  height: auto;
+  border: 1px solid #a186bc;
+  border-radius: 5px;
+}
+
+@media (max-width: 420px) {
+  .portal-home .release-notes-feature { grid-template-columns: minmax(0, 1fr) 66px; gap: .65rem; }
+}

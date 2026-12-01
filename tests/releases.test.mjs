@@ -337,10 +337,10 @@ test('v0.8.7.2 remains a valid fallback APK with GitHub release notes', () => {
   assert.equal(selected.notesUrl, update.html_url);
 });
 
-test('v0.8.8.0 links its local notes and keeps the previous APKs available', () => {
+test('v0.8.8.4 links its local notes and keeps the previous APKs available', () => {
   const repo = 'https://github.com/AstraryxIdle/astraryx-releases';
   const published = (tag, publishedAt) => {
-    const suffix = ['v0.8.7.6', 'v0.8.7.7', 'v0.8.8.0'].includes(tag) ? '-universal' : '';
+    const suffix = ['v0.8.7.6', 'v0.8.7.7', 'v0.8.8.0', 'v0.8.8.4'].includes(tag) ? '-universal' : '';
     const name = `Astraryx-Idle-${tag}${suffix}.apk`;
     return release({ tag_name: tag, prerelease: true, html_url: `${repo}/releases/tag/${tag}`, published_at: publishedAt,
       assets: [asset({ name, browser_download_url: `${repo}/releases/download/${tag}/${name}` })] });
@@ -348,10 +348,12 @@ test('v0.8.8.0 links its local notes and keeps the previous APKs available', () 
   const prior = published('v0.8.7.5', '2026-11-27T12:54:42Z');
   const hotfix = published('v0.8.7.6', '2026-11-28T21:00:00Z');
   const previous = published('v0.8.7.7', '2026-11-28T23:24:08Z');
-  const current = published('v0.8.8.0', '2026-11-30T20:00:00Z');
-  const result = exported('selectPublicApkRelease')([prior, hotfix, previous, current]);
+  const archived = published('v0.8.8.0', '2026-11-30T20:00:00Z');
+  const current = published('v0.8.8.4', '2026-12-01T21:00:00Z');
+  const result = exported('selectPublicApkRelease')([prior, hotfix, previous, archived, current]);
   assert.equal(result.downloadUrl, current.assets[0].browser_download_url);
-  assert.equal(result.notesUrl, new URL('../updates/v0.8.8.0/index.html', import.meta.url).href);
+  assert.equal(result.notesUrl, new URL('../updates/v0.8.8.4/index.html', import.meta.url).href);
+  assert.equal(exported('selectPublicApkRelease')([archived]).downloadUrl, archived.assets[0].browser_download_url);
   assert.equal(exported('selectPublicApkRelease')([previous]).downloadUrl, previous.assets[0].browser_download_url);
   assert.equal(exported('selectPublicApkRelease')([hotfix]).downloadUrl, hotfix.assets[0].browser_download_url);
   assert.equal(exported('selectPublicApkRelease')([prior]).downloadUrl, prior.assets[0].browser_download_url);

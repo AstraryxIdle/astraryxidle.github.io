@@ -13,7 +13,7 @@ test('homepage keeps one download, all five worlds and thirteen heroes', () => {
   assert.equal((home.match(/id="download"/g) || []).length, 1);
   assert.equal((home.match(/class="world-card"/g) || []).length, 5);
   assert.equal((home.match(/data-hero-category="/g) || []).length, 13);
-  assert.equal((home.match(/data-gallery-type="/g) || []).length, 11);
+  assert.equal((home.match(/data-gallery-type="/g) || []).length, 15);
   for (const id of ['inicio','download','mundos','personagens','sistemas','galeria','atualizacoes','comunidade'])
     assert.ok(home.includes('id="' + id + '"'), 'Missing section: ' + id);
 });
@@ -23,14 +23,14 @@ test('visitor can reach APK early without losing release validation', () => {
   for (const hook of ['data-release-version','data-release-status','data-release-download','data-release-notes','data-release-action','data-release-size'])
     assert.ok(home.includes(hook), 'Missing release hook: ' + hook);
   assert.match(home,/releases\.js|app\.js/);
-  assert.ok(read('config.js').includes("previewVersion: '0.8.8.0'"));
+  assert.ok(read('config.js').includes("previewVersion: '0.8.8.4'"));
   assert.match(read('releases.js'),/selectPublicApkRelease/);
 });
 
 test('illustrated notes cover both APKs and use the current universal download', () => {
   assert.ok(home.includes('class="release-notes-feature"'));
   assert.ok(home.includes('aria-labelledby="release-notes-feature-title"'));
-  assert.ok(home.includes('href="updates/v0.8.8.0/index.html">Explorar todas as novidades'));
+  assert.ok(home.includes('href="updates/v0.8.8.4/index.html">Explorar todas as novidades'));
   assert.ok(home.includes('Astraryx Idle 0.8.7.6'));
   const current = read('updates/v0.8.7.6/index.html');
   assert.ok(current.includes('releases/download/v0.8.7.6/Astraryx-Idle-v0.8.7.6-universal.apk'));
@@ -108,7 +108,7 @@ test('progressive enhancement includes hero filters, gallery filters and searcha
 });
 
 test('homepage, historical index and current notes have no missing local href/src references', () => {
-  for (const page of ['index.html','updates/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
+  for (const page of ['index.html','updates/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
     const content=read(page);
     const links=[...content.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]);
     for (const href of links) {
@@ -129,7 +129,7 @@ test('public editorial update metadata is current, unique, and has notes pages',
     paths.add(update.path);
     assert.ok(existsSync(resolve(root,update.path)), 'Missing notes '+update.path);
   }
-  for (const [index, slug] of ['v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
+  for (const [index, slug] of ['v0.8.8.4','v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
     assert.equal(content.updates[index].slug, slug);
     assert.equal(content.updates[index].release_confirmed, true);
   }
@@ -174,4 +174,17 @@ test('the 80800 release page links to the exact public Android package', () => {
   assert.ok(page.includes('rel="canonical" href="https://astraryxidle.github.io/updates/v0.8.8.0/"'));
   assert.ok(page.includes('build 80800'));
   assert.ok(read('config.js').includes("'v0.8.8.0': 'Astraryx-Idle-v0.8.8.0-universal.apk'"));
+});
+
+test('the 80804 release uses the exact APK and the same native shots as the portal gallery', () => {
+  const page = read('updates/v0.8.8.4/index.html');
+  const apkName = 'Astraryx-Idle-v0.8.8.4-universal.apk';
+  assert.ok(page.includes('https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.8.4/' + apkName));
+  assert.ok(page.includes('rel="canonical" href="https://astraryxidle.github.io/updates/v0.8.8.4/"'));
+  assert.ok(page.includes('Build 80804'));
+  assert.ok(read('config.js').includes("'v0.8.8.4': '" + apkName + "'"));
+  assert.ok(read('sitemap.xml').includes('/updates/v0.8.8.4/'));
+  const art = [...page.matchAll(/<img src="(media\/[^"\n]+\.webp)" width="\d+" height="\d+" alt="[^"\n]+"/g)];
+  assert.equal(art.length, 4);
+  for (const [, file] of art) assert.ok(home.includes('href="updates/v0.8.8.4/' + file + '" data-gallery'));
 });

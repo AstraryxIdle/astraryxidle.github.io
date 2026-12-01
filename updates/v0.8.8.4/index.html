@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14101c">
+  <meta name="description" content="Veja a Grande Têmpera renovada, o Canto da Sereia em combate, os ajustes de campanha e as novas trilhas de Astraryx Idle 0.8.8.4.">
+  <link rel="canonical" href="https://astraryxidle.github.io/updates/v0.8.8.4/">
+  <link rel="icon" href="https://astraryxidle.github.io/assets/branding/emblem.webp" type="image/webp">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Astraryx Idle">
+  <meta property="og:title" content="Grande Têmpera e Canto da Sereia · Astraryx Idle 0.8.8.4">
+  <meta property="og:description" content="Nova interface da Forja, efeitos da Nerissa, ajustes na campanha e trilhas originais para os cinco mundos.">
+  <meta property="og:url" content="https://astraryxidle.github.io/updates/v0.8.8.4/">
+  <meta property="og:image" content="https://astraryxidle.github.io/updates/v0.8.8.4/media/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capturas de Astraryx Idle com o Canto da Sereia em Grondar e a tela da Grande Têmpera">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Grande Têmpera e Canto da Sereia · Astraryx Idle 0.8.8.4</title>
+  <style>
+    :root { color-scheme: dark; --base: #14101c; --panel: #1d1727; --text: #f9f2ff; --muted: #d5c9df; --accent: #e1beff; --gold: #ffdf9b; --line: #5c476f; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; color: var(--text); background: var(--base); }
+    a { color: var(--accent); text-underline-offset: .23em; }
+    a:hover { color: var(--text); }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+    h1, h2, h3 { margin: 0 0 .5em; font: 500 1.55rem/1.12 Georgia, serif; }
+    h1 { font-size: clamp(3.5rem, 7.6vw, 7rem); line-height: .94; letter-spacing: -.06em; margin: 0 0 .35em; }
+    h2 { font-size: clamp(2.3rem, 4.5vw, 3.65rem); letter-spacing: -.032em; }
+    p { margin: 0 0 1rem; }
+    figure { margin: 0; }
+    img { max-width: 100%; display: block; height: auto; }
+    ul { padding-left: 1.2rem; margin: 0; }
+    li + li { margin-top: .68rem; }
+    .width { width: min(1120px, calc(100% - 52px)); margin-inline: auto; }
+    .top { border-bottom: 1px solid #3a2e4a; background: #100d17; }
+    .top .width, footer .width { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: .85rem; }
+    .brand { text-decoration: none; font: 600 1.01rem Georgia, serif; letter-spacing: .09em; text-transform: uppercase; color: var(--text); }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.2rem; font-size: .9rem; }
+    .hero { border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 78% 15%, #39224e 0, transparent 57%), radial-gradient(ellipse at 0 100%, #33202b 0, transparent 42%), #171120; }
+    .hero .width { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(2.4rem, 6vw, 5.4rem); }
+    .edition { color: var(--gold); font-size: .79rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .hero h1 span { display: block; color: var(--accent); }
+    .lead { max-width: 32rem; color: var(--muted); font-size: clamp(1.03rem, 1.8vw, 1.24rem); }
+    .meta { color: var(--muted); margin: 1.1rem 0 1.65rem; font-size: .9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
+    .button { display: inline-block; padding: .68rem 1.1rem; border: 1px solid #f1cd9c; border-radius: .26rem; background: var(--gold); color: #281825; font-weight: 750; text-decoration: none; }
+    .button:hover { background: #ffedc7; color: #281825; }
+    .photo a { display: block; padding: .38rem; border: 1px solid var(--line); border-radius: .3rem; background: #0c0a12; box-shadow: 0 12px 35px #0005; }
+    .photo img { width: 100%; border-radius: .13rem; }
+    figcaption { margin-top: .53rem; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+    .hero .photo { max-width: 22rem; margin-inline: auto; }
+    .section { padding-block: clamp(2.8rem, 7vw, 5.8rem); border-bottom: 1px solid #3a2e4a; }
+    .subtitle { margin-bottom: 1.7rem; max-width: 43rem; color: var(--muted); }
+    .forge { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(1.5rem, 6vw, 5rem); }
+    .forge .photo { width: min(100%, 25rem); justify-self: center; }
+    .list { color: var(--muted); }
+    .list strong { color: var(--text); }
+    .landscapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); max-width: 52rem; margin-inline: auto; }
+    .worlds { background: #191422; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+    .card { background: var(--panel); padding: 1.2rem; border-top: 2px solid #9872b2; }
+    .card:last-child { grid-column: 1 / -1; }
+    .card h3 { color: var(--accent); }
+    .card p { margin: 0; color: var(--muted); }
+    .android .width { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2.8rem; }
+    .android p { max-width: 43rem; color: var(--muted); }
+    .english { border-color: #372942; }
+    .english .width { max-width: 51rem; }
+    footer { color: var(--muted); font-size: .88rem; }
+    @media (max-width: 740px) {
+      .width { width: calc(100% - 34px); }
+      .hero .width, .forge, .android .width { grid-template-columns: 1fr; }
+      .hero .photo { max-width: min(100%, 19rem); }
+      h1 { font-size: clamp(3rem, 12vw, 5rem); }
+      .android .button { justify-self: start; }
+    }
+    @media (max-width: 530px) { .landscapes, .grid { grid-template-columns: 1fr; } }
+    @media print {
+      :root { color-scheme: light; --text: #20102b; --muted: #342943; --accent: #3e146c; --base: white; --panel: #f5f0f9; --gold: #3e146c; }
+      .hero, .worlds, .top { background: white; }
+      .hero .width, .section { padding-block: 1rem; }
+      .photo a { padding: 0; box-shadow: none; }
+      img { max-height: 335px; object-fit: contain; }
+      figure { break-inside: avoid; }
+      .actions, .android .button, .top .links { display: none; }
+    }
+  </style>
+</head>
+<body id="topo">
+  <header class="top">
+    <div class="width">
+      <a class="brand" href="https://astraryxidle.github.io/">Astraryx Idle</a>
+      <nav class="links" aria-label="Navegação da atualização">
+        <a href="https://astraryxidle.github.io/updates/">Todas as atualizações</a>
+        <a href="#english" lang="en">English summary</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="hero">
+      <div class="width">
+        <div>
+          <p class="edition">Beta Android · v0.8.8.4</p>
+          <h1>Grande Têmpera <span>e Canto da Sereia</span></h1>
+          <p class="lead">A Forja ganha um novo acabamento, Nerissa leva sua música ao campo de batalha e os cinco mundos recebem trilhas originais.</p>
+          <p class="meta"><time datetime="2026-12-01">1 de dezembro de 2026</time> · Build 80804</p>
+          <div class="actions">
+            <a class="button" href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.8.4/Astraryx-Idle-v0.8.8.4-universal.apk">Baixar APK universal</a>
+            <a href="#forja">Ver as novidades ↓</a>
+          </div>
+        </div>
+        <figure class="photo">
+          <a href="media/canto-da-sereia.webp"><img src="media/canto-da-sereia.webp" width="1080" height="1920" alt="Nerissa lança notas luminosas em direção a um aliado durante a luta contra Grondar" fetchpriority="high"></a>
+          <figcaption>Canto da Sereia em combate contra Grondar. Captura do jogo.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="section" id="forja" aria-labelledby="forja-title">
+      <div class="width forge">
+        <div>
+          <h2 id="forja-title">Grande Têmpera</h2>
+          <p class="subtitle">Molduras em metal escuro, detalhes em lavanda e o nome completo do herói ao lado do botão de troca.</p>
+          <ul class="list">
+            <li><strong>Refino.</strong> Compare os atributos antes e depois, confira o custo e a chance de sucesso e escolha o catalisador.</li>
+            <li><strong>Têmpera e Evolução.</strong> Acompanhe o progresso da peça e compare o equipamento atual com a evolução.</li>
+            <li><strong>Ascensão e Redistribuição.</strong> Veja materiais, custos e faixas de atributos para decidir o próximo investimento.</li>
+          </ul>
+        </div>
+        <figure class="photo">
+          <a href="media/grande-tempera.webp"><img src="media/grande-tempera.webp" width="1080" height="2008" alt="Tela da Grande Têmpera com o nome completo do herói, botão Trocar herói e os detalhes de refinamento" loading="lazy" decoding="async"></a>
+          <figcaption>Refino com atributos, chance de sucesso, custos e equipamentos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section worlds" id="campanha" aria-labelledby="campanha-title">
+      <div class="width">
+        <h2 id="campanha-title">Campanha e combate</h2>
+        <p class="subtitle">Harpas, flautas, cordas e coros dão uma identidade sonora própria a cada mundo. As faixas se repetem continuamente e fazem transição ao mudar de mundo.</p>
+        <div class="landscapes">
+          <figure class="photo">
+            <a href="media/campanha-mundo-02.webp"><img src="media/campanha-mundo-02.webp" width="1080" height="1920" alt="Grupo de heróis em combate na Floresta Corrompida, Mundo 2" loading="lazy" decoding="async"></a>
+            <figcaption>Mundo 2 · Floresta Corrompida</figcaption>
+          </figure>
+          <figure class="photo">
+            <a href="media/campanha-mundo-05.webp"><img src="media/campanha-mundo-05.webp" width="1080" height="1920" alt="Grupo de heróis em combate no Abismo da Corrupção, Mundo 5" loading="lazy" decoding="async"></a>
+            <figcaption>Mundo 5 · Abismo da Corrupção</figcaption>
+          </figure>
+        </div>
+        <div class="grid">
+          <article class="card"><h3>Nerissa</h3><p>As notas do Canto da Sereia partem da lira, viajam até o aliado e se abrem no contato. Uma lira luminosa vibra junto a ele enquanto durar a provocação. O Espírito da Canção ganhou notas em órbita e a Balada do Véu Eterno recebeu arcos mais leves.</p></article>
+          <article class="card"><h3>Chefes da campanha</h3><p>A Rainha Fúngica do Eclipse e o Núcleo da Corrupção ganharam 50.000 PV cada. O Guardião Ancestral da fase 400 ganhou 30.000 PV. Os chefes extras dos três primeiros mundos ganharam vida, defesas e chance crítica.</p></article>
+          <article class="card"><h3>Dano dos heróis</h3><p>Morvann causa o dobro de dano contra Grondar. As seis habilidades de Vaelor ganham 5% de dano e o ataque básico de Kael passa a usar 160% do ataque.</p></article>
+          <article class="card"><h3>Experiência e equipamentos</h3><p>Vitórias na campanha rendem metade do XP. O drop-base de equipamentos do nível 1 ao 40 na campanha passa de 24% para 4,8%. Os anéis de Grondar receberam brilho animado no Inventário e no Correio.</p></article>
+          <article class="card"><h3>Loja e Correio</h3><p>As telas reaproveitam controles e atualizam somente as informações que mudaram. A campanha e Grondar também reaproveitam cálculos e efeitos de combate.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section android" id="android" aria-labelledby="android-title">
+      <div class="width">
+        <div>
+          <h2 id="android-title">Instalar ou atualizar</h2>
+          <p>O APK universal atende aparelhos Android ARM de 32 e 64 bits. Para manter o progresso local, instale por cima da versão compatível já instalada.</p>
+          <a href="https://github.com/AstraryxIdle/astraryx-releases/releases/tag/v0.8.8.4">Conferir a versão no GitHub</a>
+        </div>
+        <a class="button" href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.8.4/Astraryx-Idle-v0.8.8.4-universal.apk">Baixar APK 0.8.8.4</a>
+      </div>
+    </section>
+
+    <section class="section english" id="english" lang="en" aria-labelledby="english-title">
+      <div class="width">
+        <h2 id="english-title">English summary</h2>
+        <ul class="list">
+          <li>The Great Tempering screen has dark metal frames, lavender details, and the hero’s full name next to the switch button.</li>
+          <li>Nerissa’s Siren Song sends musical notes toward the ally, with a moving lyre marking the active taunt. Her other musical effects have also been refined.</li>
+          <li>Campaign bosses and hero damage have been adjusted. Campaign XP and low-level equipment drop rates have been reduced.</li>
+          <li>All five worlds have original music. The campaign, Grondar, Shop, and Mail screens reuse more combat and interface work.</li>
+        </ul>
+        <p class="meta"><a href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.8.4/Astraryx-Idle-v0.8.8.4-universal.apk">Download the universal Android APK</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="width"><span>Astraryx Idle · Notas da versão 0.8.8.4</span><a href="#topo">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>
