@@ -3,6 +3,19 @@
   "locale": "pt-BR",
   "updates": [
     {
+      "version": "0.8.8.5",
+      "slug": "v0.8.8.5",
+      "title": "Trilhas originais e HUD alinhado",
+      "title_origin": "Notas ilustradas da versão oficial",
+      "summary": "Trilhas originais dos cinco mundos restauradas e barra superior alinhada para o celular.",
+      "status": "published_beta",
+      "status_label": "Beta pública com APK",
+      "release_confirmed": true,
+      "published_at": "2026-12-01T22:45:56Z",
+      "document_date": "2026-12-01",
+      "path": "updates/v0.8.8.5/index.html"
+    },
+    {
       "version": "0.8.8.4",
       "slug": "v0.8.8.4",
       "title": "Grande Têmpera e Canto da Sereia",

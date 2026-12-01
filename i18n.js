@@ -1,5 +1,16 @@
 // Curated English copy for the public website. The original Portuguese stays in HTML.
 const english = {
+  "Trilhas originais e HUD alinhado": "Original tracks and aligned HUD",
+  "Trilhas originais dos cinco mundos restauradas e barra superior alinhada para o celular.": "Original music restored for all five worlds and the top HUD aligned for mobile.",
+  "Astraryx Idle v0.8.8.5. Trilhas originais dos cinco mundos restauradas e barra superior alinhada para o celular.": "Astraryx Idle v0.8.8.5. Original music restored for all five worlds and the top HUD aligned for mobile.",
+  "0.8.8.5 · APK publicado": "0.8.8.5 · APK available",
+  "Ler notas V0.8.8.5": "Read V0.8.8.5 notes",
+  "Ler notas V0.8.8.5 →": "Read V0.8.8.5 notes →",
+  "Nova atualização · V0.8.8.5": "New update · V0.8.8.5",
+  "Atualização anterior · V0.8.8.4": "Previous update · V0.8.8.4",
+  "ATUALIZAÇÃO EM DESTAQUE · V0.8.8.5": "FEATURED UPDATE · V0.8.8.5",
+  "01 DEZ 2026 · V0.8.8.5": "01 DEC 2026 · V0.8.8.5",
+  "V0.8.8.5 · 01/12/2026 · APK PUBLICADO": "V0.8.8.5 · 2026-12-01 · APK AVAILABLE",
   "Grande Têmpera e Canto da Sereia": "Great Tempering and Siren Song",
   "Grande Têmpera renovada, novas animações da Nerissa e trilhas originais para os cinco mundos.": "Reworked Great Tempering, new Nerissa animations, and original music for all five worlds.",
   "Astraryx Idle v0.8.8.4. Grande Têmpera renovada, novas animações da Nerissa e trilhas originais para os cinco mundos.": "Astraryx Idle v0.8.8.4. Reworked Great Tempering, new Nerissa animations, and original music for all five worlds.",

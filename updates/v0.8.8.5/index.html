@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101626">
+  <title>Trilhas originais e HUD alinhado · Astraryx Idle 0.8.8.5</title>
+  <meta name="description" content="As trilhas originais voltam aos cinco mundos e a barra superior foi alinhada para o celular em Astraryx Idle 0.8.8.5.">
+  <link rel="canonical" href="https://astraryxidle.github.io/updates/v0.8.8.5/">
+  <link rel="icon" href="https://astraryxidle.github.io/assets/branding/emblem.webp" type="image/webp">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Astraryx Idle">
+  <meta property="og:title" content="Trilhas originais e HUD alinhado · Astraryx Idle 0.8.8.5">
+  <meta property="og:description" content="As músicas da versão 0.8.8.3 voltam e o topo da interface móvel ganha alinhamento.">
+  <meta property="og:url" content="https://astraryxidle.github.io/updates/v0.8.8.5/">
+  <meta property="og:image" content="https://astraryxidle.github.io/updates/v0.8.8.5/media/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tela do Mundo com a barra superior de Astraryx Idle 0.8.8.5">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: dark; --base: #101626; --ink: #f8f4e9; --muted: #ccd4e7; --gold: #f4cf89; --line: #586078; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.64 system-ui, sans-serif; color: var(--ink); background: var(--base); }
+    a { color: var(--gold); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid #bbddff; outline-offset: 5px; }
+    .width { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
+    .top { background: #0c111e; border-bottom: 1px solid var(--line); }
+    .top .width, footer .width { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: .85rem; gap: .7rem 1.15rem; }
+    .brand { color: var(--ink); text-decoration: none; font: 600 1.04rem Georgia, serif; letter-spacing: .08em; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; font-size: .89rem; }
+    main { background: radial-gradient(ellipse at 75% 0, #253650, transparent 55%), radial-gradient(ellipse at 0 50%, #342839, transparent 56%); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .9fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(2.5rem, 6vw, 5.4rem); }
+    .edition { color: var(--gold); font-size: .8rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; font: 500 1.7rem/1.14 Georgia, serif; }
+    h1 { font-size: clamp(3.2rem, 6.4vw, 6rem); letter-spacing: -.06em; line-height: .99; }
+    h1 span { display: block; color: #bcd9ff; }
+    h2 { font-size: clamp(2rem, 4vw, 2.7rem); }
+    h3 { color: var(--gold); }
+    p { margin: 0 0 1rem; }
+    .lead { margin: 1.35rem 0 .9rem; max-width: 31rem; color: var(--muted); font-size: clamp(1.07rem, 1.65vw, 1.22rem); }
+    .meta, figcaption, footer { color: var(--muted); font-size: .89rem; }
+    .button { display: inline-block; margin-top: .45rem; padding: .65rem 1.05rem; border: 1px solid #f4cf89; border-radius: .22rem; background: var(--gold); color: #261a1b; font-weight: 750; text-decoration: none; }
+    .button:hover { background: #ffe4ae; color: #261a1b; }
+    figure { margin: 0; width: min(100%, 21rem); justify-self: center; }
+    figure a { display: block; padding: .35rem; background: #080e1b; border: 1px solid #8b8495; border-radius: .25rem; box-shadow: 0 13px 36px #0006; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: .53rem; font-size: .82rem; }
+    .section { padding-block: clamp(2.4rem, 6vw, 4.25rem); border-top: 1px solid var(--line); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+    .card { padding: clamp(1.05rem, 2.5vw, 2rem); background: #1d2336; border-top: 2px solid #8a9fbd; }
+    .card p, .translation { margin: .6rem 0 0; color: var(--muted); }
+    .install { margin-top: 1.3rem; color: var(--muted); }
+    footer { background: #0c111e; border-top: 1px solid var(--line); }
+    @media (max-width: 715px) {
+      .width { width: calc(100% - 34px); }
+      .hero { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(3.2rem, 10.3vw, 4.9rem); }
+      figure { width: min(100%, 19rem); }
+    }
+    @media (max-width: 530px) { .cards { grid-template-columns: 1fr; } }
+    @media print {
+      :root { color-scheme: light; --ink: #1c1f2c; --muted: #363b4c; --gold: #433798; --base: white; }
+      .top, main, .card, footer { background: white; }
+      h1 span { color: #26396a; }
+      .hero, .section { padding-block: 1rem; }
+      figure a { box-shadow: none; padding: 0; }
+      figure, .card { break-inside: avoid; }
+      img { max-height: 350px; object-fit: contain; }
+      .button, .top nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="width">
+    <a class="brand" href="https://astraryxidle.github.io/">Astraryx Idle</a>
+    <nav aria-label="Navegação da atualização">
+      <a href="https://astraryxidle.github.io/updates/">Todas as atualizações</a>
+      <a href="#english" lang="en">English summary</a>
+    </nav>
+  </div></header>
+  <main>
+    <header class="width hero">
+      <div>
+        <p class="edition">Beta Android · v0.8.8.5</p>
+        <h1>Trilhas originais <span>e HUD alinhado</span></h1>
+        <p class="lead">As músicas originais voltam aos cinco mundos e a barra superior foi alinhada para o celular.</p>
+        <p class="meta"><time datetime="2026-12-01">1 de dezembro de 2026</time> · Build 80805</p>
+        <a class="button" href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.8.5/Astraryx-Idle-v0.8.8.5-universal.apk">Baixar APK universal</a>
+      </div>
+      <figure>
+        <a href="media/hud-mobile.webp"><img src="media/hud-mobile.webp" width="1080" height="2342" alt="Barra superior alinhada acima de um combate no Mundo 2, com os saldos de ouro e gemas dentro das molduras" fetchpriority="high"></a>
+        <figcaption>Fase 413, Borda Maculada, no Mundo 2. Captura do jogo.</figcaption>
+      </figure>
+    </header>
+
+    <section class="section" aria-labelledby="fixes">
+      <div class="width">
+        <h2 id="fixes">O que mudou</h2>
+        <div class="cards">
+          <article class="card"><h3>Música dos mundos</h3><p>Os Mundos 1 a 5 voltaram a tocar as mesmas trilhas da versão 0.8.8.3.</p></article>
+          <article class="card"><h3>Barra superior</h3><p>Marca, ouro e gemas aparecem alinhados no celular, com os saldos dentro das molduras.</p></article>
+        </div>
+        <p class="install" id="android">Para manter o progresso local, use o atualizador do jogo ou instale o APK universal por cima da versão compatível já instalada.</p>
+        <nav aria-label="Mais detalhes sobre a atualização">
+          <a href="https://github.com/AstraryxIdle/astraryx-releases/releases/tag/v0.8.8.5">Conferir a versão no GitHub</a>
+          <a href="https://astraryxidle.github.io/updates/v0.8.8.4/">Ler notas da versão anterior</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" lang="en" id="english" aria-labelledby="english-title">
+      <div class="width">
+        <h2 id="english-title">English summary</h2>
+        <p class="translation">The five worlds once again use their original soundtracks from 0.8.8.3. The top HUD has been aligned for mobile screens.</p>
+        <a class="button" href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.8.5/Astraryx-Idle-v0.8.8.5-universal.apk">Download the universal Android APK</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="width"><span>Astraryx Idle · Notas da versão 0.8.8.5</span><a href="https://astraryxidle.github.io/#download">Site oficial</a></div></footer>
+</body>
+</html>
