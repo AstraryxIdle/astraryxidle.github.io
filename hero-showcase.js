@@ -1,4 +1,4 @@
-import { getLanguage, t } from './i18n.js?v=20261128-v0877';
+import { getLanguage, t } from './i18n.js?v=20261203-v0890';
 
 const viewer = document.querySelector('[data-hero-profile]');
 if (viewer) {
@@ -29,7 +29,7 @@ if (viewer) {
   let gesture = null;
 
   const translate = value => value[getLanguage()] || value['pt-BR'];
-  const asset = (entry, file) => new URL(entry.slug + '/' + file, relative).href;
+  const asset = (entry, file) => new URL(entry.slug + '/' + file + '?v=20261203-v0890', relative).href;
   const circle = value => ((value % 8) + 8) % 8;
 
   function setDirection(value) {
@@ -117,7 +117,7 @@ if (viewer) {
 
   function load() {
     if (!dataPromise) {
-      dataPromise = fetch(new URL('./data/hero-fichas.json?v=20261128-heroes', import.meta.url))
+      dataPromise = fetch(new URL('./data/hero-fichas.json?v=20261203-v0890', import.meta.url))
         .then(response => {
           if (!response.ok) throw new Error('Hero data HTTP ' + response.status);
           return response.json();

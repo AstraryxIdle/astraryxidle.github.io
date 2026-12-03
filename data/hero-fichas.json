@@ -1,1 +1,1474 @@
-{"version":1,"heroes":[{"accent":"b88be6","armor":{"en":"Cloth","pt-BR":"Tecido"},"class":{"en":"MAGE","pt-BR":"MAGA"},"id":"hero_mira","name":"Mira","role":{"en":"DPS / MAGIC","pt-BR":"DPS / MAGIA"},"skills":[{"cooldown":5.0,"description":{"en":"An arcane projectile hits an enemy for magic damage.","pt-BR":"Um projétil arcano atinge um inimigo com dano mágico."},"id":"skill_arcane_ray","level":1,"name":{"en":"Arcane Projectile","pt-BR":"Projétil Arcano"},"type":"active"},{"cooldown":7.0,"description":{"en":"Comets hit all enemies and apply a burn that reduces healing received. The sequence empowers comets until the stage changes.","pt-BR":"Cometas atingem todos os inimigos e aplicam queimadura que reduz a cura recebida. A sequência fortalece os cometas até mudar de fase."},"id":"skill_astral_rain","level":6,"name":{"en":"Comet Shower","pt-BR":"Chuva de Cometas"},"type":"active"},{"cooldown":0.0,"description":{"en":"Each skill cast builds magic power until the end of the stage.","pt-BR":"Cada habilidade conjurada acumula poder mágico até o fim da fase."},"id":"skill_mystic_surge","level":11,"name":{"en":"Mystic Overload","pt-BR":"Sobrecarga Mística"},"type":"passive"},{"cooldown":6.0,"description":{"en":"Astral Rupture deals damage and reduces DEF by 15%; stacks with flat reduction.","pt-BR":"Ruptura Astral causa dano e reduz DEF em 15%; acumula com redução flat."},"id":"skill_ruin_seal","level":16,"name":{"en":"Astral Rupture","pt-BR":"Ruptura Astral"},"type":"active"},{"cooldown":9.0,"description":{"en":"Grants the team a shield against magic, cooldown reduction, and critical damage.","pt-BR":"Concede escudo contra magia, redução de recarga e dano crítico à equipe."},"id":"skill_awakened_mind","level":21,"name":{"en":"Arcane Veil","pt-BR":"Véu Arcano"},"type":"active"},{"cooldown":0.0,"description":{"en":"Every critical damage event from Mira deals additional true damage that can also critically hit, without triggering its own Resonance.","pt-BR":"Cada dano crítico de Mira causa dano real adicional que também pode critar, sem ativar a própria Ressonância."},"id":"skill_arcane_echo","level":26,"name":{"en":"Arcane Resonance","pt-BR":"Ressonância Arcana"},"type":"passive"}],"weapon":{"en":"Staff","pt-BR":"Cajado"},"slug":"mira","roleFilter":"dano","cell":[256,256]},{"accent":"83c9f4","armor":{"en":"Heavy","pt-BR":"Pesada"},"class":{"en":"WARRIOR","pt-BR":"GUERREIRO"},"id":"hero_kael","name":"Kael","role":{"en":"TANK / DEFENSE","pt-BR":"TANQUE / DEFESA"},"skills":[{"cooldown":4.0,"description":{"en":"Rushes toward an enemy, strikes with the shield, and has a chance to stun. Returns to formation after impact.","pt-BR":"Avança até o inimigo, golpeia com o escudo e tem chance de atordoar. Retorna à formação após o impacto."},"id":"skill_shield_bash","level":1,"name":{"en":"Guardian Charge","pt-BR":"Investida Guardiã"},"type":"active"},{"cooldown":9.0,"description":{"en":"Protects Kael and his allies, reducing damage received. Kael draws enemies in and strengthens his defenses.","pt-BR":"Protege Kael e seus aliados, reduzindo o dano recebido. Kael atrai os inimigos e fortalece suas defesas."},"id":"skill_taunt","level":4,"name":{"en":"Solar Shield","pt-BR":"Escudo Solar"},"type":"active"},{"cooldown":0.0,"description":{"en":"Permanently increases Kael's HP and physical defense.","pt-BR":"Aumenta permanentemente o HP e a defesa física de Kael."},"id":"skill_iron_skin","level":8,"name":{"en":"Guardian's Aegis","pt-BR":"Égide do Guardião"},"type":"passive"},{"cooldown":7.0,"description":{"en":"Delivers a sacred strike that damages all living enemies.","pt-BR":"Desfere um golpe sagrado que causa dano em todos os inimigos vivos."},"id":"skill_whirlwind","level":10,"name":{"en":"Lion's Judgment","pt-BR":"Julgamento do Leão"},"type":"active"},{"cooldown":0.0,"description":{"en":"While Kael is alive, reduces the damage received by back-line allies.","pt-BR":"Enquanto Kael está vivo, reduz o dano recebido pelos aliados da retaguarda."},"id":"skill_guardian_oath","level":16,"name":{"en":"Protector's Vow","pt-BR":"Voto do Protetor"},"type":"passive"},{"cooldown":12.0,"description":{"en":"Raises a defensive barrier, restores HP, and strengthens Kael's defenses.","pt-BR":"Ergue uma barreira defensiva, recupera HP e fortalece as defesas de Kael."},"id":"skill_last_fortress","level":20,"name":{"en":"Celestial Bulwark","pt-BR":"Muralha Celeste"},"type":"active"}],"weapon":{"en":"Sword","pt-BR":"Espada"},"slug":"kael","roleFilter":"tanque","cell":[256,256]},{"accent":"eed28c","armor":{"en":"Cloth","pt-BR":"Tecido"},"class":{"en":"PRIESTESS","pt-BR":"SACERDOTISA"},"id":"hero_aelia","name":"Aelia","role":{"en":"SUPPORT / HEALING","pt-BR":"SUPORTE / CURA"},"skills":[{"cooldown":6.0,"description":{"en":"Heals the team and removes poison and burns.","pt-BR":"Cura a equipe e remove veneno e queimadura."},"id":"skill_healing_wind","level":1,"name":{"en":"Healing Wind","pt-BR":"Vento Curativo"},"type":"active"},{"cooldown":7.0,"description":{"en":"Fires nature projectiles at all living enemies.","pt-BR":"Dispara projéteis naturais contra todos os inimigos vivos."},"id":"skill_nature_darts","level":6,"name":{"en":"Nature Darts","pt-BR":"Dardos da Natureza"},"type":"active"},{"cooldown":0.0,"description":{"en":"Increases all healing and regeneration performed by Aelia.","pt-BR":"Aumenta todas as curas e regenerações realizadas por Aelia."},"id":"skill_natures_grace","level":8,"name":{"en":"Nature's Grace","pt-BR":"Graça da Natureza"},"type":"passive"},{"cooldown":12.0,"description":{"en":"Creates a field that heals allies every second.","pt-BR":"Cria um campo que cura os aliados a cada segundo."},"id":"skill_life_sanctuary","level":12,"name":{"en":"Sanctuary of Life","pt-BR":"Santuário da Vida"},"type":"active"},{"cooldown":0.0,"description":{"en":"While Aelia is alive, the team gains +200 physical and magic DEF and takes less damage from critical hits.","pt-BR":"Enquanto Aelia estiver viva, a equipe recebe +200 de DEF física e mágica e sofre menos dano de acertos críticos."},"id":"skill_forest_embrace","level":18,"name":{"en":"Forest's Embrace","pt-BR":"Abraço da Floresta"},"type":"passive"},{"cooldown":60.0,"description":{"en":"Revives a defeated ally; if none are defeated, heals the ally with the lowest HP ratio.","pt-BR":"Revive um aliado derrotado; sem derrotados, cura o aliado com menor proporção de HP."},"id":"skill_resurrection","level":22,"name":{"en":"Resurrection","pt-BR":"Ressurreição"},"type":"active"}],"weapon":{"en":"Holy staff","pt-BR":"Cajado sagrado"},"slug":"aelia","roleFilter":"suporte","cell":[256,256]},{"accent":"9ad568","armor":{"en":"Light","pt-BR":"Leve"},"class":{"en":"ARCHER","pt-BR":"ARQUEIRA"},"id":"hero_lyn","name":"Lyn","role":{"en":"DPS / BASIC ATTACKS","pt-BR":"DPS / ATAQUES BÁSICOS"},"skills":[{"cooldown":10.0,"description":{"en":"A piercing arrow deals initial damage and poison equal to 20% Physical ATK per second, reducing the target's attack speed by 15% until cleansed or combat ends.","pt-BR":"Flecha perfurante causa dano inicial e veneno de 20% do ATQ físico por segundo, reduzindo a velocidade de ataque do alvo em 15% até purificação ou fim do combate."},"id":"skill_piercing_arrow","level":1,"name":{"en":"Precise Shot","pt-BR":"Disparo Preciso"},"type":"active"},{"cooldown":16.0,"description":{"en":"Three waves of arrows hit all enemies. Total damage is split among the impacts.","pt-BR":"Três ondas de flechas atingem todos os inimigos. O dano total é dividido entre os impactos."},"id":"skill_arrow_rain","level":6,"name":{"en":"Arrow Rain","pt-BR":"Chuva de Flechas"},"type":"active"},{"cooldown":0.0,"description":{"en":"Permanently increases Lyn's critical chance and damage.","pt-BR":"Aumenta permanentemente a chance e o dano dos críticos de Lyn."},"id":"skill_forest_instinct","level":8,"name":{"en":"Elven Instinct","pt-BR":"Instinto Élfico"},"type":"passive"},{"cooldown":15.0,"description":{"en":"Temporarily increases Lyn's basic attack speed.","pt-BR":"Aumenta temporariamente a velocidade dos ataques básicos de Lyn."},"id":"skill_wind_steps","level":12,"name":{"en":"Forest Step","pt-BR":"Passo da Floresta"},"type":"active"},{"cooldown":0.0,"description":{"en":"Basic attacks build Harmony and deal additional physical damage. Resets on changing stages or dying.","pt-BR":"Ataques básicos acumulam Harmonia e causam dano físico adicional. Reinicia ao mudar de fase ou morrer."},"id":"skill_forest_eyes","level":16,"name":{"en":"Nature's Harmony","pt-BR":"Harmonia da Natureza"},"type":"passive"},{"cooldown":17.0,"description":{"en":"Temporarily increases the team's physical and magic attack.","pt-BR":"Aumenta temporariamente o ataque físico e mágico da equipe."},"id":"skill_hunters_mark","level":20,"name":{"en":"Hunter's Mark","pt-BR":"Marca do Caçador"},"type":"active"}],"weapon":{"en":"Bow","pt-BR":"Arco"},"slug":"lyn","roleFilter":"dano","cell":[256,256]},{"accent":"e79a48","armor":{"en":"Heavy","pt-BR":"Pesada"},"class":{"en":"FORGER · DVERIN","pt-BR":"FORJADOR · DVERIN"},"id":"hero_dorrik","name":"Dorrik","role":{"en":"TANK / BRUISER","pt-BR":"TANQUE / BRUISER"},"skills":[{"cooldown":5.0,"description":{"en":"A hammer strike on an enemy deals physical damage and stun. Stun-immune targets have their next attack delayed.","pt-BR":"Um golpe de martelo em um inimigo causa dano físico e stun. Alvos imunes ao stun sofrem atraso no próximo ataque."},"id":"skill_forge_hammer","level":1,"name":{"en":"Forge Hammer","pt-BR":"Martelo da Forja"},"type":"active"},{"cooldown":0.0,"description":{"en":"Damage dealt and received fuels Heat. Its tiers strengthen ATK, DEF, and skills; the maximum activates Overheated.","pt-BR":"Dano causado e recebido alimenta o Calor. Suas faixas fortalecem ATQ, DEF e habilidades; o máximo ativa Superaquecido."},"id":"skill_forge_heart","level":1,"name":{"en":"Heart of the Forge","pt-BR":"Coração da Forja"},"type":"passive"},{"cooldown":8.0,"description":{"en":"Rushes toward an enemy and delivers a physical strike that temporarily reduces its DEF.","pt-BR":"Avança até um inimigo e desfere um golpe físico que reduz sua DEF temporariamente."},"id":"skill_smith_charge","level":4,"name":{"en":"Blacksmith's Charge","pt-BR":"Investida do Ferreiro"},"type":"active"},{"cooldown":0.0,"description":{"en":"With enough Heat, moves into the group and replaces basic attacks with fiery area strikes and spins, healing for part of the damage dealt.","pt-BR":"Com Calor suficiente, entra no grupo e substitui o ataque básico por golpes e giros flamejantes em área, curando parte do dano causado."},"id":"skill_forge_whirlwind","level":8,"name":{"en":"Forge Whirlwind","pt-BR":"Torvelinho da Forja"},"type":"passive"},{"cooldown":12.0,"description":{"en":"Temporarily adopts a defensive stance and converts avoided or absorbed damage into Pressure for the next hit.","pt-BR":"Adota uma postura defensiva temporária e transforma dano evitado ou absorvido em Pressão para o próximo acerto."},"id":"skill_anvil_stance","level":12,"name":{"en":"Anvil Stance","pt-BR":"Postura da Bigorna"},"type":"active"},{"cooldown":15.0,"description":{"en":"Leaps into the enemy group and lands with a physical area impact. Opens magma fissures and leaves the ground burning.","pt-BR":"Salta até o grupo inimigo e aterrissa com um impacto físico em área. Abre fissuras de magma e deixa o chão em brasa."},"id":"skill_forge_rupture","level":20,"name":{"en":"Forge Rupture","pt-BR":"Ruptura da Forja"},"type":"active"}],"weapon":{"en":"Hammer","pt-BR":"Martelo"},"slug":"dorrik","roleFilter":"tanque","cell":[256,256]},{"accent":"a2bafa","armor":{"en":"Light","pt-BR":"Leve"},"class":{"en":"BLADE DANCER · ELIN","pt-BR":"BLADE DANCER · ELIN"},"id":"hero_fae","name":"Fae","role":{"en":"DPS / MOBILITY","pt-BR":"DPS / MOBILIDADE"},"skills":[{"cooldown":6.0,"description":{"en":"A short dash and three slashes. Perfect Dance adds a slash.","pt-BR":"Avanço curto e três cortes. Dança Perfeita adiciona um corte."},"id":"skill_crescent_cut","level":1,"name":{"en":"Crescent Slash","pt-BR":"Corte Crescente"},"type":"active"},{"cooldown":0.0,"description":{"en":"Rhythm strengthens Fae. Hits on the same target build Duel; Perfect Dance uses a separate charge.","pt-BR":"Ritmo fortalece Fae. Acertos no mesmo alvo acumulam Duelo; Dança Perfeita usa uma carga separada."},"id":"skill_dance_rhythm","level":1,"name":{"en":"Dance Rhythm","pt-BR":"Ritmo da Dança"},"type":"passive"},{"cooldown":6.0,"description":{"en":"A spin with five area slashes. Perfect Dance adds two slashes.","pt-BR":"Giro de cinco cortes em área. Dança Perfeita adiciona dois cortes."},"id":"skill_steel_petals","level":4,"name":{"en":"Steel Petals","pt-BR":"Pétalas de Aço"},"type":"active"},{"cooldown":0.0,"description":{"en":"Every eight hits, performs an extra slash and reduces the longest active cooldown.","pt-BR":"A cada oito acertos, executa um corte extra e reduz a maior recarga ativa."},"id":"skill_lethal_grace","level":8,"name":{"en":"Deadly Grace","pt-BR":"Graça Letal"},"type":"passive"},{"cooldown":9.0,"description":{"en":"Dash and slash; untargetable only during the dash. Perfect Dance strengthens the next skill.","pt-BR":"Dash e corte; inalvejável somente durante o avanço. Dança Perfeita fortalece a próxima skill."},"id":"skill_fox_step","level":12,"name":{"en":"Fox Step","pt-BR":"Passo da Raposa"},"type":"active"},{"cooldown":11.0,"description":{"en":"Eight slashes alternating targets. Perfect Dance ends with two area slashes; the last is strengthened.","pt-BR":"Oito cortes alternando alvos. Dança Perfeita encerra com dois cortes em área; o último é fortalecido."},"id":"skill_thousand_blades_waltz","level":20,"name":{"en":"Waltz of a Thousand Blades","pt-BR":"Valsa das Mil Lâminas"},"type":"active"}],"weapon":{"en":"Dual blades","pt-BR":"Lâminas duplas"},"slug":"fae","roleFilter":"dano","cell":[256,256]},{"accent":"e5a94b","armor":{"en":"Light","pt-BR":"Leve"},"class":{"en":"BARD","pt-BR":"BARDA"},"id":"hero_bardo","name":"Nerissa","role":{"en":"SUPPORT / UTILITY","pt-BR":"SUPORTE / UTILIDADE"},"skills":[{"cooldown":4.0,"description":{"en":"Distributes seven magic notes among enemies. Direct kills grant Funeral Harmony to the team.","pt-BR":"Distribui sete notas mágicas entre os inimigos. Abates diretos concedem Harmonia Fúnebre à equipe."},"id":"bardo_skill_01","level":1,"name":{"en":"Song of Death","pt-BR":"Canção da Morte"},"type":"active"},{"cooldown":0.0,"description":{"en":"Nerissa's presence increases the team's attack speed, cooldown reduction, and dodge.","pt-BR":"A presença de Nerissa aumenta a velocidade de ataque, a redução de recarga e a esquiva da equipe."},"id":"bardo_passive_01","level":1,"name":{"en":"Spirit of Song","pt-BR":"Espírito da Canção"},"type":"passive"},{"cooldown":5.0,"description":{"en":"Protects the ally with the highest maximum HP, drawing attacks and converting part of the HP lost into healing and reflection.","pt-BR":"Protege o aliado de maior HP máximo, atraindo ataques e convertendo parte do HP perdido em cura e reflexão."},"id":"bardo_skill_02","level":4,"name":{"en":"Siren's Song","pt-BR":"Canto da Sereia"},"type":"active"},{"cooldown":0.0,"description":{"en":"Every ten skills Nerissa uses, a note puts enemies to sleep and deals periodic true damage.","pt-BR":"A cada dez habilidades de Nerissa, uma nota adormece os inimigos e causa dano real periódico."},"id":"bardo_passive_02","level":8,"name":{"en":"Encore","pt-BR":"Encore"},"type":"passive"},{"cooldown":9.0,"description":{"en":"Heals the team and grants shields. Allied shields activate bonuses to critical chance and critical damage.","pt-BR":"Cura a equipe e concede escudos. Escudos aliados ativam bônus de crítico e dano crítico."},"id":"bardo_skill_03","level":12,"name":{"en":"Ballad of the Eternal Veil","pt-BR":"Balada do Véu Eterno"},"type":"active"},{"cooldown":4.0,"description":{"en":"Deals magic damage, stores part of it, and heals each living ally for 10% of the damage dealt. Every third cast releases the strike and all stored damage.","pt-BR":"Causa dano mágico, armazena parte do dano e cura cada aliado vivo em 10% do dano causado. A cada três usos, libera o golpe e toda a reserva acumulada."},"id":"bardo_skill_04","level":20,"name":{"en":"Final Harmony","pt-BR":"Última Sintonia"},"type":"active"}],"weapon":{"en":"Instrument","pt-BR":"Instrumento"},"slug":"bardo","roleFilter":"suporte","cell":[256,256]},{"accent":"ce96ef","armor":{"en":"Heavy","pt-BR":"Pesada"},"class":{"en":"RENEGADE MONK","pt-BR":"MONGE RENEGADO"},"id":"hero_kharun","name":"Kharun","role":{"en":"OFF-TANK / CONTROL","pt-BR":"OFF-TANK / CONTROLE"},"skills":[{"cooldown":7.0,"description":{"en":"Sweeps a line with the staff. Hitting the first target pushes it back and can deal damage and stun on collision.","pt-BR":"Varre uma linha com o bastão. Se acertar o primeiro alvo, empurra-o e pode causar dano e atordoamento na colisão."},"id":"skill_skybreak_staff","level":1,"name":{"en":"Gale Rift","pt-BR":"Fenda do Vendaval"},"type":"active"},{"cooldown":0.0,"description":{"en":"Dodging or parrying primes a counter for the next basic attack that connects. A parry strengthens defenses for a few seconds.","pt-BR":"Esquivar ou aparar prepara um contragolpe no próximo ataque básico que acertar. Uma aparada fortalece as defesas por alguns segundos."},"id":"skill_renegade_discipline","level":1,"name":{"en":"Evasion Discipline","pt-BR":"Disciplina da Esquiva"},"type":"passive"},{"cooldown":10.0,"description":{"en":"Dashes at a vulnerable caster. On hit, interrupts and silences an active cast or briefly silences a target that is not casting. Returns under guard.","pt-BR":"Avança sobre um conjurador vulnerável. Ao acertar, interrompe e silencia uma conjuração ou causa um silêncio breve se o alvo estiver livre. Retorna protegido."},"id":"skill_exiles_step","level":4,"name":{"en":"Silent Step","pt-BR":"Passo do Silêncio"},"type":"active"},{"cooldown":0.0,"description":{"en":"Plants his feet when wounded. Lower HP grants more defense and control resistance. Stances do not stack.","pt-BR":"Firma os pés quando está ferido. Quanto menor o HP, maior a defesa e a resistência a controle. As posturas não acumulam."},"id":"skill_masterless_path","level":8,"name":{"en":"Root in the Storm","pt-BR":"Raiz na Tempestade"},"type":"passive"},{"cooldown":8.0,"description":{"en":"Sweeps the staff in three strikes. Hits grant guard and restore some health. The final sweep slows the attack speed of targets it hits.","pt-BR":"Gira o bastão em três golpes. Os acertos concedem proteção e recuperam parte da vida. O último giro reduz a velocidade de ataque dos alvos atingidos."},"id":"skill_thousand_shadows","level":12,"name":{"en":"Crosscurrent Sweep","pt-BR":"Giro da Contracorrente"},"type":"active"},{"cooldown":16.0,"description":{"en":"Drives the staff into the ground and hits the entire wave. The rising column launches up to four targets it hits, interrupting their actions. Bosses take the damage and resist the launch.","pt-BR":"Crava o bastão no solo e atinge toda a onda. A coluna de ar lança até quatro inimigos atingidos, interrompendo suas ações. Chefes recebem o dano e resistem ao lançamento."},"id":"skill_profaned_king_pillar","level":20,"name":{"en":"Tempest Column","pt-BR":"Coluna da Tormenta"},"type":"active"}],"weapon":{"en":"Celestial staff","pt-BR":"Bastão celestial"},"slug":"kharun","roleFilter":"controle","cell":[256,256]},{"accent":"b789ed","armor":{"en":"Cloth","pt-BR":"Tecido"},"class":{"en":"NECROMANCER","pt-BR":"NECROMANTE"},"id":"hero_nymeris","name":"Nymeris","role":{"en":"DPS / MAGIC","pt-BR":"DPS / MAGIA"},"skills":[{"cooldown":2.6,"description":{"en":"Applies Poison, Ruin, or Sentence, prioritizing the curse that is missing or has the fewest stacks.","pt-BR":"Aplica Veneno, Ruína ou Sentença, priorizando a maldição ausente ou com menos cargas."},"id":"skill_veil_plagues","level":1,"name":{"en":"Veil Plagues","pt-BR":"Pragas do Véu"},"type":"active"},{"cooldown":7.0,"description":{"en":"Summons or revives one servant per cast. With all three alive, heals each for 10% of its own max HP. Living servants follow Nymeris between stages.","pt-BR":"Invoca ou reanima um servo por uso. Com os três vivos, cura cada um em 10% do próprio HP máximo. Servos vivos acompanham Nymeris entre fases."},"id":"skill_condemned_awakening","level":1,"name":{"en":"Awakening of the Condemned","pt-BR":"Despertar dos Condenados"},"type":"active"},{"cooldown":0.0,"description":{"en":"A servant’s death strengthens the attack and defenses of survivors until they die. Every 5 seconds Nymeris heals each living summon for 5% of its own maximum HP (+0.75 percentage points per level).","pt-BR":"A morte de um servo fortalece o ataque e as defesas dos sobreviventes até eles morrerem. A cada 5 segundos Nymeris cura cada invocação viva em 5% do HP máximo dela (+0.75 ponto percentual por nível)."},"id":"skill_pact_of_three","level":1,"name":{"en":"Pact of Three","pt-BR":"Pacto dos Três"},"type":"passive"},{"cooldown":0.0,"description":{"en":"Kills and effective damage generate souls. Ten souls activate temporary spirit attacks; new souls refresh the effect.","pt-BR":"Abates e dano efetivo geram almas. Dez almas ativam ataques espirituais temporários; novas almas renovam o efeito."},"id":"skill_profane_ascension","level":8,"name":{"en":"Unholy Ascension","pt-BR":"Ascensão Profana"},"type":"passive"},{"cooldown":9.0,"description":{"en":"Strengthens living servants: Executioner attacks faster, Herald deals more damage, and Bastion takes less damage.","pt-BR":"Fortalece os servos vivos: Executor ataca mais rápido, Arauto causa mais dano e Bastião recebe menos dano."},"id":"skill_condemned_fury","level":12,"name":{"en":"Fury of the Condemned","pt-BR":"Fúria dos Condenados"},"type":"active"},{"cooldown":24.0,"description":{"en":"A devastating magic impact on an enemy. +10% per curse stack on the target and +12% per living servant; bonuses are added together. Does not consume curses.","pt-BR":"Um impacto mágico devastador em um inimigo. +10% por carga de maldição no alvo e +12% por servo vivo; bônus somados. Não consome maldições."},"id":"skill_death_verdict","level":20,"name":{"en":"Death's Verdict","pt-BR":"Veredito da Morte"},"type":"active"}],"weapon":{"en":"Grimoire","pt-BR":"Grimório"},"slug":"nymeris","roleFilter":"dano","cell":[256,256]},{"accent":"e75261","armor":{"en":"Heavy","pt-BR":"Pesada"},"class":{"en":"BERSERKER · DUELIST","pt-BR":"BERSERKER · DUELISTA"},"id":"hero_morvann","name":"Morvann","role":{"en":"MID / DUEL / SUSTAIN","pt-BR":"MID / DUELO / SUSTENTAÇÃO"},"skills":[{"cooldown":7.0,"description":{"en":"Delivers a physical slash to an enemy.","pt-BR":"Desfere um corte físico em um inimigo."},"id":"skill_morvann_twilight_cut","level":1,"name":{"en":"Twilight Slash","pt-BR":"Corte do Crepúsculo"},"type":"active"},{"cooldown":16.0,"description":{"en":"Delivers a physical strike and temporarily reduces the target's physical defense.","pt-BR":"Desfere um golpe físico e reduz temporariamente a defesa física do alvo."},"id":"skill_morvann_dark_rupture","level":4,"name":{"en":"Shadow Rupture","pt-BR":"Ruptura Sombria"},"type":"active"},{"cooldown":0.0,"description":{"en":"Direct physical hits steal life and apply marks. The third mark explodes, dealing damage and restoring HP.","pt-BR":"Acertos físicos diretos roubam vida e aplicam marcas. A terceira marca explode, causando dano e recuperando HP."},"id":"skill_morvann_mark_fury","level":8,"name":{"en":"Fury of Marks","pt-BR":"Fúria das Marcas"},"type":"passive"},{"cooldown":13.0,"description":{"en":"Charges an enemy, reduces its attack speed, and returns to formation.","pt-BR":"Investe contra um inimigo, reduz sua velocidade de ataque e retorna à formação."},"id":"skill_morvann_ruin_steps","level":12,"name":{"en":"Steps of Ruin","pt-BR":"Passos da Ruína"},"type":"active"},{"cooldown":0.0,"description":{"en":"Once per combat, survives lethal damage and enters a temporary frenzy. Must recover HP to survive the end of the effect.","pt-BR":"Uma vez por combate, sobrevive a dano letal e entra em fúria temporária. Precisa recuperar HP para sobreviver ao fim do efeito."},"id":"skill_morvann_unbreakable_will","level":16,"name":{"en":"Unbreakable Will","pt-BR":"Vontade Inquebrável"},"type":"passive"},{"cooldown":30.0,"description":{"en":"Physical strike that stuns and gains true damage against marked targets.","pt-BR":"Golpe físico que atordoa e ganha dano real contra alvos marcados."},"id":"skill_morvann_abyss_blade","level":20,"name":{"en":"Abyss Blade","pt-BR":"Lâmina do Abismo"},"type":"active"}],"weapon":{"en":"Sword","pt-BR":"Espada"},"slug":"morvann","roleFilter":"dano","cell":[320,256]},{"accent":"f6b84b","armor":{"en":"Light","pt-BR":"Leve"},"class":{"en":"SPEAR REGENT","pt-BR":"REGENTE DAS LANÇAS"},"id":"hero_vaelor","name":"Vaelor","role":{"en":"DPS / BASIC ATTACKS","pt-BR":"DPS / ATAQUES BÁSICOS"},"skills":[{"cooldown":9.0,"description":{"en":"Three physical spears apply a Spear Mark on contact. The third impact deals 20% more damage if at least five marks were already present.","pt-BR":"Três lanças físicas aplicam uma Marca de Lança por contato. O terceiro impacto causa 20% mais dano se já havia pelo menos cinco marcas."},"id":"skill_vaelor_shard_assault","level":1,"name":{"en":"Shard Charge","pt-BR":"Investida de Estilhaços"},"type":"active"},{"cooldown":12.0,"description":{"en":"Consumes an enemy's marks in a physical strike. Without marks, deals base damage. The main impact uses a single critical roll.","pt-BR":"Consome as marcas de um inimigo em um golpe físico. Sem marcas, aplica o dano base. O impacto principal usa um único crítico."},"id":"skill_vaelor_spectral_rupture","level":4,"name":{"en":"Spectral Rupture","pt-BR":"Ruptura Espectral"},"type":"active"},{"cooldown":0.0,"description":{"en":"Every four confirmed basic attacks, fires an additional spear and applies a mark. Extra spears do not trigger new shots.","pt-BR":"A cada quatro ataques básicos confirmados, dispara uma lança adicional e aplica uma marca. Lanças extras não geram novos disparos."},"id":"skill_vaelor_suspended_arsenal","level":8,"name":{"en":"Suspended Arsenal","pt-BR":"Arsenal Suspenso"},"type":"passive"},{"cooldown":15.0,"description":{"en":"Three spear waves hit up to four enemies and apply marks. Secondary targets receive 65% of the damage. While Vaelor is alive, the team gains +15% physical and magic penetration.","pt-BR":"Três ondas de lanças atingem até quatro inimigos e aplicam marcas. Alvos secundários recebem 65% do dano. Enquanto Vaelor estiver vivo, a equipe recebe +15% de penetração física e mágica."},"id":"skill_vaelor_extermination_circle","level":12,"name":{"en":"Circle of Extermination","pt-BR":"Círculo de Extermínio"},"type":"active"},{"cooldown":0.0,"description":{"en":"When Spectral Rupture consumes at least eight marks, fires two returning spears. Each impact applies a new mark.","pt-BR":"Ao consumir pelo menos oito marcas com Ruptura Espectral, dispara duas lanças de retorno. Cada impacto aplica uma nova marca."},"id":"skill_vaelor_regent_echo","level":16,"name":{"en":"Regent's Echo","pt-BR":"Eco do Regente"},"type":"passive"},{"cooldown":30.0,"description":{"en":"For eight seconds, fires seven spears and speeds up basic attacks. Only spears 2, 4, and 6 apply marks; none trigger basic attack procs.","pt-BR":"Durante oito segundos, dispara sete lanças e acelera os ataques básicos. Só as lanças 2, 4 e 6 aplicam marcas; nenhuma dispara procs de básico."},"id":"skill_vaelor_thousand_spears","level":20,"name":{"en":"Throne of a Thousand Spears","pt-BR":"Trono das Mil Lanças"},"type":"active"}],"weapon":{"en":"Floating spears","pt-BR":"Lanças flutuantes"},"slug":"vaelor","roleFilter":"dano","cell":[256,256]},{"accent":"8edafa","armor":{"en":"Heavy","pt-BR":"Pesada"},"class":{"en":"PRISMATIC GUARDIAN","pt-BR":"GUARDIÃ PRISMÁTICA"},"id":"hero_ceryndra","name":"Ceryndra","role":{"en":"TANK / MAGIC DEFENSE / AREA PROTECTION","pt-BR":"TANQUE / DEFESA MÁGICA / PROTEÇÃO EM ÁREA"},"skills":[{"cooldown":9.6,"description":{"en":"A crystal hits the target and explodes in an area, reducing enemies' magic ATK by 12% for 6 s. Also permanently increases Ceryndra's HP and defenses.","pt-BR":"Um cristal atinge o alvo e explode em área, reduzindo o ATQ mágico dos inimigos em 12% por 6 s. Também aumenta permanentemente o HP e as defesas de Ceryndra."},"id":"skill_ceryndra_sapphire_judgment","level":1,"name":{"en":"Sapphire Judgment","pt-BR":"Julgamento de Safira"},"type":"active"},{"cooldown":12.8,"description":{"en":"Reduces physical damage received by 30% for 5 s. When the stance ends, counterattacks with true damage.","pt-BR":"Reduz o dano físico recebido em 30% por 5 s. Ao terminar a postura, contra-ataca com dano real."},"id":"skill_ceryndra_diamond_stance","level":4,"name":{"en":"Diamond Stance","pt-BR":"Postura de Diamante"},"type":"active"},{"cooldown":0.0,"description":{"en":"Five crystals reduce the area damage received by the team. One crystal protects all allies per impact and recharges in 7 s.","pt-BR":"Cinco cristais reduzem o dano em área recebido pela equipe. Um cristal protege todos os aliados por impacto e recarrega em 7 s."},"id":"skill_ceryndra_five_sentinels","level":8,"name":{"en":"The Five Sentinels","pt-BR":"As Cinco Sentinelas"},"type":"passive"},{"cooldown":10.0,"description":{"en":"Protects allies for 7 s with magic shields based on Ceryndra's maximum HP and increases magic DEF while the shield lasts. Converts 10% of the magic damage received under this protection into a physical shield and healing for Ceryndra, split equally. While she is alive, the team receives 10% additional healing.","pt-BR":"Protege os aliados por 7 s com escudos mágicos baseados no HP máximo de Ceryndra e aumenta a DEF mágica enquanto o escudo durar. Converte 10% do dano mágico recebido sob a proteção em escudo físico e cura para Ceryndra, divididos igualmente. Enquanto ela estiver viva, a equipe recebe 10% de cura adicional."},"id":"skill_ceryndra_fragment_blessing","level":12,"name":{"en":"Blessing of Shards","pt-BR":"Bênção dos Fragmentos"},"type":"active"},{"cooldown":0.0,"description":{"en":"Increases magic DEF by 18% and regenerates HP every 3.5 s. Intercepting area magic damage strengthens the next punch with two shards, without stacking uses.","pt-BR":"Aumenta a DEF mágica em 18% e regenera HP a cada 3,5 s. Interceptar dano mágico em área fortalece o próximo soco com dois estilhaços, sem acumular usos."},"id":"skill_ceryndra_crystal_soul","level":16,"name":{"en":"Crystal Soul","pt-BR":"Alma de Cristal"},"type":"passive"},{"cooldown":28.0,"description":{"en":"Reduces incoming team magic area damage by 40% for 6 s. On ending, splits stored energy into shields for living heroes, until consumed or the stage ends.","pt-BR":"Reduz em 40% o dano mágico em área recebido pela equipe por 6 s. Ao terminar, divide a energia armazenada em escudo entre os heróis vivos, até ser consumido ou acabar a fase."},"id":"skill_ceryndra_storm_heart","level":20,"name":{"en":"Heart of the Storm","pt-BR":"Coração da Tempestade"},"type":"active"}],"weapon":{"en":"Floating prisms","pt-BR":"Prismas flutuantes"},"slug":"ceryndra","roleFilter":"tanque","cell":[256,256]},{"accent":"bd77d9","armor":{"en":"Light","pt-BR":"Leve"},"class":{"en":"Demonic","pt-BR":"Demoníaca"},"id":"hero_morgana","name":"Morgana","role":{"en":"DPS / MOBILITY","pt-BR":"DPS / MOBILIDADE"},"skills":[{"cooldown":8.0,"description":{"en":"At rank 1 deals 45% physical ATK to the priority target and 15% to others. Each rank adds 5% of these base values.","pt-BR":"No Nv.1 causa 45% do ATQ físico no alvo prioritário e 15% nos demais. Cada nível acrescenta 5% desses valores-base."},"id":"skill_morgana_scythe_dance","level":1,"name":{"en":"Scythe Dance","pt-BR":"Dança da Foice"},"type":"active"},{"cooldown":12.0,"description":{"en":"At rank 1 hits all enemies for 35% physical ATK and attempts to stun them for 3 s. Each rank adds 5% of base damage without increasing the stun.","pt-BR":"No Nv.1 atinge todos os inimigos com 35% do ATQ físico e tenta atordoá-los por 3 s. Cada nível acrescenta 5% do dano-base, sem aumentar o atordoamento."},"id":"skill_morgana_condemned_chains","level":4,"name":{"en":"Chains of the Condemned","pt-BR":"Correntes dos Condenados"},"type":"active"},{"cooldown":0.0,"description":{"en":"Grants 50 flat physical penetration, plus 35 per additional level. Each direct hit applies and refreshes Bleeding for 5 s, up to 4 stacks. Each stack deals 0.2% of the target’s maximum HP per second as physical damage, subject to defense and critical hits. Bleeding resists cleansing.","pt-BR":"Concede 50 de penetração física plana, mais 35 por nível adicional. Cada acerto direto aplica e renova Sangramento por 5 s, até 4 marcas. Cada marca causa 0,2% do HP máximo do alvo por segundo como dano físico, sujeito a defesa e crítico. Sangramento resiste à purificação."},"id":"skill_morgana_hemorrhage","level":8,"name":{"en":"Eternal Bleeding","pt-BR":"Sangramento Eterno"},"type":"passive"},{"cooldown":14.0,"description":{"en":"At rank 1 deals 120% physical ATK or 450% below 50% HP. Each rank adds 5% of these base values. Against bosses, damage is multiplied by 4.1 before defense.","pt-BR":"No Nv.1 causa 120% do ATQ físico ou 450% abaixo de 50% do HP. Cada nível acrescenta 5% desses valores-base. Contra chefes, o dano é multiplicado por 4,1 antes da defesa."},"id":"skill_morgana_execution","level":12,"name":{"en":"Execution","pt-BR":"Execução"},"type":"active"},{"cooldown":0.0,"description":{"en":"Every 5 s in combat, gains 5% stacking attack speed, plus 0.5 percentage points per additional level. The attack interval can reach 0.3 s. Stacks reset each battle.","pt-BR":"A cada 5 s de combate, ganha 5% de velocidade de ataque cumulativa, mais 0,5 ponto percentual por nível adicional. O intervalo de ataque pode cair até 0,3 s. As cargas zeram a cada combate."},"id":"skill_morgana_death_frenzy","level":16,"name":{"en":"Death Frenzy","pt-BR":"Frenesi da Morte"},"type":"passive"},{"cooldown":30.0,"description":{"en":"Channels against one enemy for 3 s. At rank 1 distributes at least 2200% physical ATK with a minimum of 100% per hit. Each rank adds 5% of these base values. Against bosses, damage is multiplied by 4.1 before defense.","pt-BR":"Canaliza por 3 s contra um inimigo. No Nv.1 distribui pelo menos 2200% do ATQ físico entre os golpes com mínimo de 100% por golpe. Cada nível acrescenta 5% desses valores-base. Contra chefes, o dano é multiplicado por 4,1 antes da defesa."},"id":"skill_morgana_soul_tempest","level":20,"name":{"en":"Soul Tempest","pt-BR":"Tempestade das Almas"},"type":"active"}],"weapon":{"en":"Scythe","pt-BR":"Foice"},"slug":"morgana","roleFilter":"dano","cell":[256,256]}]}
+{
+  "version": 1,
+  "heroes": [
+    {
+      "accent": "b88be6",
+      "armor": {
+        "en": "Cloth",
+        "pt-BR": "Tecido"
+      },
+      "class": {
+        "en": "MAGE",
+        "pt-BR": "MAGA"
+      },
+      "id": "hero_mira",
+      "name": "Mira",
+      "role": {
+        "en": "DPS / MAGIC",
+        "pt-BR": "DPS / MAGIA"
+      },
+      "skills": [
+        {
+          "cooldown": 5.0,
+          "description": {
+            "en": "Fires a magic projectile at one enemy. A critical hit can launch a follow-up projectile.",
+            "pt-BR": "Lança um projétil de dano mágico em um inimigo. Um crítico pode disparar um segundo projétil."
+          },
+          "id": "skill_arcane_ray",
+          "level": 1,
+          "name": {
+            "en": "Arcane Projectile",
+            "pt-BR": "Projétil Arcano"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 7.0,
+          "description": {
+            "en": "Bombards the enemy team and applies a burn that reduces healing received. Each cast strengthens the comets until the next stage.",
+            "pt-BR": "Bombardeia a equipe inimiga e aplica uma queimadura que reduz a cura recebida. Cada uso fortalece os cometas até a próxima fase."
+          },
+          "id": "skill_astral_rain",
+          "level": 6,
+          "name": {
+            "en": "Comet Shower",
+            "pt-BR": "Chuva de Cometas"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Each skill cast raises Mira’s magic ATK until the stage ends.",
+            "pt-BR": "Cada habilidade conjurada aumenta o ATQ mágico de Mira até o fim da fase."
+          },
+          "id": "skill_mystic_surge",
+          "level": 11,
+          "name": {
+            "en": "Mystic Overload",
+            "pt-BR": "Sobrecarga Mística"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 6.0,
+          "description": {
+            "en": "Deals area magic damage and reduces the physical and magic DEF of enemies hit. It also makes them vulnerable to Mira’s magic.",
+            "pt-BR": "Causa dano mágico em área e reduz a DEF física e mágica dos inimigos atingidos. Eles também ficam vulneráveis à magia de Mira."
+          },
+          "id": "skill_ruin_seal",
+          "level": 16,
+          "name": {
+            "en": "Astral Rupture",
+            "pt-BR": "Ruptura Astral"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 9.0,
+          "description": {
+            "en": "Protects the team with shields that absorb magic damage. It also shortens skill cooldowns and grants critical damage.",
+            "pt-BR": "Protege a equipe com escudos que absorvem dano mágico. Também acelera a recarga das habilidades e concede dano crítico."
+          },
+          "id": "skill_awakened_mind",
+          "level": 21,
+          "name": {
+            "en": "Arcane Veil",
+            "pt-BR": "Véu Arcano"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Mira’s critical hits deal extra true damage. That damage can critically hit, but it cannot trigger another Resonance.",
+            "pt-BR": "Os críticos de Mira geram dano real adicional. Esse dano pode ser crítico, mas não dispara outra Ressonância."
+          },
+          "id": "skill_arcane_echo",
+          "level": 26,
+          "name": {
+            "en": "Arcane Resonance",
+            "pt-BR": "Ressonância Arcana"
+          },
+          "type": "passive"
+        }
+      ],
+      "weapon": {
+        "en": "Staff",
+        "pt-BR": "Cajado"
+      },
+      "slug": "mira",
+      "roleFilter": "dano",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "83c9f4",
+      "armor": {
+        "en": "Heavy",
+        "pt-BR": "Pesada"
+      },
+      "class": {
+        "en": "WARRIOR",
+        "pt-BR": "GUERREIRO"
+      },
+      "id": "hero_kael",
+      "name": "Kael",
+      "role": {
+        "en": "TANK / DEFENSE",
+        "pt-BR": "TANQUE / DEFESA"
+      },
+      "skills": [
+        {
+          "cooldown": 4.0,
+          "description": {
+            "en": "Kael charges and strikes an enemy with his shield, with a chance to stun them.",
+            "pt-BR": "Kael avança e golpeia um inimigo com o escudo, com chance de atordoá-lo."
+          },
+          "id": "skill_shield_bash",
+          "level": 1,
+          "name": {
+            "en": "Guardian Charge",
+            "pt-BR": "Investida Guardiã"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 9.0,
+          "description": {
+            "en": "Kael taunts enemies and reinforces his own defenses. His team takes less damage while the barrier lasts.",
+            "pt-BR": "Kael provoca os inimigos e fortalece as próprias defesas. Sua equipe recebe menos dano enquanto a barreira durar."
+          },
+          "id": "skill_taunt",
+          "level": 4,
+          "name": {
+            "en": "Solar Shield",
+            "pt-BR": "Escudo Solar"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Raises Kael’s max HP, physical DEF and healing received. When he blocks a direct hit, he raises his shield and reduces physical or magic damage.",
+            "pt-BR": "Aumenta o HP máximo, a DEF física e a cura recebida por Kael. Ao bloquear um golpe direto, ele ergue o escudo e reduz o dano físico ou mágico."
+          },
+          "id": "skill_iron_skin",
+          "level": 8,
+          "name": {
+            "en": "Guardian's Aegis",
+            "pt-BR": "Égide do Guardião"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 7.0,
+          "description": {
+            "en": "Kael leaps into the enemy formation and channels with his sword raised. Blades of light strike living targets for physical damage. Wounded targets take increased final damage for 5 seconds.",
+            "pt-BR": "Kael salta ao centro da formação inimiga e canaliza com a espada erguida. Espadas de luz caem sobre os alvos vivos e causam dano físico. Os alvos feridos ficam vulneráveis a todo dano final por 5 segundos."
+          },
+          "id": "skill_whirlwind",
+          "level": 10,
+          "name": {
+            "en": "Lion's Judgment",
+            "pt-BR": "Julgamento do Leão"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Kael protects all backline allies while he is alive.",
+            "pt-BR": "Kael protege todos os aliados na retaguarda enquanto estiver vivo."
+          },
+          "id": "skill_guardian_oath",
+          "level": 16,
+          "name": {
+            "en": "Protector's Vow",
+            "pt-BR": "Voto do Protetor"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 12.0,
+          "description": {
+            "en": "Kael recovers some of his own HP and raises a shield. His physical and magical defenses increase while Fortify lasts.",
+            "pt-BR": "Kael recupera parte do próprio HP e ergue um escudo. Suas defesas física e mágica aumentam enquanto a fortificação durar."
+          },
+          "id": "skill_last_fortress",
+          "level": 20,
+          "name": {
+            "en": "Celestial Bulwark",
+            "pt-BR": "Muralha Celeste"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "pt-BR": "Espada e escudo",
+        "en": "Sword and shield"
+      },
+      "slug": "kael",
+      "roleFilter": "tanque",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "eed28c",
+      "armor": {
+        "en": "Cloth",
+        "pt-BR": "Tecido"
+      },
+      "class": {
+        "en": "PRIESTESS",
+        "pt-BR": "SACERDOTISA"
+      },
+      "id": "hero_aelia",
+      "name": "Aelia",
+      "role": {
+        "en": "SUPPORT / HEALING",
+        "pt-BR": "SUPORTE / CURA"
+      },
+      "skills": [
+        {
+          "cooldown": 6.0,
+          "description": {
+            "en": "Heals the team and removes effects that can be cleansed, such as poison and burns.",
+            "pt-BR": "Cura a equipe e remove efeitos purificáveis, como veneno e queimadura."
+          },
+          "id": "skill_healing_wind",
+          "level": 1,
+          "name": {
+            "en": "Healing Wind",
+            "pt-BR": "Vento Curativo"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 7.0,
+          "description": {
+            "en": "Fires darts that deal magic damage to all living enemies.",
+            "pt-BR": "Lança dardos que causam dano mágico a todos os inimigos vivos."
+          },
+          "id": "skill_nature_darts",
+          "level": 6,
+          "name": {
+            "en": "Nature Darts",
+            "pt-BR": "Dardos da Natureza"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Increases the healing and regeneration Aelia provides.",
+            "pt-BR": "Aumenta a cura e a regeneração concedidas por Aelia."
+          },
+          "id": "skill_natures_grace",
+          "level": 8,
+          "name": {
+            "en": "Nature's Grace",
+            "pt-BR": "Graça da Natureza"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 12.0,
+          "description": {
+            "en": "Creates a field that heals allies every second while Aelia is alive.",
+            "pt-BR": "Cria um campo que cura os aliados a cada segundo enquanto Aelia estiver viva."
+          },
+          "id": "skill_life_sanctuary",
+          "level": 12,
+          "name": {
+            "en": "Sanctuary of Life",
+            "pt-BR": "Santuário da Vida"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "The team gains physical and magic DEF and takes less critical damage while Aelia is alive.",
+            "pt-BR": "Enquanto Aelia estiver viva, a equipe ganha DEF física e mágica e recebe menos dano crítico."
+          },
+          "id": "skill_forest_embrace",
+          "level": 18,
+          "name": {
+            "en": "Forest's Embrace",
+            "pt-BR": "Abraço da Floresta"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 60.0,
+          "description": {
+            "en": "Revives a fallen ally. If all allies are alive, it heals the ally with the lowest HP percentage and recharges faster.",
+            "pt-BR": "Revive um aliado derrotado. Se todos estiverem vivos, cura quem tiver a menor porcentagem de HP e recarrega mais rápido."
+          },
+          "id": "skill_resurrection",
+          "level": 22,
+          "name": {
+            "en": "Resurrection",
+            "pt-BR": "Ressurreição"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Holy staff",
+        "pt-BR": "Cajado sagrado"
+      },
+      "slug": "aelia",
+      "roleFilter": "suporte",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "9ad568",
+      "armor": {
+        "en": "Light",
+        "pt-BR": "Leve"
+      },
+      "class": {
+        "en": "ARCHER",
+        "pt-BR": "ARQUEIRA"
+      },
+      "id": "hero_lyn",
+      "name": "Lyn",
+      "role": {
+        "en": "DPS / BASIC ATTACKS",
+        "pt-BR": "DPS / ATAQUES BÁSICOS"
+      },
+      "skills": [
+        {
+          "cooldown": 10.0,
+          "description": {
+            "en": "The arrow ignores part of the target’s physical DEF, deals extra damage to bosses, and applies poison that slows its attacks.",
+            "pt-BR": "A flecha ignora parte da DEF física, causa mais dano a chefes e aplica veneno que desacelera os ataques do alvo."
+          },
+          "id": "skill_piercing_arrow",
+          "level": 1,
+          "name": {
+            "en": "Precise Shot",
+            "pt-BR": "Disparo Preciso"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 16.0,
+          "description": {
+            "en": "Fires three waves at all enemies. The arrows split the damage across the waves and apply poison.",
+            "pt-BR": "Dispara três ondas contra todos os inimigos. As flechas dividem o dano entre as ondas e aplicam veneno."
+          },
+          "id": "skill_arrow_rain",
+          "level": 6,
+          "name": {
+            "en": "Arrow Rain",
+            "pt-BR": "Chuva de Flechas"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Increases Lyn’s critical chance and critical damage.",
+            "pt-BR": "Aumenta a chance de crítico e o dano crítico de Lyn."
+          },
+          "id": "skill_forest_instinct",
+          "level": 8,
+          "name": {
+            "en": "Elven Instinct",
+            "pt-BR": "Instinto Élfico"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 15.0,
+          "description": {
+            "en": "Temporarily speeds up Lyn’s basic attacks.",
+            "pt-BR": "Acelera temporariamente os ataques básicos de Lyn."
+          },
+          "id": "skill_wind_steps",
+          "level": 12,
+          "name": {
+            "en": "Forest Step",
+            "pt-BR": "Passo da Floresta"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Basic attacks that connect, including hits against shields, build Harmony and deal extra physical damage. Lyn loses the stacks on death or when changing stages.",
+            "pt-BR": "Acertos de ataques básicos, inclusive contra escudos, acumulam Harmonia e causam dano físico extra. Lyn perde as cargas ao morrer ou mudar de fase."
+          },
+          "id": "skill_forest_eyes",
+          "level": 16,
+          "name": {
+            "en": "Nature's Harmony",
+            "pt-BR": "Harmonia da Natureza"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 17.0,
+          "description": {
+            "en": "Raises the team’s physical and magic ATK. Lyn deals extra damage to poisoned enemies while the mark lasts.",
+            "pt-BR": "Aumenta o ATQ físico e mágico da equipe. Enquanto a marca durar, Lyn causa mais dano contra inimigos envenenados."
+          },
+          "id": "skill_hunters_mark",
+          "level": 20,
+          "name": {
+            "en": "Hunter's Mark",
+            "pt-BR": "Marca do Caçador"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Bow",
+        "pt-BR": "Arco"
+      },
+      "slug": "lyn",
+      "roleFilter": "dano",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "e79a48",
+      "armor": {
+        "en": "Heavy",
+        "pt-BR": "Pesada"
+      },
+      "class": {
+        "en": "FORGER · DVERIN",
+        "pt-BR": "FORJADOR · DVERIN"
+      },
+      "id": "hero_dorrik",
+      "name": "Dorrik",
+      "role": {
+        "en": "TANK / BRUISER",
+        "pt-BR": "TANQUE / BRUISER"
+      },
+      "skills": [
+        {
+          "cooldown": 5.0,
+          "description": {
+            "en": "Delivers a physical hammer strike that stuns. If the target is immune to stuns, the hit delays its next attack.",
+            "pt-BR": "Desfere um golpe físico de martelo que atordoa. Se o alvo for imune a atordoamento, o golpe atrasa seu próximo ataque."
+          },
+          "id": "skill_forge_hammer",
+          "level": 1,
+          "name": {
+            "en": "Forge Hammer",
+            "pt-BR": "Martelo da Forja"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Dorrik generates Heat by attacking, taking or absorbing damage, and using active skills. Higher Heat strengthens his ATK, DEF, and skills.",
+            "pt-BR": "Dorrik gera Calor ao atacar, sofrer ou absorver dano e usar habilidades ativas. Quanto maior o Calor, mais fortes ficam seu ATQ, sua DEF e suas habilidades."
+          },
+          "id": "skill_forge_heart",
+          "level": 1,
+          "name": {
+            "en": "Heart of the Forge",
+            "pt-BR": "Coração da Forja"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 8.0,
+          "description": {
+            "en": "Charges an enemy, deals physical damage, and temporarily lowers its defenses.",
+            "pt-BR": "Avança sobre um inimigo, causa dano físico e reduz temporariamente suas defesas."
+          },
+          "id": "skill_smith_charge",
+          "level": 4,
+          "name": {
+            "en": "Blacksmith's Charge",
+            "pt-BR": "Investida do Ferreiro"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "With enough Heat, replaces the basic attack with fiery area strikes and spins. Hits restore HP, and the sequence consumes Heat when it ends.",
+            "pt-BR": "Com Calor suficiente, substitui o ataque básico por golpes e giros flamejantes em área. Os acertos recuperam HP, e a sequência consome Calor ao terminar."
+          },
+          "id": "skill_forge_whirlwind",
+          "level": 8,
+          "name": {
+            "en": "Forge Whirlwind",
+            "pt-BR": "Torvelinho da Forja"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 12.0,
+          "description": {
+            "en": "Reduces damage taken and turns part of any prevented or absorbed damage into Pressure. The next hit spends that Pressure to deal extra damage.",
+            "pt-BR": "Reduz o dano recebido e transforma parte do dano evitado ou absorvido em Pressão. O próximo acerto gasta a Pressão para causar dano extra."
+          },
+          "id": "skill_anvil_stance",
+          "level": 12,
+          "name": {
+            "en": "Anvil Stance",
+            "pt-BR": "Postura da Bigorna"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 15.0,
+          "description": {
+            "en": "Leaps into the enemy group and hits all enemies on landing. Heat strengthens the impact, which also applies burns.",
+            "pt-BR": "Salta sobre o grupo inimigo e atinge todos ao aterrissar. O impacto fica mais forte com Calor e deixa queimaduras."
+          },
+          "id": "skill_forge_rupture",
+          "level": 20,
+          "name": {
+            "en": "Forge Rupture",
+            "pt-BR": "Ruptura da Forja"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Hammer",
+        "pt-BR": "Martelo"
+      },
+      "slug": "dorrik",
+      "roleFilter": "tanque",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "a2bafa",
+      "armor": {
+        "en": "Light",
+        "pt-BR": "Leve"
+      },
+      "class": {
+        "en": "BLADE DANCER · ELIN",
+        "pt-BR": "BLADE DANCER · ELIN"
+      },
+      "id": "hero_fae",
+      "name": "Fae",
+      "role": {
+        "en": "DPS / MOBILITY",
+        "pt-BR": "DPS / MOBILIDADE"
+      },
+      "skills": [
+        {
+          "cooldown": 6.0,
+          "description": {
+            "en": "Rushes one enemy with three slashes. Perfect Dance adds a slash.",
+            "pt-BR": "Avança sobre um inimigo com três cortes. Dança Perfeita acrescenta um corte."
+          },
+          "id": "skill_crescent_cut",
+          "level": 1,
+          "name": {
+            "en": "Crescent Slash",
+            "pt-BR": "Corte Crescente"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Hits build Rhythm and charge Perfect Dance. Keeping the same primary target builds Duel and increases damage against it.",
+            "pt-BR": "Os acertos acumulam Ritmo e alimentam Dança Perfeita. Repetir o alvo principal acumula Duelo e aumenta o dano contra ele."
+          },
+          "id": "skill_dance_rhythm",
+          "level": 1,
+          "name": {
+            "en": "Dance Rhythm",
+            "pt-BR": "Ritmo da Dança"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 6.0,
+          "description": {
+            "en": "Spins through the enemy group with five slashes. Perfect Dance adds two slashes.",
+            "pt-BR": "Gira e atinge o grupo inimigo com cinco cortes. Dança Perfeita acrescenta dois cortes."
+          },
+          "id": "skill_steel_petals",
+          "level": 4,
+          "name": {
+            "en": "Steel Petals",
+            "pt-BR": "Pétalas de Aço"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "After eight hits, performs an extra slash and reduces the cooldown with the most time remaining.",
+            "pt-BR": "Após oito acertos, desfere um corte extra e reduz a recarga da habilidade que ainda tem mais tempo restante."
+          },
+          "id": "skill_lethal_grace",
+          "level": 8,
+          "name": {
+            "en": "Deadly Grace",
+            "pt-BR": "Graça Letal"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 9.0,
+          "description": {
+            "en": "Dashes while untargetable and strikes. Perfect Dance strengthens the next skill.",
+            "pt-BR": "Avança sem poder ser escolhida como alvo e desfere um corte. Dança Perfeita fortalece a próxima habilidade."
+          },
+          "id": "skill_fox_step",
+          "level": 12,
+          "name": {
+            "en": "Fox Step",
+            "pt-BR": "Passo da Raposa"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 11.0,
+          "description": {
+            "en": "Delivers eight slashes, alternating between enemies. Perfect Dance adds two area slashes, with a stronger final strike.",
+            "pt-BR": "Desfere oito cortes, alternando os inimigos. Dança Perfeita acrescenta dois cortes em área, com um golpe final mais forte."
+          },
+          "id": "skill_thousand_blades_waltz",
+          "level": 20,
+          "name": {
+            "en": "Waltz of a Thousand Blades",
+            "pt-BR": "Valsa das Mil Lâminas"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Dual blades",
+        "pt-BR": "Lâminas duplas"
+      },
+      "slug": "fae",
+      "roleFilter": "dano",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "e5a94b",
+      "armor": {
+        "en": "Light",
+        "pt-BR": "Leve"
+      },
+      "class": {
+        "en": "BARD",
+        "pt-BR": "BARDA"
+      },
+      "id": "hero_bardo",
+      "name": "Nerissa",
+      "role": {
+        "en": "SUPPORT / UTILITY",
+        "pt-BR": "SUPORTE / UTILIDADE"
+      },
+      "skills": [
+        {
+          "cooldown": 4.0,
+          "description": {
+            "en": "Distributes seven notes of magic damage among enemies. Kills from the notes grant the team Funeral Harmony.",
+            "pt-BR": "Distribui sete notas de dano mágico entre os inimigos. Abates causados pelas notas concedem Harmonia Fúnebre à equipe."
+          },
+          "id": "bardo_skill_01",
+          "level": 1,
+          "name": {
+            "en": "Song of Death",
+            "pt-BR": "Canção da Morte"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Nerissa’s presence increases the team’s attack speed, cooldown reduction, and chance to dodge.",
+            "pt-BR": "A presença de Nerissa aumenta a velocidade de ataque, a redução de recarga e a chance de esquiva da equipe."
+          },
+          "id": "bardo_passive_01",
+          "level": 1,
+          "name": {
+            "en": "Spirit of Song",
+            "pt-BR": "Espírito da Canção"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 5.0,
+          "description": {
+            "en": "Draws attacks to a protected ally. Part of the HP they lose becomes healing for them and magic damage against a random enemy.",
+            "pt-BR": "Atrai ataques para um aliado protegido. Parte do HP que ele perde vira cura para ele e dano mágico contra um inimigo aleatório."
+          },
+          "id": "bardo_skill_02",
+          "level": 4,
+          "name": {
+            "en": "Siren's Song",
+            "pt-BR": "Canto da Sereia"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Every ten skills Nerissa casts, a note puts enemies to sleep and deals periodic true damage.",
+            "pt-BR": "A cada dez habilidades conjuradas por Nerissa, uma nota adormece os inimigos e causa dano real periódico."
+          },
+          "id": "bardo_passive_02",
+          "level": 8,
+          "name": {
+            "en": "Encore",
+            "pt-BR": "Encore"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 9.0,
+          "description": {
+            "en": "Heals and shields the team. The team gains critical chance and critical damage while an allied shield is active.",
+            "pt-BR": "Cura e protege a equipe com escudos. Enquanto houver um escudo aliado ativo, a equipe ganha chance de crítico e dano crítico."
+          },
+          "id": "bardo_skill_03",
+          "level": 12,
+          "name": {
+            "en": "Ballad of the Eternal Veil",
+            "pt-BR": "Balada do Véu Eterno"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 4.0,
+          "description": {
+            "en": "Strikes one enemy, heals living allies, and stores some of the damage. Every third cast also releases the entire reserve.",
+            "pt-BR": "Ataca um inimigo, cura os aliados vivos e guarda parte do dano. A cada terceiro uso, o golpe também libera toda a reserva."
+          },
+          "id": "bardo_skill_04",
+          "level": 20,
+          "name": {
+            "en": "Final Harmony",
+            "pt-BR": "Última Sintonia"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Instrument",
+        "pt-BR": "Instrumento"
+      },
+      "slug": "bardo",
+      "roleFilter": "suporte",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "ce96ef",
+      "armor": {
+        "en": "Heavy",
+        "pt-BR": "Pesada"
+      },
+      "class": {
+        "en": "RENEGADE MONK",
+        "pt-BR": "MONGE RENEGADO"
+      },
+      "id": "hero_kharun",
+      "name": "Kharun",
+      "role": {
+        "en": "OFF-TANK / CONTROL",
+        "pt-BR": "OFF-TANK / CONTROLE"
+      },
+      "skills": [
+        {
+          "cooldown": 7.0,
+          "description": {
+            "en": "Sweeps enemies in a line with the staff. The first target is pushed back and may collide with another enemy, damaging and stunning both.",
+            "pt-BR": "Varre os inimigos na mesma linha com o bastão. O primeiro alvo é empurrado e pode colidir com outro inimigo, causando dano e atordoamento aos dois."
+          },
+          "id": "skill_skybreak_staff",
+          "level": 1,
+          "name": {
+            "en": "Gale Rift",
+            "pt-BR": "Fenda do Vendaval"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Dodging or parrying primes a counter for the next basic attack that connects. Parrying also temporarily strengthens defenses.",
+            "pt-BR": "Esquivar ou aparar prepara um contragolpe para o próximo ataque básico que acertar. Aparar também reforça temporariamente as defesas."
+          },
+          "id": "skill_renegade_discipline",
+          "level": 1,
+          "name": {
+            "en": "Evasion Discipline",
+            "pt-BR": "Disciplina da Esquiva"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 10.0,
+          "description": {
+            "en": "Rushes a vulnerable caster and silences them on hit. Interrupting a cast extends the silence. Kharun returns under guard.",
+            "pt-BR": "Avança sobre um conjurador vulnerável e o silencia ao acertar. Interromper uma conjuração prolonga o silêncio. Kharun retorna protegido."
+          },
+          "id": "skill_exiles_step",
+          "level": 4,
+          "name": {
+            "en": "Silent Step",
+            "pt-BR": "Passo do Silêncio"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "The lower Kharun’s HP, the stronger his defenses and control resistance. Only the stance for his current HP applies.",
+            "pt-BR": "Quanto menor o HP de Kharun, mais fortes ficam suas defesas e sua resistência a controle. Só vale a postura correspondente ao HP atual."
+          },
+          "id": "skill_masterless_path",
+          "level": 8,
+          "name": {
+            "en": "Root in the Storm",
+            "pt-BR": "Raiz na Tempestade"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 8.0,
+          "description": {
+            "en": "Spins the staff three times, gaining protection and restoring HP on hit. The final sweep slows the attacks of enemies it hits.",
+            "pt-BR": "Gira o bastão três vezes, ganhando proteção e recuperando HP ao acertar. O último giro desacelera os ataques dos alvos atingidos."
+          },
+          "id": "skill_thousand_shadows",
+          "level": 12,
+          "name": {
+            "en": "Crosscurrent Sweep",
+            "pt-BR": "Giro da Contracorrente"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 16.0,
+          "description": {
+            "en": "Hits all enemies. Up to four regular enemies are lifted, interrupting their casts. Vulnerable bosses have their attacks slowed.",
+            "pt-BR": "Atinge todos os inimigos. Até quatro inimigos comuns são erguidos e têm suas conjurações interrompidas. Chefes vulneráveis têm os ataques desacelerados."
+          },
+          "id": "skill_profaned_king_pillar",
+          "level": 20,
+          "name": {
+            "en": "Tempest Column",
+            "pt-BR": "Coluna da Tormenta"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Celestial staff",
+        "pt-BR": "Bastão celestial"
+      },
+      "slug": "kharun",
+      "roleFilter": "controle",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "b789ed",
+      "armor": {
+        "en": "Cloth",
+        "pt-BR": "Tecido"
+      },
+      "class": {
+        "en": "NECROMANCER",
+        "pt-BR": "NECROMANTE"
+      },
+      "id": "hero_nymeris",
+      "name": "Nymeris",
+      "role": {
+        "en": "DPS / MAGIC",
+        "pt-BR": "DPS / MAGIA"
+      },
+      "skills": [
+        {
+          "cooldown": 2.6,
+          "description": {
+            "en": "Deals magic damage and applies Poison, Ruin, or Sentence. Prioritizes a missing curse or the one with the fewest stacks.",
+            "pt-BR": "Causa dano mágico e aplica Veneno, Ruína ou Sentença. Prioriza a maldição ausente ou com menos cargas."
+          },
+          "id": "skill_veil_plagues",
+          "level": 1,
+          "name": {
+            "en": "Veil Plagues",
+            "pt-BR": "Pragas do Véu"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 7.0,
+          "description": {
+            "en": "Summons or revives one servant per cast. If all three are alive, heals each one. Living servants follow Nymeris into the next stage.",
+            "pt-BR": "Invoca ou reanima um servo por uso. Com os três vivos, cura cada um. Os servos vivos acompanham Nymeris na próxima fase."
+          },
+          "id": "skill_condemned_awakening",
+          "level": 1,
+          "name": {
+            "en": "Awakening of the Condemned",
+            "pt-BR": "Despertar dos Condenados"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "When a servant falls, survivors gain ATK and DEF until they die. Nymeris also periodically heals living servants.",
+            "pt-BR": "Quando um servo cai, os sobreviventes ganham ATQ e DEF até morrerem. Nymeris também cura periodicamente os servos vivos."
+          },
+          "id": "skill_pact_of_three",
+          "level": 1,
+          "name": {
+            "en": "Pact of Three",
+            "pt-BR": "Pacto dos Três"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Souls persist across global stages until Nymeris dies. PvP, World Boss, and Dungeons start from zero.",
+            "pt-BR": "Almas persistem nas fases globais até Nymeris morrer. PvP, World Boss e Dungeons começam do zero."
+          },
+          "id": "skill_profane_ascension",
+          "level": 8,
+          "name": {
+            "en": "Unholy Ascension",
+            "pt-BR": "Ascensão Profana"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 9.0,
+          "description": {
+            "en": "Empowers living servants. The Executioner attacks faster, the Herald deals more damage, and the Bastion takes less damage.",
+            "pt-BR": "Fortalece os servos vivos. O Executor ataca mais rápido, o Arauto causa mais dano e o Bastião recebe menos dano."
+          },
+          "id": "skill_condemned_fury",
+          "level": 12,
+          "name": {
+            "en": "Fury of the Condemned",
+            "pt-BR": "Fúria dos Condenados"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 24.0,
+          "description": {
+            "en": "Deals magic damage to one enemy. Gains +10% damage per curse stack on the target and +12% per living servant. The strike does not consume the curses.",
+            "pt-BR": "Causa dano mágico a um inimigo. Ganha +10% de dano por carga de maldição no alvo e +12% por servo vivo. O golpe não consome as maldições."
+          },
+          "id": "skill_death_verdict",
+          "level": 20,
+          "name": {
+            "en": "Death's Verdict",
+            "pt-BR": "Veredito da Morte"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Grimoire",
+        "pt-BR": "Grimório"
+      },
+      "slug": "nymeris",
+      "roleFilter": "dano",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "e75261",
+      "armor": {
+        "en": "Heavy",
+        "pt-BR": "Pesada"
+      },
+      "class": {
+        "en": "BERSERKER · DUELIST",
+        "pt-BR": "BERSERKER · DUELISTA"
+      },
+      "id": "hero_morvann",
+      "name": "Morvann",
+      "role": {
+        "en": "MID / DUEL / SUSTAIN",
+        "pt-BR": "MID / DUELO / SUSTENTAÇÃO"
+      },
+      "skills": [
+        {
+          "cooldown": 7.0,
+          "description": {
+            "en": "Slashes one enemy for physical damage and applies an Abyss Mark if Mark Fury is unlocked.",
+            "pt-BR": "Desfere um corte físico em um inimigo e aplica Marca do Abismo se Fúria das Marcas estiver desbloqueada."
+          },
+          "id": "skill_morvann_twilight_cut",
+          "level": 1,
+          "name": {
+            "en": "Twilight Slash",
+            "pt-BR": "Corte do Crepúsculo"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 16.0,
+          "description": {
+            "en": "Strikes one enemy and lowers its physical DEF for a few seconds.",
+            "pt-BR": "Golpeia um inimigo e deixa sua DEF física reduzida por alguns segundos."
+          },
+          "id": "skill_morvann_dark_rupture",
+          "level": 4,
+          "name": {
+            "en": "Shadow Rupture",
+            "pt-BR": "Ruptura Sombria"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Direct physical hits steal life and apply Abyss Marks. The third mark detonates the existing marks, dealing damage and healing Morvann.",
+            "pt-BR": "Acertos físicos diretos roubam vida e aplicam Marcas do Abismo. A terceira marca detona as anteriores, causa dano e cura Morvann."
+          },
+          "id": "skill_morvann_mark_fury",
+          "level": 8,
+          "name": {
+            "en": "Fury of Marks",
+            "pt-BR": "Fúria das Marcas"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 13.0,
+          "description": {
+            "en": "Charges an enemy and slows its attacks before returning to formation.",
+            "pt-BR": "Investe contra um inimigo e desacelera seus ataques antes de retornar à formação."
+          },
+          "id": "skill_morvann_ruin_steps",
+          "level": 12,
+          "name": {
+            "en": "Steps of Ruin",
+            "pt-BR": "Passos da Ruína"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Once per battle, Morvann withstands lethal damage, resets his cooldowns, and goes into a frenzy. He must have more than 1 HP when the effect ends to survive.",
+            "pt-BR": "Uma vez por combate, Morvann resiste a dano letal, zera suas recargas e entra em fúria. Para sobreviver, precisa estar com mais de 1 HP ao fim do efeito."
+          },
+          "id": "skill_morvann_unbreakable_will",
+          "level": 16,
+          "name": {
+            "en": "Unbreakable Will",
+            "pt-BR": "Vontade Inquebrável"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 30.0,
+          "description": {
+            "en": "Stuns with a physical strike. If the target already has two Abyss Marks, the strike deals extra true damage.",
+            "pt-BR": "Atordoa com um golpe físico. Se o alvo já tiver duas Marcas do Abismo, o golpe causa dano real extra."
+          },
+          "id": "skill_morvann_abyss_blade",
+          "level": 20,
+          "name": {
+            "en": "Abyss Blade",
+            "pt-BR": "Lâmina do Abismo"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Sword",
+        "pt-BR": "Espada"
+      },
+      "slug": "morvann",
+      "roleFilter": "dano",
+      "cell": [
+        320,
+        256
+      ]
+    },
+    {
+      "accent": "f6b84b",
+      "armor": {
+        "en": "Light",
+        "pt-BR": "Leve"
+      },
+      "class": {
+        "en": "SPEAR REGENT",
+        "pt-BR": "REGENTE DAS LANÇAS"
+      },
+      "id": "hero_vaelor",
+      "name": "Vaelor",
+      "role": {
+        "en": "DPS / BASIC ATTACKS",
+        "pt-BR": "DPS / ATAQUES BÁSICOS"
+      },
+      "skills": [
+        {
+          "cooldown": 9.0,
+          "description": {
+            "en": "Fires three shards that apply Spear Marks. The final hit deals extra damage if the target already has enough marks.",
+            "pt-BR": "Lança três estilhaços que aplicam Marcas de Lança. O último impacto causa mais dano se o alvo já tiver marcas suficientes."
+          },
+          "id": "skill_vaelor_shard_assault",
+          "level": 1,
+          "name": {
+            "en": "Shard Charge",
+            "pt-BR": "Investida de Estilhaços"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 12.0,
+          "description": {
+            "en": "Consumes the target’s Spear Marks to strengthen a physical strike. Each mark consumed adds damage.",
+            "pt-BR": "Consome as Marcas de Lança do alvo para fortalecer um golpe físico. O bônus aumenta a cada marca consumida."
+          },
+          "id": "skill_vaelor_spectral_rupture",
+          "level": 4,
+          "name": {
+            "en": "Spectral Rupture",
+            "pt-BR": "Ruptura Espectral"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Landing basic attacks charges a bonus spear that applies a mark. The bonus shot does not charge the next spear.",
+            "pt-BR": "Ataques básicos bem-sucedidos carregam uma lança extra que aplica uma marca. Esse disparo não carrega a próxima lança."
+          },
+          "id": "skill_vaelor_suspended_arsenal",
+          "level": 8,
+          "name": {
+            "en": "Suspended Arsenal",
+            "pt-BR": "Arsenal Suspenso"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 15.0,
+          "description": {
+            "en": "Fires three waves of spears that apply marks. The team gains physical and magic penetration while Vaelor is alive.",
+            "pt-BR": "Dispara três ondas de lanças que aplicam marcas. Enquanto Vaelor estiver vivo, a equipe ganha penetração física e mágica."
+          },
+          "id": "skill_vaelor_extermination_circle",
+          "level": 12,
+          "name": {
+            "en": "Circle of Extermination",
+            "pt-BR": "Círculo de Extermínio"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "When Spectral Rupture consumes enough marks, two spears return to the target. Each hit applies a new mark.",
+            "pt-BR": "Quando a Ruptura Espectral consome marcas suficientes, duas lanças retornam ao alvo. Cada impacto aplica uma nova marca."
+          },
+          "id": "skill_vaelor_regent_echo",
+          "level": 16,
+          "name": {
+            "en": "Regent's Echo",
+            "pt-BR": "Eco do Regente"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 30.0,
+          "description": {
+            "en": "Speeds up basic attacks and fires seven spears over the duration. Only the second, fourth, and sixth apply marks.",
+            "pt-BR": "Acelera os ataques básicos e dispara sete lanças ao longo do efeito. Somente a segunda, a quarta e a sexta aplicam marcas."
+          },
+          "id": "skill_vaelor_thousand_spears",
+          "level": 20,
+          "name": {
+            "en": "Throne of a Thousand Spears",
+            "pt-BR": "Trono das Mil Lanças"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Floating spears",
+        "pt-BR": "Lanças flutuantes"
+      },
+      "slug": "vaelor",
+      "roleFilter": "dano",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "8edafa",
+      "armor": {
+        "en": "Heavy",
+        "pt-BR": "Pesada"
+      },
+      "class": {
+        "en": "PRISMATIC GUARDIAN",
+        "pt-BR": "GUARDIÃ PRISMÁTICA"
+      },
+      "id": "hero_ceryndra",
+      "name": "Ceryndra",
+      "role": {
+        "en": "TANK / MAGIC DEFENSE / AREA PROTECTION",
+        "pt-BR": "TANQUE / DEFESA MÁGICA / PROTEÇÃO EM ÁREA"
+      },
+      "skills": [
+        {
+          "cooldown": 9.6,
+          "description": {
+            "en": "Throws a crystal that explodes and reduces the magic damage dealt by enemies it hits. The skill also raises Ceryndra’s HP and defenses.",
+            "pt-BR": "Lança um cristal que explode e reduz o dano mágico causado pelos inimigos atingidos. A habilidade também aumenta o HP e as defesas de Ceryndra."
+          },
+          "id": "skill_ceryndra_sapphire_judgment",
+          "level": 1,
+          "name": {
+            "en": "Sapphire Judgment",
+            "pt-BR": "Julgamento de Safira"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 12.8,
+          "description": {
+            "en": "Ceryndra takes less physical damage during the stance. When it ends, she counters with true damage.",
+            "pt-BR": "Ceryndra recebe menos dano físico durante a postura. Ao terminar, contra-ataca com dano real."
+          },
+          "id": "skill_ceryndra_diamond_stance",
+          "level": 4,
+          "name": {
+            "en": "Diamond Stance",
+            "pt-BR": "Postura de Diamante"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Five crystals protect the team from area damage. Each impact uses one crystal’s protection, and each crystal recharges separately.",
+            "pt-BR": "Cinco cristais protegem a equipe contra dano em área. Cada impacto consome a proteção de um cristal, que recarrega separadamente."
+          },
+          "id": "skill_ceryndra_five_sentinels",
+          "level": 8,
+          "name": {
+            "en": "The Five Sentinels",
+            "pt-BR": "As Cinco Sentinelas"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 10.0,
+          "description": {
+            "en": "Grants the team magic shields with bonus magic DEF while they last. Part of the magic damage taken under this protection becomes healing and a physical shield for Ceryndra.",
+            "pt-BR": "Concede escudos mágicos à equipe, com bônus de DEF mágica enquanto durarem. Parte do dano mágico recebido sob essa proteção vira cura e escudo físico para Ceryndra."
+          },
+          "id": "skill_ceryndra_fragment_blessing",
+          "level": 12,
+          "name": {
+            "en": "Blessing of Shards",
+            "pt-BR": "Bênção dos Fragmentos"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Raises Ceryndra’s magic DEF, reduces magic damage taken, and restores HP over time. Intercepting area magic primes two shards for her next punch.",
+            "pt-BR": "Reforça a DEF mágica de Ceryndra, reduz o dano mágico recebido e regenera HP. Interceptar magia em área prepara dois estilhaços para o próximo soco."
+          },
+          "id": "skill_ceryndra_crystal_soul",
+          "level": 16,
+          "name": {
+            "en": "Crystal Soul",
+            "pt-BR": "Alma de Cristal"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 28.0,
+          "description": {
+            "en": "Protects the team from area magic and stores part of the damage prevented. When it ends, the stored energy is shared among living heroes as shields.",
+            "pt-BR": "Protege a equipe de magia em área e armazena parte do dano evitado. Ao terminar, divide a reserva em escudos para os heróis vivos."
+          },
+          "id": "skill_ceryndra_storm_heart",
+          "level": 20,
+          "name": {
+            "en": "Heart of the Storm",
+            "pt-BR": "Coração da Tempestade"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Floating prisms",
+        "pt-BR": "Prismas flutuantes"
+      },
+      "slug": "ceryndra",
+      "roleFilter": "tanque",
+      "cell": [
+        256,
+        256
+      ]
+    },
+    {
+      "accent": "bd77d9",
+      "armor": {
+        "en": "Light",
+        "pt-BR": "Leve"
+      },
+      "class": {
+        "en": "Demonic",
+        "pt-BR": "Demoníaca"
+      },
+      "id": "hero_morgana",
+      "name": "Morgana",
+      "role": {
+        "en": "DPS / MOBILITY",
+        "pt-BR": "DPS / MOBILIDADE"
+      },
+      "skills": [
+        {
+          "cooldown": 8.0,
+          "description": {
+            "en": "Sweeps through enemies with the scythe. The priority target takes more physical damage than the others.",
+            "pt-BR": "Varre os inimigos com a foice. O alvo prioritário recebe mais dano físico que os demais."
+          },
+          "id": "skill_morgana_scythe_dance",
+          "level": 1,
+          "name": {
+            "en": "Scythe Dance",
+            "pt-BR": "Dança da Foice"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 12.0,
+          "description": {
+            "en": "Hits all enemies for physical damage and attempts to stun them.",
+            "pt-BR": "Atinge todos os inimigos com dano físico e tenta atordoá-los."
+          },
+          "id": "skill_morgana_condemned_chains",
+          "level": 4,
+          "name": {
+            "en": "Chains of the Condemned",
+            "pt-BR": "Correntes dos Condenados"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Increases physical penetration. Direct hits apply and refresh Bleeding for 5 s, up to 4 stacks. Each stack deals physical damage every second equal to 0.2% of the target’s maximum HP. This damage can critically hit, and cleansing does not remove the stacks.",
+            "pt-BR": "Aumenta a penetração física. Acertos diretos aplicam e renovam Sangramento por 5 s, até 4 marcas. Cada marca causa dano físico por segundo igual a 0,2% do HP máximo do alvo. O dano pode ser crítico, e a purificação não remove as marcas."
+          },
+          "id": "skill_morgana_hemorrhage",
+          "level": 8,
+          "name": {
+            "en": "Eternal Bleeding",
+            "pt-BR": "Sangramento Eterno"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 14.0,
+          "description": {
+            "en": "Delivers a stronger physical strike against targets below half HP. Deals extra damage to bosses.",
+            "pt-BR": "Desfere um golpe físico mais forte contra alvos abaixo de metade do HP. Causa dano extra a chefes."
+          },
+          "id": "skill_morgana_execution",
+          "level": 12,
+          "name": {
+            "en": "Execution",
+            "pt-BR": "Execução"
+          },
+          "type": "active"
+        },
+        {
+          "cooldown": 0.0,
+          "description": {
+            "en": "Builds attack speed every 5 s. The attack interval can drop to 0.3 s. Stacks reset each battle.",
+            "pt-BR": "Acumula velocidade de ataque a cada 5 s. O intervalo entre ataques pode cair até 0,3 s. As cargas reiniciam a cada combate."
+          },
+          "id": "skill_morgana_death_frenzy",
+          "level": 16,
+          "name": {
+            "en": "Death Frenzy",
+            "pt-BR": "Frenesi da Morte"
+          },
+          "type": "passive"
+        },
+        {
+          "cooldown": 30.0,
+          "description": {
+            "en": "Channels a series of physical strikes against one enemy. Attack speed increases the number of strikes, and bosses take extra damage.",
+            "pt-BR": "Canaliza uma sequência de golpes físicos contra um inimigo. A velocidade de ataque aumenta o número de golpes, e chefes recebem dano extra."
+          },
+          "id": "skill_morgana_soul_tempest",
+          "level": 20,
+          "name": {
+            "en": "Soul Tempest",
+            "pt-BR": "Tempestade das Almas"
+          },
+          "type": "active"
+        }
+      ],
+      "weapon": {
+        "en": "Scythe",
+        "pt-BR": "Foice"
+      },
+      "slug": "morgana",
+      "roleFilter": "dano",
+      "cell": [
+        256,
+        256
+      ]
+    }
+  ]
+}

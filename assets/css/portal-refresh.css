@@ -12,7 +12,7 @@
   background: #0a1521;
 }
 .portal-home .home-hero::before {
-  background: linear-gradient(90deg,#07111e 14%,#0d1d2bc7 59%,#101c2f76), url('../portal/abertura.webp') center 44% / cover !important;
+  background: linear-gradient(90deg,#07111e 14%,#0d1d2bc7 59%,#101c2f76), url('../portal/hero-0890.webp') center 44% / cover !important;
   filter: none;
   opacity: .62 !important;
 }

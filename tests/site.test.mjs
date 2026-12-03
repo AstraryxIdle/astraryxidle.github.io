@@ -13,7 +13,7 @@ test('homepage keeps one download, all five worlds and thirteen heroes', () => {
   assert.equal((home.match(/id="download"/g) || []).length, 1);
   assert.equal((home.match(/class="world-card"/g) || []).length, 5);
   assert.equal((home.match(/data-hero-category="/g) || []).length, 13);
-  assert.equal((home.match(/data-gallery-type="/g) || []).length, 15);
+  assert.equal((home.match(/data-gallery-type="/g) || []).length, 19);
   for (const id of ['inicio','download','mundos','personagens','sistemas','galeria','atualizacoes','comunidade'])
     assert.ok(home.includes('id="' + id + '"'), 'Missing section: ' + id);
 });
@@ -23,14 +23,14 @@ test('visitor can reach APK early without losing release validation', () => {
   for (const hook of ['data-release-version','data-release-status','data-release-download','data-release-notes','data-release-action','data-release-size'])
     assert.ok(home.includes(hook), 'Missing release hook: ' + hook);
   assert.match(home,/releases\.js|app\.js/);
-  assert.ok(read('config.js').includes("previewVersion: '0.8.8.5'"));
+  assert.ok(read('config.js').includes("previewVersion: '0.8.9.0'"));
   assert.match(read('releases.js'),/selectPublicApkRelease/);
 });
 
 test('illustrated notes cover both APKs and use the current universal download', () => {
   assert.ok(home.includes('class="release-notes-feature"'));
   assert.ok(home.includes('aria-labelledby="release-notes-feature-title"'));
-  assert.ok(home.includes('href="updates/v0.8.8.5/index.html">Explorar todas as novidades'));
+  assert.ok(home.includes('href="updates/v0.8.9.0/index.html">Explorar todas as novidades'));
   assert.ok(home.includes('Astraryx Idle 0.8.7.6'));
   const current = read('updates/v0.8.7.6/index.html');
   assert.ok(current.includes('releases/download/v0.8.7.6/Astraryx-Idle-v0.8.7.6-universal.apk'));
@@ -108,9 +108,9 @@ test('progressive enhancement includes hero filters, gallery filters and searcha
 });
 
 test('homepage, historical index and current notes have no missing local href/src references', () => {
-  for (const page of ['index.html','updates/index.html','updates/v0.8.8.5/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
+  for (const page of ['index.html','updates/index.html','updates/v0.8.9.0/index.html','updates/v0.8.8.5/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
     const content=read(page);
-    const links=[...content.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]);
+    const links=[...content.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]);
     for (const href of links) {
       if (/^(?:#|https?:|mailto:|data:|javascript:)/i.test(href)) continue;
       const target=href.split(/[?#]/)[0]; if(!target) continue;
@@ -130,8 +130,8 @@ test('public editorial update metadata is current, unique, and has notes pages',
     assert.ok(existsSync(resolve(root,update.path)), 'Missing notes '+update.path);
   }
   for (const [index, slug] of ['v0.8.8.5','v0.8.8.4','v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
-    assert.equal(content.updates[index].slug, slug);
-    assert.equal(content.updates[index].release_confirmed, true);
+    assert.equal(content.updates[index + 1].slug, slug);
+    assert.equal(content.updates[index + 1].release_confirmed, true);
   }
   const currentNotes = read('updates/v0.7.6/index.html');
   for (const marker of ['Dorrik','Convergência do Abismo','Catalisador','Português'])
@@ -144,6 +144,24 @@ test('public editorial update metadata is current, unique, and has notes pages',
   assert.ok(game.heroes.some(hero => hero.name === 'Morvann'));
   for (const name of ['Vaelor','Ceryndra']) assert.ok(game.heroes.some(hero => hero.name === name));
   assert.ok(game.worlds.some(world => world.name === 'Abismo da Corrupção'));
+});
+
+test('80900 notes use four local MP4 examples with posters and refreshed portal art', () => {
+  const notes = read('updates/v0.8.9.0/index.html');
+  assert.match(notes, /Build 80900/);
+  assert.match(notes, /Astraryx-Idle-v0\.8\.9\.0-universal\.apk/);
+  assert.equal((notes.match(/<video\b/g) || []).length, 4);
+  assert.equal((notes.match(/<video[^>]+controls[^>]+preload="none"/g) || []).length, 4);
+  for (const name of ['nythor','skarnath','dragao','inverno']) {
+    assert.match(notes, new RegExp('poster="media/' + name + '\\.webp"'));
+    const video = readFileSync(resolve(root, 'updates/v0.8.9.0/media/' + name + '.mp4'));
+    assert.equal(video.subarray(4, 8).toString(), 'ftyp', name);
+    assert.ok(video.indexOf('moov') < video.indexOf('mdat'), name + ' must support faststart');
+  }
+  assert.match(home,/assets\/portal\/hero-0890\.webp/);
+  for (let i = 1; i <= 5; i++) assert.ok(home.includes('assets/screenshots/v0890/mundo-' + i + '.webp'));
+  assert.ok(history.includes('href="v0.8.9.0/index.html"'));
+  assert.ok(read('sitemap.xml').includes('/updates/v0.8.9.0/'));
 });
 
 

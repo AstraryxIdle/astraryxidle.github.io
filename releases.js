@@ -1,4 +1,4 @@
-import { siteConfig } from './config.js?v=20261201-v0885';
+import { siteConfig } from './config.js?v=20261203-v0890';
 import { trackEvent } from './analytics.js';
 import { translate } from './i18n.js?v=20261201-v0885';
 
@@ -30,9 +30,11 @@ function repositoryUrl(value, config, kind) {
   } catch { return null; }
 }
 
-function localNotesUrl(config) {
+function localNotesUrl(tag, config) {
+  const path = matchesPreview(tag, config) ? config.notesPath : config.historicalLocalNotes?.[tag];
+  if (typeof path !== 'string') return null;
   try {
-    const url = new URL(config.notesPath, moduleRoot);
+    const url = new URL(path, moduleRoot);
     // Configured notes stay inside the package; do not permit remote redirects.
     return url.href.startsWith(moduleRoot.href) ? url.href : null;
   } catch { return null; }
@@ -73,7 +75,7 @@ export function selectPublicApkRelease(list, options = {}) {
       assetSizeBytes: apk.size,
       downloadUrl: repositoryUrl(apk.browser_download_url, config, 'apk'),
       releaseUrl,
-      notesUrl: matchesPreview(tagName, config) ? localNotesUrl(config) : releaseUrl,
+      notesUrl: localNotesUrl(tagName, config) || releaseUrl,
       published,
     });
   }
@@ -171,7 +173,7 @@ export function renderReleaseState(root, state, options = {}) {
   const status = state.status === 'available' && !download ? 'unavailable' : state.status;
   let notes = null;
   if (download) {
-    notes = matchesPreview(release.tagName || '', config) ? localNotesUrl(config) : repositoryUrl(release.notesUrl, config, 'notes');
+    notes = localNotesUrl(release.tagName || '', config) || repositoryUrl(release.notesUrl, config, 'notes');
   }
   text(root, 'status', t(download ? `APK público disponível para Android${release.prerelease ? ' · versão Beta' : ''}.` : messages[status] || messages.error));
   text(root, 'version', download ? release.tagName : t('Disponibilidade futura'));
