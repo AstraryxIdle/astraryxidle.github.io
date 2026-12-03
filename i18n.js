@@ -1,8 +1,8 @@
 // Curated English copy for the public website. The original Portuguese stays in HTML.
 const english = {
-  "Astraryx Idle v0.8.9.0. Nythor e Skarnath nas Dungeons Infinitas, Kael e Nymeris renovados e novos golpes dos chefes da campanha.": "Astraryx Idle v0.8.9.0. Nythor and Skarnath in Infinite Dungeons, updated Kael and Nymeris, and new moves for campaign bosses.",
-  "Nythor e Skarnath nas Dungeons Infinitas, Kael e Nymeris renovados e novos golpes dos chefes da campanha.": "Nythor and Skarnath in Infinite Dungeons, updated Kael and Nymeris, and new moves for campaign bosses.",
-  "Monte sua equipe, atravesse cinco mundos e desafie os guardiões das Dungeons Infinitas.": "Build your party, cross five worlds and challenge the guardians of the Infinite Dungeons.",
+  "Astraryx Idle v0.8.9.0. Playtest das Dungeons na conta DEV, Kael e Nymeris renovados e novos golpes dos chefes da campanha.": "Astraryx Idle v0.8.9.0. Dungeon playtesting on the DEV account, updated Kael and Nymeris, and new moves for campaign bosses.",
+  "Playtest das Dungeons na conta DEV, Kael e Nymeris renovados e novos golpes dos chefes da campanha.": "Dungeon playtesting on the DEV account, updated Kael and Nymeris, and new moves for campaign bosses.",
+  "Monte sua equipe e atravesse cinco mundos. As Dungeons Infinitas estão em teste na conta DEV.": "Build your party and cross five worlds. Infinite Dungeons are being tested on the DEV account.",
   "Nymeris e Kael diante de um portal azul entre as ruínas de Astraryx": "Nymeris and Kael face a blue portal amid the ruins of Astraryx",
   "ATUALIZAÇÃO EM DESTAQUE · V0.8.9.0": "FEATURED UPDATE · V0.8.9.0",
   "Nova atualização · V0.8.9.0": "New update · V0.8.9.0",
@@ -13,7 +13,7 @@ const english = {
   "Os cinco mundos de Astraryx": "The five worlds of Astraryx",
   "Do Vale Esmeralda ao Abismo da Corrupção, atravesse 2.150 fases e prepare a equipe para os chefes de cada região.": "Cross 2,150 stages from the Emerald Vale to the Abyss of Corruption and prepare your party for the bosses of each region.",
   "Cárcere Glacial e Abismo Sombrio": "Glacial Prison and Shadow Abyss",
-  "Enfrente Skarnath na prisão de gelo e Nythor sob o eclipse do Vazio. Selecione o andar, veja os saques e acompanhe seu progresso no ranking.": "Face Skarnath in the icebound prison and Nythor beneath the Void eclipse. Choose a floor, check the loot and track your progress on the leaderboard.",
+  "Skarnath guarda a prisão de gelo. Nythor espera sob o eclipse do Vazio. O teste dos dois desafios e dos tickets está restrito à conta DEV.": "Skarnath guards the icebound prison. Nythor waits beneath the Void eclipse. Testing for both challenges and tickets is limited to the DEV account.",
   "Conheça os desafios →": "Explore the challenges →",
   "Nythor diante da equipe na arena do Abismo Sombrio": "Nythor faces the party in the Shadow Abyss arena",
   "Tela atual de atributos e evolução de Nymeris": "Nymeris's current stats and progression screen",

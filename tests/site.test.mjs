@@ -150,6 +150,10 @@ test('80900 notes use four local MP4 examples with posters and refreshed portal 
   const notes = read('updates/v0.8.9.0/index.html');
   assert.match(notes, /Build 80900/);
   assert.match(notes, /Astraryx-Idle-v0\.8\.9\.0-universal\.apk/);
+  assert.match(notes, /apenas a conta DEV pode iniciar/);
+  assert.match(notes, /Only the DEV account/);
+  assert.match(notes, /ranking|classificação/i);
+  assert.match(notes, /a cada seis horas/);
   assert.equal((notes.match(/<video\b/g) || []).length, 4);
   assert.equal((notes.match(/<video[^>]+controls[^>]+preload="none"/g) || []).length, 4);
   for (const name of ['nythor','skarnath','dragao','inverno']) {
