@@ -8,11 +8,12 @@
       "title": "Abismo Sombrio",
       "title_origin": "Notas ilustradas da versão",
       "summary": "Playtest das Dungeons na conta DEV, Kael e Nymeris renovados e novos golpes dos chefes da campanha.",
-      "status": "prepared_beta",
-      "status_label": "Notas da beta",
-      "release_confirmed": false,
+      "status": "published_beta",
+      "status_label": "Beta pública com APK",
+      "release_confirmed": true,
       "document_date": "2026-12-03",
-      "path": "updates/v0.8.9.0/index.html"
+      "path": "updates/v0.8.9.0/index.html",
+      "published_at": "2026-12-03T06:28:11Z"
     },
     {
       "version": "0.8.8.5",

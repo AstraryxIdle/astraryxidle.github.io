@@ -9,7 +9,7 @@ const english = {
   "Atualização anterior · V0.8.8.5": "Previous update · V0.8.8.5",
   "Ler notas V0.8.9.0 →": "Read V0.8.9.0 notes →",
   "Ler notas V0.8.9.0": "Read V0.8.9.0 notes",
-  "0.8.9.0 · Notas da beta": "0.8.9.0 · Beta notes",
+  "0.8.9.0 · APK publicado": "0.8.9.0 · APK available",
   "Os cinco mundos de Astraryx": "The five worlds of Astraryx",
   "Do Vale Esmeralda ao Abismo da Corrupção, atravesse 2.150 fases e prepare a equipe para os chefes de cada região.": "Cross 2,150 stages from the Emerald Vale to the Abyss of Corruption and prepare your party for the bosses of each region.",
   "Cárcere Glacial e Abismo Sombrio": "Glacial Prison and Shadow Abyss",
