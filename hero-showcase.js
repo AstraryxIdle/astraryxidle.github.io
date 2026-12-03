@@ -1,4 +1,4 @@
-import { getLanguage, t } from './i18n.js?v=20261203-v0890';
+import { getLanguage, t } from './i18n.js?v=20261203-v0890-public';
 
 const viewer = document.querySelector('[data-hero-profile]');
 if (viewer) {

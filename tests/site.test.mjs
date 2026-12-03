@@ -150,10 +150,13 @@ test('80900 notes use four local MP4 examples with posters and refreshed portal 
   const notes = read('updates/v0.8.9.0/index.html');
   assert.match(notes, /Build 80900/);
   assert.match(notes, /Astraryx-Idle-v0\.8\.9\.0-universal\.apk/);
-  assert.match(notes, /apenas a conta DEV pode iniciar/);
-  assert.match(notes, /Only the DEV account/);
+  assert.doesNotMatch(notes, /conta DEV|DEV account|playtest|0\.8\.9\.1/i);
+  assert.match(notes, /A Câmara está prevista para uma atualização futura/);
+  assert.match(notes, /Primordial Chamber is planned for a future update/);
   assert.match(notes, /ranking|classificação/i);
   assert.match(notes, /a cada seis horas/);
+  assert.equal((notes.match(/data-turntable=/g) || []).length, 2);
+  assert.equal((notes.match(/class="skill"/g) || []).length, 12);
   assert.equal((notes.match(/<video\b/g) || []).length, 4);
   assert.equal((notes.match(/<video[^>]+controls[^>]+preload="none"/g) || []).length, 4);
   for (const name of ['nythor','skarnath','dragao','inverno']) {
