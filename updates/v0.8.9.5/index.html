@@ -1,20 +1,127 @@
 <!doctype html>
 <html lang="pt-BR">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b28">
-<title>Astraryx Idle · Atualização 0.8.9.5</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Confira a nova HUD, os resumos de combate, o Atlas, a Grande Têmpera e o presente da atualização 0.8.9.5 de Astraryx Idle.">
+<title>Notas da atualização 0.8.9.5 | Astraryx Idle</title>
 <style>
-*{box-sizing:border-box}html{color-scheme:dark;background:#0c1420;color:#eee9de;font:1rem/1.6 system-ui,sans-serif}body{margin:0}main{max-width:48rem;margin:auto;padding:clamp(1.2rem,5vw,4rem)}header{border-bottom:1px solid #807050;padding-bottom:1.4rem}small{color:#ddc086;letter-spacing:.09em}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12;text-wrap:balance}h1{font-size:clamp(2.4rem,8vw,4rem);margin:.6rem 0;color:#fff3d5}h2{font-size:1.65rem;color:#e8cc95;margin:2rem 0 .5rem}p{margin:.5rem 0 1rem}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.65rem;border-bottom:1px solid #344355}th{color:#b5d8ef}td:last-child,th:last-child{text-align:right}a{color:#f2d292;text-underline-offset:.2em}footer{margin-top:2.5rem}
+  :root { color-scheme: dark; --ink: #f3ebdd; --muted: #b7c9e2; --gold: #e5ba62; --line: #3d516d; }
+  * { box-sizing: border-box; }
+  html { background: #0b1220; color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+  body { margin: 0; }
+  .shell { width: min(72rem, 100% - 2rem); margin-inline: auto; }
+  .masthead { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .masthead a { font-family: Georgia, serif; font-weight: bold; }
+  .hero { display: grid; align-items: end; min-height: 26rem; padding-block: 4rem 2.5rem; background: linear-gradient(90deg, #0b1220 4%, #0b1220b8 52%, #0b122038), linear-gradient(0deg, #0b1220, transparent 65%), url('/assets/portal/hero-0890.webp') center 45% / cover; }
+  h1, h2, h3 { font-family: Georgia, serif; text-wrap: balance; line-height: 1.13; }
+  h1 { max-width: 15ch; font-size: clamp(2.65rem, 8vw, 6rem); margin: .25em 0; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.55rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.23rem; margin: 1.2rem 0 .6rem; }
+  p { margin: .4rem 0 1rem; }
+  .hero p { max-width: 37rem; }
+  .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+  a { color: #ffdb93; text-underline-offset: .22em; }
+  a:focus-visible { outline: 2px solid #77c8ef; outline-offset: 4px; }
+  .cta { display: inline-block; padding: .72rem 1.15rem; background: #e5ba62; color: #121a28; font-weight: 750; text-decoration: none; }
+  .contents { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; border-block: 1px solid var(--line); padding: .85rem 0; }
+  .contents a { padding-block: .25rem; }
+  section { padding: 2.1rem 0; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; }
+  .card { background: #132036; border: 1px solid var(--line); border-top: 2px solid #bb9450; padding: 1rem; }
+  .card h3 { margin: 0 0 .45rem; }
+  .card p { color: var(--muted); margin: 0; }
+  .gift { background: linear-gradient(120deg, #241e35, #132036); border: 1px solid #8a6c50; padding: 1.25rem; }
+  .gift strong { color: #ffdb93; }
+  ul { padding-inline-start: 1.2rem; }
+  li + li { margin-top: .52rem; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .65rem .55rem; border-bottom: 1px solid var(--line); }
+  th { color: #a2def8; }
+  th:last-child, td:last-child { text-align: right; }
+  footer { padding: 1.5rem 0 2.5rem; }
+  @media (max-width: 38rem) { .hero { min-height: 0; padding-block: 3.1rem 1.7rem; background-position: center, center, 64% center; } }
 </style>
-<main>
-<header><small>ASTRARYX IDLE · VERSÃO 0.8.9.5</small>
-<h1>Forja e chefes em combate</h1>
-<p>Consulte o que falta para refinar seu equipamento e prepare a formação para chefes que atacam com mais frequência.</p></header>
-<section><h2>A Grande Têmpera</h2><p>A aba Refino reúne os materiais da tentativa e o progresso da têmpera. Acompanhe quanto dano ainda falta, troque o herói ou a peça e compare os atributos antes de confirmar. Cada catalisador custa 50 gemas.</p></section>
-<section><h2>Chefes de campanha</h2><p>Os chefes dos dois primeiros mundos ganharam defesa, incluindo os encontros extras. No Vulcão Infernal, o Cadinho ganhou 33.333 de vida e os demais chefes ganharam 75.000. Consulte a ficha de cada chefe no Atlas para ver atributos, habilidades e recargas.</p></section>
-<section><h2>Dungeons Infinitas</h2><p>Os ataques básicos acontecem nos intervalos abaixo antes de efeitos de velocidade. Skarnath recolhe o punho mais rapidamente depois do impacto.</p>
-<table><thead><tr><th scope="col">Chefe</th><th scope="col">Intervalo base</th></tr></thead><tbody><tr><td>Skarnath</td><td>1,55 s</td></tr><tr><td>Vaelkor</td><td>2,00 s</td></tr><tr><td>Nythor</td><td>1,85 s</td></tr></tbody></table></section>
-<footer><a href="https://github.com/AstraryxIdle/astraryx-releases/releases/tag/v0.8.9.5">Abrir a versão 0.8.9.5 para Android</a></footer>
+</head>
+<body>
+<div class="masthead"><div class="shell"><a href="/">Astraryx Idle</a></div></div>
+<header class="hero">
+  <div class="shell">
+    <div class="eyebrow">Notas da atualização · <time datetime="2026-12-05">5 de dezembro de 2026</time></div>
+    <h1>Astraryx Idle 0.8.9.5</h1>
+    <p>Um novo visual para a campanha e os resumos de combate, um Atlas com fichas mais completas e chefes mais exigentes nos cinco mundos.</p>
+    <a class="cta" href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.9.5/Astraryx-Idle-v0.8.9.5-universal.apk">Baixar para Android</a>
+  </div>
+</header>
+<main class="shell" id="notas">
+  <nav class="contents" aria-label="Nesta atualização">
+    <a href="#destaques">Destaques</a><a href="#presente">Presente</a><a href="#interface">Interface</a><a href="#chefes">Chefes</a><a href="#correcoes">Correções</a>
+  </nav>
+  <section id="destaques">
+    <h2>Destaques da atualização</h2>
+    <div class="grid">
+      <article class="card"><h3>Um brasão para cada mundo</h3><p>A campanha ganha estandartes, placas de fase e comandos de combate com a identidade visual de cada região.</p></article>
+      <article class="card"><h3>Resumo de combate</h3><p>Veja quem causou dano, curou, recebeu dano e absorveu golpes com escudo, com retratos e barras por herói.</p></article>
+      <article class="card"><h3>Atlas e Grande Têmpera</h3><p>Confira as habilidades dos chefes no mapa e acompanhe o progresso da sua peça logo abaixo do refino.</p></article>
+    </div>
+  </section>
+  <section id="presente">
+    <h2>Presente da atualização</h2>
+    <div class="gift">
+      <p>Para comemorar a atualização da HUD do jogo, o novo resumo e a atualização do Atlas, espero que gostem. Obrigado por jogar!</p>
+      <p>Se sua conta já estava cadastrada no dia do envio, abra o <strong>Correio</strong> e resgate:</p>
+      <ul><li><strong>500 gemas</strong></li><li><strong>Anel de Grondar épico Nv. 50</strong></li><li><strong>Brinco lendário Nv. 80</strong>, de Skarnath ou Nythor</li></ul>
+      <p>Os acessórios recebem atributos sorteados pelas regras dos drops.</p>
+    </div>
+  </section>
+  <section id="interface">
+    <h2>Interface e sistemas</h2>
+    <h3>Campanha, PvP e resumos</h3>
+    <ul>
+      <li>O cabeçalho da campanha acompanha o mundo atual. Inventário, Forja, PvP, Dungeons e World Boss têm o espaço reservado para a própria interface.</li>
+      <li>Na campanha, alterne entre <strong>Por fase</strong> e <strong>Total por mundo</strong>. PvP, Grondar e Dungeons Infinitas exibem o resumo do confronto ou da tentativa.</li>
+    </ul>
+    <h3>Atlas dos Mundos</h3>
+    <ul>
+      <li>Explore os mapas das cinco regiões. O atalho de viagem leva à primeira fase de cada mundo disponível.</li>
+      <li>Toque em um chefe para abrir a ficha com rotação, atributos de entrada em combate, ícones próprios e descrições das habilidades com recarga.</li>
+    </ul>
+    <h3>A Grande Têmpera</h3>
+    <ul>
+      <li><strong>Refinar</strong> reúne a tentativa e a têmpera. A barra mostra quanto ainda falta no requisito da peça, como dano físico ou dano recebido.</li>
+      <li><strong>Evoluir</strong> compara a peça atual com a próxima. <strong>Ascensão</strong> exibe os materiais, o custo e as faixas de atributos.</li>
+      <li>O seletor de heróis usa os retratos do Inventário e a vitrine mostra a peça equipada ou selecionada. Cada catalisador custa <strong>50 gemas</strong>.</li>
+    </ul>
+  </section>
+  <section id="chefes">
+    <h2>Balanceamento de chefes</h2>
+    <h3>Dungeons Infinitas</h3>
+    <p>Os três chefes ganharam <strong>35.000 de vida base</strong>, <strong>1.250 em cada ataque</strong> e <strong>100 em cada defesa</strong>. Skarnath também recolhe o punho mais cedo após o impacto.</p>
+    <table aria-label="Intervalos dos ataques básicos em todos os andares">
+      <thead><tr><th scope="col">Chefe</th><th scope="col">Intervalo base</th></tr></thead>
+      <tbody><tr><td>Skarnath</td><td>1,55 s</td></tr><tr><td>Nythor</td><td>1,85 s</td></tr><tr><td>Vaelkor</td><td>2,00 s</td></tr></tbody>
+    </table>
+    <h3>Campanha</h3>
+    <ul>
+      <li><strong>Mundos 1 e 2:</strong> +200 de defesa física e mágica para todos os chefes, incluindo os extras. Guardião Ancestral recebe +100 adicionais em cada defesa.</li>
+      <li><strong>Abelha Rainha Esmeralda e Guardião Ancestral:</strong> −2 s de recarga por habilidade e +175 e +300 em cada ataque, respectivamente. Cada Zangão Âmbar ganha +100 em cada ataque e +25% de velocidade de ataque.</li>
+      <li><strong>Rainha Fúngica do Eclipse e Núcleo da Corrupção:</strong> −3 s de recarga por habilidade.</li>
+      <li><strong>Mundo 3:</strong> +75.000 de vida para os chefes. O Cadinho Vivo recebe +33.333.</li>
+      <li><strong>Mundos 4 e 5:</strong> Sacerdotisa de Cristal +44.444 de vida, Rei do Inverno +350.000, Beemote Cristalino +300.000 e Rainha do Abismo +400.000. A Rainha também ganha +5.000 de defesa mágica. Serafiel ganha +700 em cada defesa.</li>
+    </ul>
+  </section>
+  <section id="correcoes">
+    <h2>Correções e melhorias</h2>
+    <ul>
+      <li>Equipar os melhores itens preserva o tamanho do Inventário e usa um aviso discreto junto ao botão.</li>
+      <li>Ouro e gemas se encaixam melhor nas placas da campanha. Os nomes de fase e região estão centralizados.</li>
+      <li>Morvann voltou à escala prevista no Duelo e na Arena.</li>
+      <li>A ficha da Abelha Rainha Esmeralda tem fundo transparente nas oito direções. A rolagem das fichas funciona sem trilho visível.</li>
+      <li>A abertura das abas da Grande Têmpera reaproveita componentes para reduzir trabalho ao alternar de tela.</li>
+    </ul>
+  </section>
 </main>
+<footer class="shell"><a href="/">Voltar ao site de Astraryx Idle</a></footer>
+</body>
 </html>
