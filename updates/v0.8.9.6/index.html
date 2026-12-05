@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Hotfix de navegação e sprites da Formação de Astraryx Idle.">
+<title>Notas da atualização 0.8.9.6 | Astraryx Idle</title>
+<style>
+  :root { color-scheme: dark; --ink: #f3ebdd; --muted: #b7c9e2; --gold: #e5ba62; --line: #3d516d; }
+  * { box-sizing: border-box; }
+  html { background: #0b1220; color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+  body { margin: 0; }
+  .shell { width: min(72rem, 100% - 2rem); margin-inline: auto; }
+  .masthead { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .masthead a { font-family: Georgia, serif; font-weight: bold; }
+  .hero { display: grid; align-items: end; min-height: 26rem; padding-block: 4rem 2.5rem; background: linear-gradient(90deg, #0b1220 4%, #0b1220b8 52%, #0b122038), linear-gradient(0deg, #0b1220, transparent 65%), url('/assets/portal/hero-0890.webp') center 45% / cover; }
+  h1, h2, h3 { font-family: Georgia, serif; text-wrap: balance; line-height: 1.13; }
+  h1 { max-width: 15ch; font-size: clamp(2.65rem, 8vw, 6rem); margin: .25em 0; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.55rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.23rem; margin: 1.2rem 0 .6rem; }
+  p { margin: .4rem 0 1rem; }
+  .hero p { max-width: 37rem; }
+  .eyebrow { color: var(--gold); font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+  a { color: #ffdb93; text-underline-offset: .22em; }
+  a:focus-visible { outline: 2px solid #77c8ef; outline-offset: 4px; }
+  .cta { display: inline-block; padding: .72rem 1.15rem; background: #e5ba62; color: #121a28; font-weight: 750; text-decoration: none; }
+  .contents { display: flex; flex-wrap: wrap; gap: .35rem 1.35rem; border-block: 1px solid var(--line); padding: .85rem 0; }
+  .contents a { padding-block: .25rem; }
+  section { padding: 2.1rem 0; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; }
+  .card { background: #132036; border: 1px solid var(--line); border-top: 2px solid #bb9450; padding: 1rem; }
+  .card h3 { margin: 0 0 .45rem; }
+  .card p { color: var(--muted); margin: 0; }
+  .gift { background: linear-gradient(120deg, #241e35, #132036); border: 1px solid #8a6c50; padding: 1.25rem; }
+  .gift strong { color: #ffdb93; }
+  ul { padding-inline-start: 1.2rem; }
+  li + li { margin-top: .52rem; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .65rem .55rem; border-bottom: 1px solid var(--line); }
+  th { color: #a2def8; }
+  th:last-child, td:last-child { text-align: right; }
+  footer { padding: 1.5rem 0 2.5rem; }
+  @media (max-width: 38rem) { .hero { min-height: 0; padding-block: 3.1rem 1.7rem; background-position: center, center, 64% center; } }
+</style>
+</head>
+<body>
+<div class="masthead"><div class="shell"><a href="/">Astraryx Idle</a></div></div>
+<header class="hero">
+  <div class="shell">
+    <div class="eyebrow">Correções · <time datetime="2026-12-05">5 de dezembro de 2026</time></div>
+    <h1>Hotfix 0.8.9.6</h1>
+    <p>Toques mais tolerantes na ficha dos heróis e sprites de corpo inteiro na Formação.</p>
+    <a class="cta" href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.9.6/Astraryx-Idle-v0.8.9.6-universal.apk">Baixar para Android</a>
+  </div>
+</header>
+<main class="shell">
+  <section>
+    <h2>Heróis e Formação</h2>
+    <ul>
+      <li>Na tela de Heróis, os atalhos Formação, Atributos e Habilidades toleram pequenos movimentos do dedo e mostram quando a tela está carregando.</li>
+      <li>A ficha mantém o herói e a posição da rolagem ao voltar desses atalhos.</li>
+      <li>Nerissa e Kharun aparecem com seus sprites de corpo inteiro na Formação.</li>
+    </ul>
+  </section>
+</main>
+<footer class="shell"><a href="/updates/v0.8.9.5/">Ver as notas da 0.8.9.5</a></footer>
+</body>
+</html>
