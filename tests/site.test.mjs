@@ -9,7 +9,7 @@ const read = path => readFileSync(resolve(root, path), 'utf8');
 const home = read('index.html');
 const history = read('updates/index.html');
 
-test('homepage keeps one download, all five worlds and thirteen heroes', () => {
+test('homepage keeps one download section, all five worlds and thirteen heroes', () => {
   assert.equal((home.match(/id="download"/g) || []).length, 1);
   assert.equal((home.match(/class="world-card"/g) || []).length, 5);
   assert.equal((home.match(/data-hero-category="/g) || []).length, 13);
@@ -25,6 +25,15 @@ test('visitor can reach APK early without losing release validation', () => {
   assert.match(home,/releases\.js|app\.js/);
   assert.ok(read('config.js').includes("previewVersion: '0.8.9.0'"));
   assert.match(read('releases.js'),/selectPublicApkRelease/);
+});
+
+test('download section offers the public Windows x64 ZIP alongside the Android APK', () => {
+  assert.ok(home.includes('id="download-android-title"'));
+  assert.ok(home.includes('id="download-windows-title"'));
+  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.9.9/Astraryx-Idle-v0.8.9.9-windows-x86_64.zip"'));
+  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.9.9/Astraryx-Idle-v0.8.9.9-universal.apk"'));
+  assert.match(home, /Astraryx-Idle\.exe.*Astraryx-Idle\.pck/);
+  assert.match(read('i18n.js'), /"Baixar para Windows": "Download for Windows"/);
 });
 
 test('illustrated notes cover both APKs and use the current universal download', () => {

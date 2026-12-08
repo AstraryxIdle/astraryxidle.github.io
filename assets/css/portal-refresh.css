@@ -48,6 +48,8 @@
   border-block: 1px solid var(--portal-border);
 }
 .portal-home .download-inner { gap: clamp(24px,6vw,88px); align-items: start; }
+.download-platform h3 { margin: 0 0 .5rem; }
+.download-platform + .download-platform { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .portal-home .download-state { border-radius: 14px; }
 .portal-home .release-notes-feature { margin-block: 18px; padding: 16px 18px; }
 .portal-home .world-grid { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; align-items: stretch; }
