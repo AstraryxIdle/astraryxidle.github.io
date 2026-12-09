@@ -89,9 +89,6 @@
 #personagens [hidden] { display: none !important; }
 .hero-profile {
   --profile-accent: #b88be6;
-  display: grid;
-  grid-template-columns: minmax(0,1.13fr) minmax(0,1fr);
-  min-height: 360px;
   margin-top: 18px;
   overflow: hidden;
   scroll-margin-top: 22px;
@@ -100,21 +97,41 @@
   border-radius: 14px;
   box-shadow: 0 18px 52px #04070e83;
 }
-.profile-stage { display: grid; grid-template-rows: 1fr auto; min-width: 0; background: #080e1a; }
+.profile-stage-slot { height: clamp(26rem, calc(100svh - 7rem), 58rem); }
+.profile-stage {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  height: 100%;
+  background: #080e1a;
+}
+.profile-fullscreen-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: inherit;
+  background: #080e1a;
+}
+body:has(.profile-fullscreen-dialog[open]) { overflow: hidden; }
 .profile-scene {
   position: relative;
   isolation: isolate;
-  display: grid;
-  min-height: clamp(330px,36vw,454px);
   overflow: hidden;
-  background: #1c1c32 var(--profile-background) center 62% / cover no-repeat;
+  background: #121929;
 }
 .profile-scene::after {
   content: "";
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg,#0b1124be,transparent 48%,#0509131a 72%,#060c18a3);
+  background: linear-gradient(150deg,#0b1124e6,transparent 51%),
+    linear-gradient(0deg,#060c18a3,transparent 18%);
   pointer-events: none;
 }
 .profile-identity { position: absolute; z-index: 2; top: 23px; left: 27px; pointer-events: none; }
@@ -128,44 +145,20 @@
 .profile-identity p { margin: 0 0 .36rem; line-height: 1.3; }
 .profile-class { font-size: .75rem; font-weight: 750; letter-spacing: .14em; color: var(--profile-accent); text-transform: uppercase; }
 .profile-role { color: #ddd9eb; font-size: .83rem; font-weight: 580; }
-.profile-illustration {
-  position: absolute;
-  display: block;
-  inset: auto 5% 0 auto;
-  width: 76%;
-  height: 93%;
-  object-fit: scale-down;
-  object-position: center bottom;
-}
-.profile-art-full .profile-illustration {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-.profile-art-full:has(.profile-illustration:not([hidden]))::after {
-  background: linear-gradient(145deg, #090e20f2 0%, #090e2080 26%, transparent 55%),
-    linear-gradient(0deg, #090e20b0, transparent 25%);
-}
 .profile-drag {
-  display: grid;
   position: absolute;
-  inset: 26px 12% 11px;
-  place-items: end center;
+  inset: 0;
   cursor: grab;
   touch-action: pan-y pinch-zoom;
 }
 .profile-drag:active { cursor: grabbing; }
-.profile-sprite {
-  width: min(100%, var(--profile-width, 256px));
-  max-height: 100%;
-  aspect-ratio: var(--profile-cell,1);
-  background: var(--profile-atlas) 0 0 / 400% 200% no-repeat;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 11px 11px #0608118a);
+.profile-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
+.portal-home .profile-drag:focus-visible { outline-offset: -4px; }
 .profile-steppers {
   pointer-events: none;
   position: absolute; z-index: 2; inset: 52% 14px auto;
@@ -173,7 +166,7 @@
 }
 .profile-steppers button {
   pointer-events: auto;
-  width: 43px; height: 55px;
+  width: 48px; height: 55px;
   border: 1px solid #dcc49a74;
   border-radius: 8px;
   background: #0c1524de;
@@ -193,7 +186,7 @@
 }
 .profile-360 { color: #f3ce8d; font-size: .83rem; white-space: nowrap; }
 .profile-hint { color: #b9c2d4; font-size: .74rem; white-space: nowrap; }
-.profile-illustrate {
+.profile-fullscreen {
   min-height: 44px;
   padding: 0 .7rem;
   border: 1px solid #9b8562;
@@ -204,10 +197,10 @@
   font-size: .88rem;
   cursor: pointer;
 }
-.profile-illustrate[aria-pressed=true] { border-color: #f3cc84; background: #302738; }
+.profile-fullscreen[aria-pressed=true] { border-color: #f3cc84; background: #302738; }
 .profile-dots { display: flex; }
 .profile-dots button {
-  width: clamp(19px,2.05vw,27px); height: 36px; padding: 0;
+  width: clamp(19px,2.05vw,27px); height: 44px; padding: 0;
   display: grid; place-items: center; background: transparent; border: 0; cursor: pointer;
 }
 .profile-dots button::after {
@@ -222,7 +215,7 @@
   align-content: center;
   gap: clamp(16px,2vw,26px);
   padding: clamp(18px,3vw,40px);
-  border-left: 1px solid var(--portal-border);
+  border-top: 1px solid var(--portal-border);
   background: radial-gradient(ellipse at 85% 0%,#25243c,#101928 68%);
 }
 .profile-facts { display: grid; grid-template-columns: .95fr .8fr 1.27fr; gap: 10px; margin: 0; }
@@ -288,19 +281,14 @@
   .portal-home .hero-art img { object-position: 76% 56%; }
   .portal-home .hero-art::after { background: linear-gradient(0deg, #091122 1%, #0911229c 21%, transparent 55%); }
   .portal-home .world-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .hero-profile { grid-template-columns: 1fr; }
-  .profile-information { border-left: 0; border-top: 1px solid var(--portal-border); }
   .profile-identity { top: 16px; left: 18px; }
-  .profile-scene { min-height: 338px; }
 }
 @media (max-width: 640px) {
   #personagens .hero-collection { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 520px) {
-  .profile-scene { min-height: 303px; }
-  .profile-drag { inset: 62px 11% 9px; }
   .profile-steppers { inset-inline: 8px; }
-  .profile-steppers button { width: 39px; height: 45px; }
+  .profile-steppers button { width: 44px; height: 46px; }
   .profile-hint { display: none; }
   .profile-skill-tabs button { grid-template-columns: 30px minmax(0,1fr); }
   .profile-facts div { padding-left: 7px; }

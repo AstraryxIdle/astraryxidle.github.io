@@ -113,7 +113,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        34,
+        16,
+        232,
+        234
+      ]
     },
     {
       "accent": "83c9f4",
@@ -227,7 +232,12 @@
         256,
         256
       ],
-      "artFillsFrame": false
+      "turntableBounds": [
+        40,
+        16,
+        215,
+        234
+      ]
     },
     {
       "accent": "eed28c",
@@ -341,7 +351,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        61,
+        25,
+        191,
+        234
+      ]
     },
     {
       "accent": "9ad568",
@@ -455,7 +470,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        45,
+        9,
+        221,
+        235
+      ]
     },
     {
       "accent": "e79a48",
@@ -569,7 +589,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        31,
+        24,
+        223,
+        234
+      ]
     },
     {
       "accent": "a2bafa",
@@ -683,7 +708,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        11,
+        38,
+        239,
+        234
+      ]
     },
     {
       "accent": "e5a94b",
@@ -797,7 +827,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        64,
+        26,
+        186,
+        238
+      ]
     },
     {
       "accent": "ce96ef",
@@ -911,7 +946,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        21,
+        33,
+        240,
+        235
+      ]
     },
     {
       "accent": "b789ed",
@@ -1025,7 +1065,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        49,
+        16,
+        206,
+        234
+      ]
     },
     {
       "accent": "e75261",
@@ -1139,7 +1184,12 @@
         320,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        10,
+        43,
+        300,
+        234
+      ]
     },
     {
       "accent": "f6b84b",
@@ -1253,7 +1303,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        17,
+        22,
+        232,
+        234
+      ]
     },
     {
       "accent": "8edafa",
@@ -1367,7 +1422,12 @@
         256,
         256
       ],
-      "artFillsFrame": true
+      "turntableBounds": [
+        45,
+        22,
+        211,
+        234
+      ]
     },
     {
       "accent": "bd77d9",
@@ -1481,7 +1541,12 @@
         256,
         256
       ],
-      "artFillsFrame": false
+      "turntableBounds": [
+        22,
+        7,
+        237,
+        235
+      ]
     }
   ]
 }

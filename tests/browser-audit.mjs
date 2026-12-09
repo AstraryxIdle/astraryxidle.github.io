@@ -104,14 +104,31 @@ try {
     await page.locator('[data-hero-pick="morvann"]').click();
     const profile=page.locator('[data-hero-profile]');
     await page.locator('[data-hero-profile][data-active-hero="morvann"]').waitFor();
-    const art=profile.locator('[data-profile-art]');
-    check(await art.isVisible() && await art.evaluate(async img => { await img.decode(); return img.naturalWidth >= 600; }),width+' missing showcase artwork');
-    const sprite=profile.locator('[data-profile-sprite]');
-    check(await sprite.getAttribute('aria-label')==='Morvann · 0°',width+' missed front pose');
+    const scene=profile.locator('[data-profile-canvas]');
+    check(await scene.isVisible() && await scene.getAttribute('aria-label')==='Morvann · 0°',width+' missing front view');
+    const framing = await scene.evaluate(canvas => {
+      const area = canvas.getBoundingClientRect();
+      const stage = canvas.closest('.profile-scene').getBoundingClientRect();
+      return Math.abs(area.width-stage.width)<1 && Math.abs(area.height-stage.height)<1 &&
+        canvas.width>=area.width-.5 && canvas.height>=area.height-.5;
+    });
+    check(framing,width+' giro must fill the stage');
+    const frontImage = await scene.evaluate(canvas => canvas.toDataURL());
     await profile.getByRole('button',{name:'Vista 180°'}).click();
-    check(await sprite.isVisible() && await sprite.getAttribute('aria-label')==='Morvann · 180°',width+' missed rear pose');
-    await profile.getByRole('button',{name:'Arte',exact:true}).click();
-    check(await art.isVisible() && !(await sprite.isVisible()),width+' artwork switch failed');
+    check(await scene.getAttribute('aria-label')==='Morvann · 180°',width+' missed rear view');
+    check(await scene.evaluate(canvas => canvas.toDataURL())!==frontImage,width+' the rear view must change the rendered scene');
+    await profile.locator('[data-profile-drag]').press('ArrowRight');
+    check(await scene.getAttribute('aria-label')==='Morvann · 225°',width+' the stage must rotate via keyboard');
+    check(!(await profile.locator('[data-profile-art], [data-profile-sprite]').count()),width+' found a separate hero layer');
+    const expanded = profile.getByRole('dialog', { name: 'Morvann' });
+    await profile.getByRole('button',{name:'Tela cheia',exact:true}).click();
+    await expanded.waitFor();
+    check(await expanded.evaluate(dialog => dialog.clientWidth === innerWidth && dialog.clientHeight === innerHeight),
+      width+' fullscreen must fill the viewport');
+    check(await scene.getAttribute('aria-label')==='Morvann · 225°',width+' fullscreen changed the selected angle');
+    await page.keyboard.press('Escape');
+    await expanded.waitFor({state:'hidden'});
+    await profile.locator('.profile-stage-slot canvas').waitFor();
     const tabs=profile.getByRole('tab');
     check(await tabs.count()===6,width+' expected six hero skills');
     check((await profile.locator('.skill-tab-name').allTextContents()).every(name => name.trim()),width+' missing visible ability names');

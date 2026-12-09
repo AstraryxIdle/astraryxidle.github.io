@@ -58,26 +58,28 @@ def sync(godot):
         entry = presentation["heroes"][identifier]
         media = SITE / "assets/heroes-360" / hero["slug"]
         inventory = entry["presentation"]["inventory"]
-        art = entry["presentation"]["hero"]
 
         atlas = texture(godot, inventory["views_path"])
         width, height = atlas.width // 4, atlas.height // 2
         if atlas.size != (width * 4, height * 2):
             raise ValueError(f"Expected eight views for {identifier}")
+        bounds = []
         for index in range(8):
             x, y = index % 4 * width, index // 4 * height
-            if not atlas.crop((x, y, x + width, y + height)).getbbox():
+            alpha = atlas.crop((x, y, x + width, y + height)).getchannel("A")
+            box = alpha.point(lambda opacity: 255 if opacity > 32 else 0).getbbox()
+            if not box:
                 raise ValueError(f"Empty angle {index} for {identifier}")
+            bounds.append(box)
         hero["cell"] = [width, height]
+        hero["turntableBounds"] = [
+            min(box[0] for box in bounds), min(box[1] for box in bounds),
+            max(box[2] for box in bounds), max(box[3] for box in bounds),
+        ]
         atlas.save(media / "vistas.webp", lossless=True, method=6)
 
         selector = presentation["selector_portrait_folder"] + identifier + ".png"
         texture(godot, selector).save(media / "retrato.webp", lossless=True, method=6)
-
-        illustration = texture(godot, art["art_path"], art.get("region"))
-        hero["artFillsFrame"] = illustration.getchannel("A").getextrema() == (255, 255)
-        illustration.thumbnail((720, 900), Image.Resampling.LANCZOS)
-        illustration.save(media / "arte.webp", quality=88, method=6)
 
         live_skills = [row for row in skills.values() if row["hero_id"] == identifier]
         if len(live_skills) != 6:

@@ -16,7 +16,7 @@
     }
   })();
 </script>
-<link rel="icon" href="assets/branding/favicon.png?v=20261025-astraryx-icon" type="image/png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/css/site-v3.css?v=20261019-langflags"><link rel="stylesheet" href="assets/css/editorial-2026.css?v=20261128-v0876"><link rel="stylesheet" href="assets/css/portal-refresh.css?v=20261209-elenco"><script type="module" src="app.js?v=20261209-elenco"></script>
+<link rel="icon" href="assets/branding/favicon.png?v=20261025-astraryx-icon" type="image/png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/css/site-v3.css?v=20261019-langflags"><link rel="stylesheet" href="assets/css/editorial-2026.css?v=20261128-v0876"><link rel="stylesheet" href="assets/css/portal-refresh.css?v=20261209-giro"><script type="module" src="app.js?v=20261209-giro"></script>
 </head><body class="portal-home"><a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="Astraryx Idle — início"><img src="assets/branding/emblem.webp?v=20261025-astraryx-icon" width="44" height="44" alt=""><span>Astraryx <small>Idle</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu de navegação">Menu ☰</button><nav class="nav-links" id="site-nav" aria-label="Navegação principal"><a href="#personagens">Heróis</a><a href="#mundos">Mundos</a><a href="#sistemas">Como jogar</a><a href="#galeria">Galeria</a><a href="updates/index.html">Atualizações</a><a href="#comunidade">Comunidade</a><a class="nav-download" href="#download" data-track-event="download_cta_click" data-track-origin="menu">Baixar o jogo ↓</a></nav><div class="language-picker" role="group" data-language-picker aria-label="Idioma do site"><button type="button" data-site-lang="pt-BR" aria-label="Português do Brasil" title="Português" aria-pressed="true">🇧🇷 <span>PT</span></button><button type="button" data-site-lang="en" aria-label="English" title="English" aria-pressed="false">🇺🇸 <span>EN</span></button></div></div></header>
 <main id="conteudo"><section class="home-hero" id="inicio">
@@ -58,7 +58,7 @@
   <div class="container">
     <div class="section-heading roster-heading">
       <h2 id="roster-titulo">Heróis e habilidades</h2>
-      <p>Conheça os 13 heróis da campanha. Escolha um para ver sua arte, girar o modelo em 360° e consultar suas seis habilidades.</p>
+      <p>Escolha um dos 13 heróis da campanha para ver o giro em 360° e consultar suas seis habilidades.</p>
     </div>
     <div class="filter-toolbar">
       <div class="filter-bar" data-hero-filter role="group" aria-label="Filtrar heróis por função">
@@ -229,29 +229,31 @@
       </article>
     </div>
     <div class="hero-profile" data-hero-profile hidden>
-      <div class="profile-stage">
-        <div class="profile-scene">
-          <div class="profile-identity">
-            <p class="profile-class" data-profile-field="class"></p>
-            <h3 data-profile-field="name" tabindex="-1"></h3>
-            <p class="profile-role" data-profile-field="role"></p>
+      <div class="profile-stage-slot">
+        <div class="profile-stage">
+          <div class="profile-scene">
+            <div class="profile-identity">
+              <p class="profile-class" data-profile-field="class"></p>
+              <h3 id="profile-hero-name" data-profile-field="name" tabindex="-1"></h3>
+              <p class="profile-role" data-profile-field="role"></p>
+            </div>
+            <div class="profile-drag" data-profile-drag tabindex="0" role="group" aria-label="Rotação do herói. Use as setas esquerda e direita.">
+              <canvas class="profile-canvas" data-profile-canvas role="img"></canvas>
+            </div>
+            <div class="profile-steppers">
+              <button type="button" data-profile-turn="-1" aria-label="Girar para a esquerda">‹</button>
+              <button type="button" data-profile-turn="1" aria-label="Girar para a direita">›</button>
+            </div>
           </div>
-          <img class="profile-illustration" data-profile-art alt="">
-          <div class="profile-drag" data-profile-drag tabindex="0" role="group" aria-label="Rotação do herói. Use as setas esquerda e direita.">
-            <div class="profile-sprite" data-profile-sprite role="img"></div>
+          <div class="profile-directions">
+            <span class="profile-360">↻ 360°</span>
+            <div class="profile-dots" data-profile-dots role="group" aria-label="Ângulos de visão"></div>
+            <span class="profile-hint">Arraste para girar</span>
+            <button class="profile-fullscreen" type="button" data-profile-fullscreen aria-pressed="false">Tela cheia</button>
           </div>
-          <div class="profile-steppers">
-            <button type="button" data-profile-turn="-1" aria-label="Girar para a esquerda">‹</button>
-            <button type="button" data-profile-turn="1" aria-label="Girar para a direita">›</button>
-          </div>
-        </div>
-        <div class="profile-directions">
-          <button class="profile-illustrate" type="button" data-profile-illustrate aria-pressed="true">Arte</button>
-          <span class="profile-360">↻ 360°</span>
-          <div class="profile-dots" data-profile-dots role="group" aria-label="Ângulos de visão"></div>
-          <span class="profile-hint">Arraste para girar</span>
         </div>
       </div>
+      <dialog class="profile-fullscreen-dialog" aria-labelledby="profile-hero-name"></dialog>
       <div class="profile-information">
         <dl class="profile-facts">
           <div><dt>Arma</dt><dd data-profile-field="weapon"></dd></div>

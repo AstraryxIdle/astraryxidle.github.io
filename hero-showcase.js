@@ -1,12 +1,15 @@
-import { getLanguage, t } from './i18n.js?v=20261209-elenco';
+import { getLanguage, t } from './i18n.js?v=20261209-giro';
+import { loadTurntable, mountTurntable } from './hero-turntable.js?v=20261209-giro';
 
 const viewer = document.querySelector('[data-hero-profile]');
 if (viewer) {
   const roster = viewer.closest('#personagens');
-  const stage = viewer.querySelector('.profile-scene');
-  const illustration = viewer.querySelector('[data-profile-art]');
-  const illustrationButton = viewer.querySelector('[data-profile-illustrate]');
-  const sprite = viewer.querySelector('[data-profile-sprite]');
+  const stage = viewer.querySelector('.profile-stage');
+  const stageSlot = stage.parentElement;
+  const expanded = viewer.querySelector('.profile-fullscreen-dialog');
+  const canvas = viewer.querySelector('[data-profile-canvas]');
+  const turntable = mountTurntable(canvas);
+  const fullscreen = viewer.querySelector('[data-profile-fullscreen]');
   const drag = viewer.querySelector('[data-profile-drag]');
   const directions = viewer.querySelector('[data-profile-dots]');
   const skillTabs = viewer.querySelector('[data-profile-skills]');
@@ -36,27 +39,18 @@ if (viewer) {
 
   function setDirection(value) {
     direction = circle(value);
-    sprite.style.backgroundPosition = (direction % 4) * 100 / 3 + '% ' + Math.floor(direction / 4) * 100 + '%';
-    sprite.setAttribute('aria-label', hero.name + ' · ' + direction * 45 + '°');
+    turntable.turn(direction);
+    canvas.setAttribute('aria-label', hero.name + ' · ' + direction * 45 + '°');
     for (const [index, dot] of [...directions.children].entries()) {
-      dot.setAttribute('aria-pressed', String(!sprite.hidden && direction === index));
+      dot.setAttribute('aria-pressed', String(direction === index));
       dot.setAttribute('aria-label', t('Vista') + ' ' + index * 45 + '°');
     }
   }
 
-  function setStageView(rotate, angle = direction) {
-    illustration.hidden = rotate;
-    sprite.hidden = !rotate;
-    illustrationButton.setAttribute('aria-pressed', String(!rotate));
-    setDirection(angle);
-  }
-
-  illustrationButton.addEventListener('click', () => setStageView(false));
-
   for (let index = 0; index < 8; index++) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.addEventListener('click', () => setStageView(true, index));
+    button.addEventListener('click', () => setDirection(index));
     directions.append(button);
   }
 
@@ -84,6 +78,7 @@ if (viewer) {
 
   function syncText() {
     count.textContent = tiles.filter(tile => !tile.hidden).length + ' ' + t('heróis');
+    syncFullscreen();
     if (!hero) return;
     for (const field of fields) {
       const value = hero[field.dataset.profileField];
@@ -93,18 +88,11 @@ if (viewer) {
     setSkill(selectedSkill);
   }
 
-  function show(entry) {
+  function show(entry, images) {
     hero = entry;
     direction = selectedSkill = 0;
     viewer.dataset.activeHero = hero.slug;
-    stage.classList.toggle('profile-art-full', hero.artFillsFrame);
     viewer.style.setProperty('--profile-accent', '#' + hero.accent);
-    stage.style.setProperty('--profile-background', 'url("' + asset(hero, 'cenario.webp') + '")');
-    illustration.src = asset(hero, 'arte.webp');
-    setStageView(false);
-    sprite.style.setProperty('--profile-atlas', 'url("' + asset(hero, 'vistas.webp') + '")');
-    sprite.style.setProperty('--profile-cell', hero.cell.join(' / '));
-    sprite.style.setProperty('--profile-width', hero.cell[0] + 'px');
     const buttons = hero.skills.map((skill, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -133,6 +121,7 @@ if (viewer) {
       else link.removeAttribute('aria-current');
     }
     viewer.hidden = false;
+    turntable.show(entry, images);
     status.hidden = true;
     viewer.removeAttribute('aria-busy');
     syncText();
@@ -140,7 +129,7 @@ if (viewer) {
 
   function load() {
     if (!dataPromise) {
-      dataPromise = fetch(new URL('./data/hero-fichas.json?v=20261209-elenco', import.meta.url))
+      dataPromise = fetch(new URL('./data/hero-fichas.json?v=20261209-giro', import.meta.url))
         .then(response => {
           if (!response.ok) throw new Error('Hero data HTTP ' + response.status);
           return response.json();
@@ -165,8 +154,14 @@ if (viewer) {
       const entries = await load();
       if (request !== requestId) return;
       const entry = entries.get(slug) || entries.get('kael');
-      if (hero !== entry) show(entry);
-      else viewer.removeAttribute('aria-busy');
+      if (hero !== entry) {
+        const images = await loadTurntable(asset(entry, 'cenario.webp'), asset(entry, 'vistas.webp'));
+        if (request !== requestId) return;
+        show(entry, images);
+      } else {
+        viewer.removeAttribute('aria-busy');
+        status.hidden = true;
+      }
       if (jump) {
         heading.focus({ preventScroll: true });
         viewer.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
@@ -212,12 +207,32 @@ if (viewer) {
   }
 
   for (const button of viewer.querySelectorAll('[data-profile-turn]')) {
-    button.addEventListener('click', () => setStageView(true, direction + Number(button.dataset.profileTurn)));
+    button.addEventListener('click', () => setDirection(direction + Number(button.dataset.profileTurn)));
   }
+  function syncFullscreen() {
+    const active = expanded.open;
+    fullscreen.textContent = t(active ? 'Sair da tela cheia' : 'Tela cheia');
+    fullscreen.setAttribute('aria-pressed', String(active));
+  }
+  fullscreen.addEventListener('click', () => {
+    if (expanded.open) {
+      expanded.close();
+      return;
+    }
+    expanded.append(stage);
+    expanded.showModal();
+    syncFullscreen();
+    fullscreen.focus({ preventScroll: true });
+  });
+  expanded.addEventListener('close', () => {
+    stageSlot.append(stage);
+    syncFullscreen();
+    fullscreen.focus({ preventScroll: true });
+  });
   drag.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    setStageView(true, direction + (event.key === 'ArrowLeft' ? -1 : 1));
+    setDirection(direction + (event.key === 'ArrowLeft' ? -1 : 1));
   });
   drag.addEventListener('pointerdown', event => {
     if (event.button !== 0 || gesture || !event.isPrimary) return;
@@ -227,7 +242,7 @@ if (viewer) {
   drag.addEventListener('pointermove', event => {
     if (!gesture || gesture.id !== event.pointerId) return;
     const step = Math.max(20, drag.clientWidth / 8);
-    setStageView(true, gesture.direction + Math.round((event.clientX - gesture.start) / step));
+    setDirection(gesture.direction + Math.round((event.clientX - gesture.start) / step));
   });
   drag.addEventListener('lostpointercapture', () => { gesture = null; });
 
