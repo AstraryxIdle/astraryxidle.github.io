@@ -139,7 +139,7 @@ const english = {
   "Baixar o jogo ↓": "Download the game ↓",
   "Escolha Android para celular ou Windows 64 bits para PC.": "Choose Android for mobile or 64-bit Windows for PC.",
   "Como instalar no Windows": "How to install on Windows",
-  "Abra o arquivo .msi. Após a instalação, procure Astraryx Idle no menu Iniciar.": "Open the .msi file. After installation, find Astraryx Idle in the Start menu.",
+  "Abra o arquivo .msi, escolha a pasta e decida se quer um atalho na área de trabalho. O jogo também aparece no menu Iniciar.": "Open the .msi file, choose a folder, and decide whether to create a desktop shortcut. You can also find the game in the Start menu.",
   "Windows 64 bits": "64-bit Windows",
   "Instalador .msi · x64": "MSI installer · x64",
   "Baixar para Windows": "Download for Windows",
