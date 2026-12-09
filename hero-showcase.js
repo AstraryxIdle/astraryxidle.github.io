@@ -1,9 +1,11 @@
-import { getLanguage, t } from './i18n.js?v=20261203-v0890-public';
+import { getLanguage, t } from './i18n.js?v=20261209-elenco';
 
 const viewer = document.querySelector('[data-hero-profile]');
 if (viewer) {
   const roster = viewer.closest('#personagens');
   const stage = viewer.querySelector('.profile-scene');
+  const illustration = viewer.querySelector('[data-profile-art]');
+  const illustrationButton = viewer.querySelector('[data-profile-illustrate]');
   const sprite = viewer.querySelector('[data-profile-sprite]');
   const drag = viewer.querySelector('[data-profile-drag]');
   const directions = viewer.querySelector('[data-profile-dots]');
@@ -29,7 +31,7 @@ if (viewer) {
   let gesture = null;
 
   const translate = value => value[getLanguage()] || value['pt-BR'];
-  const asset = (entry, file) => new URL(entry.slug + '/' + file + '?v=20261203-v0890', relative).href;
+  const asset = (entry, file) => new URL(entry.slug + '/' + file + '?v=20261209-elenco', relative).href;
   const circle = value => ((value % 8) + 8) % 8;
 
   function setDirection(value) {
@@ -37,15 +39,24 @@ if (viewer) {
     sprite.style.backgroundPosition = (direction % 4) * 100 / 3 + '% ' + Math.floor(direction / 4) * 100 + '%';
     sprite.setAttribute('aria-label', hero.name + ' · ' + direction * 45 + '°');
     for (const [index, dot] of [...directions.children].entries()) {
-      dot.setAttribute('aria-pressed', String(direction === index));
+      dot.setAttribute('aria-pressed', String(!sprite.hidden && direction === index));
       dot.setAttribute('aria-label', t('Vista') + ' ' + index * 45 + '°');
     }
   }
 
+  function setStageView(rotate, angle = direction) {
+    illustration.hidden = rotate;
+    sprite.hidden = !rotate;
+    illustrationButton.setAttribute('aria-pressed', String(!rotate));
+    setDirection(angle);
+  }
+
+  illustrationButton.addEventListener('click', () => setStageView(false));
+
   for (let index = 0; index < 8; index++) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.addEventListener('click', () => setDirection(index));
+    button.addEventListener('click', () => setStageView(true, index));
     directions.append(button);
   }
 
@@ -55,8 +66,9 @@ if (viewer) {
     for (const [i, button] of [...skillTabs.children].entries()) {
       button.setAttribute('aria-selected', String(i === index));
       button.tabIndex = i === index ? 0 : -1;
-      button.title = translate(hero.skills[i].name);
-      button.setAttribute('aria-label', button.title);
+      const entry = hero.skills[i];
+      button.querySelector('.skill-tab-name').textContent = translate(entry.name);
+      button.querySelector('.skill-tab-type').textContent = t(entry.type === 'passive' ? 'Passiva' : 'Ativa');
     }
     skillDetail.setAttribute('aria-labelledby', skillTabs.children[index].id);
     skillIcon.src = asset(hero, 'skills/' + skill.id + '.webp');
@@ -85,10 +97,14 @@ if (viewer) {
     hero = entry;
     direction = selectedSkill = 0;
     viewer.dataset.activeHero = hero.slug;
+    stage.classList.toggle('profile-art-full', hero.artFillsFrame);
     viewer.style.setProperty('--profile-accent', '#' + hero.accent);
     stage.style.setProperty('--profile-background', 'url("' + asset(hero, 'cenario.webp') + '")');
+    illustration.src = asset(hero, 'arte.webp');
+    setStageView(false);
     sprite.style.setProperty('--profile-atlas', 'url("' + asset(hero, 'vistas.webp') + '")');
     sprite.style.setProperty('--profile-cell', hero.cell.join(' / '));
+    sprite.style.setProperty('--profile-width', hero.cell[0] + 'px');
     const buttons = hero.skills.map((skill, index) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -99,7 +115,14 @@ if (viewer) {
       icon.src = asset(hero, 'skills/' + skill.id + '.webp');
       icon.width = icon.height = 96;
       icon.alt = '';
-      button.append(icon);
+      const label = document.createElement('span');
+      label.className = 'skill-tab-label';
+      const name = document.createElement('strong');
+      name.className = 'skill-tab-name';
+      const type = document.createElement('small');
+      type.className = 'skill-tab-type';
+      label.append(name, type);
+      button.append(icon, label);
       button.addEventListener('click', () => setSkill(index));
       return button;
     });
@@ -117,7 +140,7 @@ if (viewer) {
 
   function load() {
     if (!dataPromise) {
-      dataPromise = fetch(new URL('./data/hero-fichas.json?v=20261203-v0890', import.meta.url))
+      dataPromise = fetch(new URL('./data/hero-fichas.json?v=20261209-elenco', import.meta.url))
         .then(response => {
           if (!response.ok) throw new Error('Hero data HTTP ' + response.status);
           return response.json();
@@ -141,10 +164,13 @@ if (viewer) {
     try {
       const entries = await load();
       if (request !== requestId) return;
-      const entry = entries.get(slug) || entries.get('mira');
+      const entry = entries.get(slug) || entries.get('kael');
       if (hero !== entry) show(entry);
       else viewer.removeAttribute('aria-busy');
-      if (jump) viewer.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+      if (jump) {
+        heading.focus({ preventScroll: true });
+        viewer.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
+      }
     } catch {
       if (request !== requestId) return;
       viewer.removeAttribute('aria-busy');
@@ -186,12 +212,12 @@ if (viewer) {
   }
 
   for (const button of viewer.querySelectorAll('[data-profile-turn]')) {
-    button.addEventListener('click', () => setDirection(direction + Number(button.dataset.profileTurn)));
+    button.addEventListener('click', () => setStageView(true, direction + Number(button.dataset.profileTurn)));
   }
   drag.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    setDirection(direction + (event.key === 'ArrowLeft' ? -1 : 1));
+    setStageView(true, direction + (event.key === 'ArrowLeft' ? -1 : 1));
   });
   drag.addEventListener('pointerdown', event => {
     if (event.button !== 0 || gesture || !event.isPrimary) return;
@@ -201,7 +227,7 @@ if (viewer) {
   drag.addEventListener('pointermove', event => {
     if (!gesture || gesture.id !== event.pointerId) return;
     const step = Math.max(20, drag.clientWidth / 8);
-    setDirection(gesture.direction + Math.round((event.clientX - gesture.start) / step));
+    setStageView(true, gesture.direction + Math.round((event.clientX - gesture.start) / step));
   });
   drag.addEventListener('lostpointercapture', () => { gesture = null; });
 
@@ -210,6 +236,8 @@ if (viewer) {
     let next;
     if (event.key === 'ArrowRight') next = (selectedSkill + 1) % length;
     else if (event.key === 'ArrowLeft') next = (selectedSkill + length - 1) % length;
+    else if (event.key === 'ArrowDown') next = (selectedSkill + 2) % length;
+    else if (event.key === 'ArrowUp') next = (selectedSkill + length - 2) % length;
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = length - 1;
     else return;
@@ -224,12 +252,12 @@ if (viewer) {
     if (slug) open(slug, true);
   });
   const slug = getDeepLink();
-  if (slug || !('IntersectionObserver' in window)) open(slug || 'mira', Boolean(slug));
+  if (slug || !('IntersectionObserver' in window)) open(slug || 'kael', Boolean(slug));
   else {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
-      if (!dataPromise) open('mira');
+      if (!dataPromise) open('kael');
     }, { rootMargin: '480px' });
     observer.observe(roster);
   }

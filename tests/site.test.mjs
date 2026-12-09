@@ -96,7 +96,8 @@ test('each current hero has a compatible rotation sheet, a background and six lo
     const folder = 'assets/heroes-360/' + hero.slug + '/';
     assert.ok(home.includes('href="#heroi-' + hero.slug + '"'));
     assert.ok(hero.cell.every(size => size > 0));
-    for (const file of ['vistas.webp','cenario.webp','retrato.webp']) assert.ok(existsSync(resolve(root, folder + file)));
+    assert.equal(typeof hero.artFillsFrame, 'boolean');
+    for (const file of ['arte.webp','vistas.webp','cenario.webp','retrato.webp']) assert.ok(existsSync(resolve(root, folder + file)));
     assert.equal(hero.skills.length, 6);
     for (const skill of hero.skills) {
       assert.ok(existsSync(resolve(root, folder + 'skills/' + skill.id + '.webp')));
@@ -105,6 +106,7 @@ test('each current hero has a compatible rotation sheet, a background and six lo
     }
   }
   assert.ok(home.includes('13 heróis'));
+  assert.ok(home.includes('data-profile-art') && home.includes('data-profile-illustrate'));
 });
 
 test('progressive enhancement includes hero filters, gallery filters and searchable notes', () => {

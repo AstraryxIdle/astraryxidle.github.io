@@ -104,12 +104,17 @@ try {
     await page.locator('[data-hero-pick="morvann"]').click();
     const profile=page.locator('[data-hero-profile]');
     await page.locator('[data-hero-profile][data-active-hero="morvann"]').waitFor();
+    const art=profile.locator('[data-profile-art]');
+    check(await art.isVisible() && await art.evaluate(async img => { await img.decode(); return img.naturalWidth >= 600; }),width+' missing showcase artwork');
     const sprite=profile.locator('[data-profile-sprite]');
     check(await sprite.getAttribute('aria-label')==='Morvann · 0°',width+' missed front pose');
     await profile.getByRole('button',{name:'Vista 180°'}).click();
-    check(await sprite.getAttribute('aria-label')==='Morvann · 180°',width+' missed rear pose');
+    check(await sprite.isVisible() && await sprite.getAttribute('aria-label')==='Morvann · 180°',width+' missed rear pose');
+    await profile.getByRole('button',{name:'Arte',exact:true}).click();
+    check(await art.isVisible() && !(await sprite.isVisible()),width+' artwork switch failed');
     const tabs=profile.getByRole('tab');
     check(await tabs.count()===6,width+' expected six hero skills');
+    check((await profile.locator('.skill-tab-name').allTextContents()).every(name => name.trim()),width+' missing visible ability names');
     await tabs.first().press('End');
     check(await tabs.last().getAttribute('aria-selected')==='true',width+' skill tabs did not respond to keyboard');
     await page.locator('[data-hero-pick="mira"]').click();

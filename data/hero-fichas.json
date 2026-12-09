@@ -112,7 +112,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "83c9f4",
@@ -225,7 +226,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": false
     },
     {
       "accent": "eed28c",
@@ -338,7 +340,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "9ad568",
@@ -451,7 +454,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "e79a48",
@@ -564,7 +568,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "a2bafa",
@@ -586,8 +591,8 @@
         {
           "cooldown": 6.0,
           "description": {
-            "en": "Rushes one enemy with three slashes. Perfect Dance adds a slash.",
-            "pt-BR": "Avança sobre um inimigo com três cortes. Dança Perfeita acrescenta um corte."
+            "en": "Dashes toward one enemy and delivers a series of slashes.",
+            "pt-BR": "Avança sobre um inimigo e desfere uma sequência de cortes."
           },
           "id": "skill_crescent_cut",
           "level": 1,
@@ -600,8 +605,8 @@
         {
           "cooldown": 0.0,
           "description": {
-            "en": "Hits build Rhythm and charge Perfect Dance. Keeping the same primary target builds Duel and increases damage against it.",
-            "pt-BR": "Os acertos acumulam Ritmo e alimentam Dança Perfeita. Repetir o alvo principal acumula Duelo e aumenta o dano contra ele."
+            "en": "Rhythm strengthens Fae with each action that lands. Duel focuses her damage on the primary target.",
+            "pt-BR": "Ritmo fortalece Fae a cada ação que acerta. Duelo concentra seu dano no alvo principal."
           },
           "id": "skill_dance_rhythm",
           "level": 1,
@@ -614,8 +619,8 @@
         {
           "cooldown": 6.0,
           "description": {
-            "en": "Spins through the enemy group with five slashes. Perfect Dance adds two slashes.",
-            "pt-BR": "Gira e atinge o grupo inimigo com cinco cortes. Dança Perfeita acrescenta dois cortes."
+            "en": "Spins with both blades and slashes all enemies.",
+            "pt-BR": "Gira com as lâminas e corta todos os inimigos."
           },
           "id": "skill_steel_petals",
           "level": 4,
@@ -642,8 +647,8 @@
         {
           "cooldown": 9.0,
           "description": {
-            "en": "Dashes while untargetable and strikes. Perfect Dance strengthens the next skill.",
-            "pt-BR": "Avança sem poder ser escolhida como alvo e desfere um corte. Dança Perfeita fortalece a próxima habilidade."
+            "en": "Dashes in and slashes the target.",
+            "pt-BR": "Avança e desfere um corte no alvo."
           },
           "id": "skill_fox_step",
           "level": 12,
@@ -656,8 +661,8 @@
         {
           "cooldown": 11.0,
           "description": {
-            "en": "Delivers eight slashes, alternating between enemies. Perfect Dance adds two area slashes, with a stronger final strike.",
-            "pt-BR": "Desfere oito cortes, alternando os inimigos. Dança Perfeita acrescenta dois cortes em área, com um golpe final mais forte."
+            "en": "Alternates slashes between living enemies.",
+            "pt-BR": "Alterna os cortes entre os inimigos vivos."
           },
           "id": "skill_thousand_blades_waltz",
           "level": 20,
@@ -677,7 +682,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "e5a94b",
@@ -790,7 +796,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "ce96ef",
@@ -903,7 +910,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "b789ed",
@@ -1016,7 +1024,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "e75261",
@@ -1129,7 +1138,8 @@
       "cell": [
         320,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "f6b84b",
@@ -1242,7 +1252,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "8edafa",
@@ -1355,7 +1366,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": true
     },
     {
       "accent": "bd77d9",
@@ -1468,7 +1480,8 @@
       "cell": [
         256,
         256
-      ]
+      ],
+      "artFillsFrame": false
     }
   ]
 }

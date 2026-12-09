@@ -8,22 +8,23 @@
 .portal-home :focus-visible { outline: 2px solid #f9d58a; outline-offset: 4px; }
 .portal-home main > section[id] { scroll-margin-top: 28px; }
 .portal-home .home-hero {
-  min-height: 0;
-  background: #0a1521;
+  isolation: isolate;
+  background: #091122;
 }
-.portal-home .home-hero::before {
-  background: linear-gradient(90deg,#07111e 14%,#0d1d2bc7 59%,#101c2f76), url('../portal/hero-0890.webp') center 44% / cover !important;
-  filter: none;
-  opacity: .62 !important;
-}
+.portal-home .home-hero::before,
+.portal-home .home-hero::after { content: none; }
 .portal-home .hero-inner {
-  grid-template-columns: minmax(0,1fr) minmax(0,1.12fr);
-  gap: clamp(30px,6vw,86px);
-  padding-block: clamp(46px,7vw,94px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  min-height: clamp(570px, 48vw, 760px);
+  padding-block: 3.5rem;
 }
+.portal-home .hero-copy { max-width: min(46%, 35rem); }
 .portal-home .hero-copy .eyebrow { color: #eccf98; letter-spacing: .145em; max-width: 34ch; }
-.portal-home .hero-copy h1 { margin: 14px 0 24px; font-size: clamp(4.25rem,8.4vw,8rem); }
-.portal-home .hero-copy > p:not(.eyebrow) { max-width: 42ch; font-size: 1rem; }
+.portal-home .hero-copy h1 { margin: 14px 0 24px; font-size: clamp(3.15rem,7.4vw,7.5rem); }
+.portal-home .hero-inner .hero-copy > p:not(.eyebrow) { max-width: 37ch; font-size: 1rem; text-wrap: pretty; }
 .portal-home .hero-copy .actions { margin-bottom: 0; flex-wrap: wrap; }
 .portal-home .hero-facts { gap: 0; margin: 20px 0 0; }
 .portal-home .hero-facts span {
@@ -35,13 +36,31 @@
 }
 .portal-home .hero-facts span:first-child { padding-left: 0; }
 .portal-home .hero-facts span:last-child { border: 0; }
-.portal-home .hero-art { width: 100%; max-width: none; margin: 0; }
-.portal-home .hero-art::before { display: none; }
-.portal-home .hero-frame {
-  width: 100%; padding: 0; transform: none; overflow: hidden;
-  border-radius: 14px; border-color: #d3b47d6a;
+.portal-home .hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
 }
-.portal-home .hero-frame .phone-shot { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; }
+.portal-home .hero-art::before { display: none; }
+.portal-home .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #091122f5 0%, #091122da 26%, #09112240 50%, transparent 70%),
+    linear-gradient(0deg, #091122 0%, transparent 23%);
+}
+.portal-home .hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 73% center;
+}
 .portal-home main > .section { padding-block: clamp(54px,7vw,94px); }
 .portal-home .download {
   margin: 0; background: linear-gradient(125deg,#141d2f,#101825 72%);
@@ -93,7 +112,7 @@
 .profile-scene::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   inset: 0;
   background: linear-gradient(180deg,#0b1124be,transparent 48%,#0509131a 72%,#060c18a3);
   pointer-events: none;
@@ -109,6 +128,26 @@
 .profile-identity p { margin: 0 0 .36rem; line-height: 1.3; }
 .profile-class { font-size: .75rem; font-weight: 750; letter-spacing: .14em; color: var(--profile-accent); text-transform: uppercase; }
 .profile-role { color: #ddd9eb; font-size: .83rem; font-weight: 580; }
+.profile-illustration {
+  position: absolute;
+  display: block;
+  inset: auto 5% 0 auto;
+  width: 76%;
+  height: 93%;
+  object-fit: scale-down;
+  object-position: center bottom;
+}
+.profile-art-full .profile-illustration {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.profile-art-full:has(.profile-illustration:not([hidden]))::after {
+  background: linear-gradient(145deg, #090e20f2 0%, #090e2080 26%, transparent 55%),
+    linear-gradient(0deg, #090e20b0, transparent 25%);
+}
 .profile-drag {
   display: grid;
   position: absolute;
@@ -119,7 +158,7 @@
 }
 .profile-drag:active { cursor: grabbing; }
 .profile-sprite {
-  width: min(100%,clamp(246px,32vw,384px));
+  width: min(100%, var(--profile-width, 256px));
   max-height: 100%;
   aspect-ratio: var(--profile-cell,1);
   background: var(--profile-atlas) 0 0 / 400% 200% no-repeat;
@@ -129,7 +168,7 @@
 }
 .profile-steppers {
   pointer-events: none;
-  position: absolute; inset: 52% 14px auto;
+  position: absolute; z-index: 2; inset: 52% 14px auto;
   display: flex; justify-content: space-between;
 }
 .profile-steppers button {
@@ -154,6 +193,18 @@
 }
 .profile-360 { color: #f3ce8d; font-size: .83rem; white-space: nowrap; }
 .profile-hint { color: #b9c2d4; font-size: .74rem; white-space: nowrap; }
+.profile-illustrate {
+  min-height: 44px;
+  padding: 0 .7rem;
+  border: 1px solid #9b8562;
+  border-radius: 6px;
+  background: #131f2f;
+  color: #f6e9d0;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+.profile-illustrate[aria-pressed=true] { border-color: #f3cc84; background: #302738; }
 .profile-dots { display: flex; }
 .profile-dots button {
   width: clamp(19px,2.05vw,27px); height: 36px; padding: 0;
@@ -180,13 +231,17 @@
 .profile-facts dd { font-size: .88rem; margin: 4px 0 0; color: #e8e7ee; line-height: 1.35; overflow-wrap: break-word; }
 .profile-abilities { min-width: 0; padding-block: 0 !important; }
 .profile-abilities h4 { font: 500 clamp(1.8rem,3vw,2.55rem)/1.15 Georgia,serif; color: #fcf3e4; margin: 0 0 13px; }
-.profile-skill-tabs { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 6px; }
+.profile-skill-tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
 .profile-skill-tabs button {
-  min-width: 0; min-height: 40px; padding: clamp(3px,.62vw,7px);
+  display: grid; grid-template-columns: 36px minmax(0,1fr); align-items: center; gap: .45rem;
+  min-width: 0; min-height: 60px; padding: .45rem;
   background: #182339; border: 1px solid #b3bbda54; border-radius: 8px;
-  cursor: pointer;
+  color: #fbf2e5; text-align: left; font: inherit; cursor: pointer;
 }
 .profile-skill-tabs img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.skill-tab-label { min-width: 0; }
+.skill-tab-name { display: block; font-size: .85rem; line-height: 1.2; overflow-wrap: anywhere; }
+.skill-tab-type { display: block; margin-top: .18rem; color: #c9c7dc; font-size: .76rem; }
 .profile-skill-tabs button[aria-selected=true] { border-color: #f4cd86; background: #33273b; box-shadow: inset 0 -2px #f4cd86; }
 .profile-skill-tabs button:hover { border-color: #c5addf; }
 .profile-skill-detail {
@@ -210,50 +265,44 @@
 #personagens .character { display: block; margin: 0; padding: 0; min-width: 0; background: none; border: 0; box-shadow: none; }
 #personagens .character:hover { transform: none; }
 #personagens .character > a {
-  display: grid; grid-template-columns: 45px minmax(0,1fr); align-items: center; gap: 8px;
-  height: 100%; min-height: 66px; padding: 7px;
+  display: grid; grid-template-columns: 52px minmax(0,1fr); align-items: center; gap: 8px;
+  height: 100%; min-height: 68px; padding: 7px;
   background: #121e2f; border: 1px solid #adbdcd35; border-radius: 8px; text-decoration: none;
 }
 #personagens .character > a[aria-current=true] { background: #1d253b; border-color: var(--tile-accent); }
 #personagens .character > a:hover { border-color: var(--tile-accent); }
-#personagens .character img { width: 45px; height: 50px; object-fit: contain; image-rendering: auto; }
+#personagens .character img { width: 52px; height: 52px; object-fit: contain; image-rendering: auto; }
 #personagens .character strong { display: block; font: 500 1.09rem/1.1 Georgia,serif; color: #ffedcf; }
-#personagens .character small { display: block; margin-top: 3px; color: #c6d1e4; font-size: .62rem; line-height: 1.2; overflow-wrap: break-word; }
+#personagens .character small { display: block; margin-top: 3px; color: #c6d1e4; font-size: .72rem; line-height: 1.2; overflow-wrap: break-word; }
 
 @media (max-width: 1090px) {
   .portal-home .world-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #personagens .hero-collection { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 @media (max-width: 780px) {
-  .portal-home .hero-inner { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
-  .portal-home .hero-copy h1 { font-size: clamp(3.55rem,12vw,5.4rem); }
-  .portal-home .hero-art { max-width: 625px; }
+  .portal-home .home-hero { min-height: 0; }
+  .portal-home .hero-inner { min-height: 0; padding-block: clamp(16rem, 62vw, 26rem) 2.3rem; }
+  .portal-home .hero-copy { max-width: 35rem; }
+  .portal-home .hero-copy h1 { font-size: clamp(3.3rem, 11vw, 5.4rem); }
+  .portal-home .hero-art { bottom: auto; height: clamp(21rem, 75vw, 32rem); }
+  .portal-home .hero-art img { object-position: 76% 56%; }
+  .portal-home .hero-art::after { background: linear-gradient(0deg, #091122 1%, #0911229c 21%, transparent 55%); }
   .portal-home .world-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero-profile { grid-template-columns: 1fr; }
   .profile-information { border-left: 0; border-top: 1px solid var(--portal-border); }
   .profile-identity { top: 16px; left: 18px; }
   .profile-scene { min-height: 338px; }
-  .profile-sprite { width: min(100%,298px); }
 }
 @media (max-width: 640px) {
-  #personagens:has(.hero-profile:not([hidden])) .hero-collection {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(153px, 42%, 186px);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    padding: 2px 4px 8px;
-  }
-  #personagens .character { scroll-snap-align: start; }
   #personagens .hero-collection { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 520px) {
   .profile-scene { min-height: 303px; }
   .profile-drag { inset: 62px 11% 9px; }
-  .profile-sprite { width: min(100%,244px); }
   .profile-steppers { inset-inline: 8px; }
   .profile-steppers button { width: 39px; height: 45px; }
   .profile-hint { display: none; }
+  .profile-skill-tabs button { grid-template-columns: 30px minmax(0,1fr); }
   .profile-facts div { padding-left: 7px; }
   .profile-facts { gap: 8px; }
   .profile-facts dd { font-size: .77rem; }

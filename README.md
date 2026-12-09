@@ -18,7 +18,7 @@ O menu, os filtros, as mensagens da consulta a GitHub Releases e a faixa de cons
 
 ## O que o visitante encontra
 
-- Página inicial com os cinco mundos, treze heróis jogáveis e sistemas de evolução.
+- Página inicial com os cinco mundos, 13 heróis com arte e giro em 360°, 78 habilidades e sistemas de evolução.
 - Capturas reais do runtime Godot, com galeria ampliável e filtros.
 - Busca por versão e assunto em [Atualizações](updates/index.html).
 - Consulta **sem autenticação** à API pública do GitHub Releases: primeiro em `astraryx-releases`, com fallback ao repositório antigo; o site só exibe APK publicado, carregado e válido. Releases Beta públicas também são aceitas; rascunhos não são ofertados.
@@ -77,7 +77,7 @@ Além dos testes automatizados, confira menu, download, filtros, ampliação de 
 1. Publique a nova APK em uma Release pública de `AstraryxIdle/astraryx-releases` e confirme que o arquivo `.apk` está anexado. O site prioriza esse repositório e usa o antigo só quando não há APK público válido no principal.
 2. Crie a página de notas em `updates/vX.Y.Z/index.html` e adicione ao índice.
 3. Se a nova versão tiver notas locais no portal, atualize `previewVersion` e `notesPath` em `config.js`.
-4. Sincronize `data/updates.json` e os textos editoriais da homepage, sem presumir funcionalidades ainda não lançadas.
+4. Sincronize `data/updates.json` e os textos editoriais da homepage. Para atualizar os retratos, vistas, ícones e habilidades, execute `python tools/sync-hero-media.py /caminho/para/godot` com Pillow e o checkout do jogo usado na versão correspondente.
 5. Valide links e testes. A publicação da branch `main` alimenta o GitHub Pages conforme as configurações do repositório.
 
 **Migração de endereço:** a conta GitHub e o repositório devem ser renomeados administrativamente antes de mesclar a branch de migração para `https://astraryxidle.github.io/`.
