@@ -41,7 +41,7 @@ test('illustrated notes cover both APKs and use the current universal download',
   assert.match(read('updates/v0.9.0/index.html'), /lang="pt-BR"/);
   assert.match(read('updates/v0.9.0/en.html'), /lang="en"/);
   assert.ok(home.includes('aria-labelledby="release-notes-feature-title"'));
-  assert.ok(home.includes('href="updates/v0.8.9.0/index.html">Explorar todas as novidades'));
+  assert.match(home, /href="updates\/v0\.9\.0\/index\.html"[^>]*>Explorar todas as novidades/);
   assert.ok(home.includes('Astraryx Idle 0.8.7.6'));
   const current = read('updates/v0.8.7.6/index.html');
   assert.ok(current.includes('releases/download/v0.8.7.6/Astraryx-Idle-v0.8.7.6-universal.apk'));
