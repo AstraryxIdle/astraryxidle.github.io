@@ -23,21 +23,23 @@ test('visitor can reach APK early without losing release validation', () => {
   for (const hook of ['data-release-version','data-release-status','data-release-download','data-release-notes','data-release-action','data-release-size'])
     assert.ok(home.includes(hook), 'Missing release hook: ' + hook);
   assert.match(home,/releases\.js|app\.js/);
-  assert.ok(read('config.js').includes("previewVersion: '0.8.9.0'"));
+  assert.ok(read('config.js').includes("previewVersion: '0.9.0'"));
   assert.match(read('releases.js'),/selectPublicApkRelease/);
 });
 
 test('download section offers the public Windows x64 installer alongside the Android APK', () => {
   assert.ok(home.includes('id="download-android-title"'));
   assert.ok(home.includes('id="download-windows-title"'));
-  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.9.10/Astraryx-Idle-v0.8.9.10-Setup-x64-r1.msi"'));
-  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.8.9.10/Astraryx-Idle-v0.8.9.10-universal.apk"'));
+  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.9.0/Astraryx-Idle-v0.9.0-Setup-x64-r1.msi"'));
+  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.9.0/Astraryx-Idle-v0.9.0-universal.apk"'));
   assert.match(home, /Abra o arquivo \.msi, escolha a pasta e decida se quer um atalho na área de trabalho\./);
   assert.match(read('i18n.js'), /"Baixar para Windows": "Download for Windows"/);
 });
 
 test('illustrated notes cover both APKs and use the current universal download', () => {
-  assert.ok(home.includes('class="release-notes-feature"'));
+  assert.match(home, /class="release-notes-feature"[\s\S]*?href="updates\/v0\.9\.0\/index\.html"/);
+  assert.match(read('updates/v0.9.0/index.html'), /lang="pt-BR"/);
+  assert.match(read('updates/v0.9.0/en.html'), /lang="en"/);
   assert.ok(home.includes('aria-labelledby="release-notes-feature-title"'));
   assert.ok(home.includes('href="updates/v0.8.9.0/index.html">Explorar todas as novidades'));
   assert.ok(home.includes('Astraryx Idle 0.8.7.6'));
@@ -122,7 +124,7 @@ test('progressive enhancement includes hero filters, gallery filters and searcha
 });
 
 test('homepage, historical index and current notes have no missing local href/src references', () => {
-  for (const page of ['index.html','updates/index.html','updates/v0.8.9.0/index.html','updates/v0.8.8.5/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
+  for (const page of ['index.html','updates/index.html','updates/v0.9.0/index.html','updates/v0.9.0/en.html','updates/v0.8.9.0/index.html','updates/v0.8.8.5/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
     const content=read(page);
     const links=[...content.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]);
     for (const href of links) {
@@ -143,7 +145,9 @@ test('public editorial update metadata is current, unique, and has notes pages',
     paths.add(update.path);
     assert.ok(existsSync(resolve(root,update.path)), 'Missing notes '+update.path);
   }
-  for (const [index, slug] of ['v0.8.8.5','v0.8.8.4','v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
+  assert.equal(content.updates[0].slug, 'v0.9.0');
+  assert.equal(content.updates[0].release_confirmed, true);
+  for (const [index, slug] of ['v0.8.9.0','v0.8.8.5','v0.8.8.4','v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
     assert.equal(content.updates[index + 1].slug, slug);
     assert.equal(content.updates[index + 1].release_confirmed, true);
   }
@@ -186,7 +190,7 @@ test('80900 notes use four local MP4 examples with posters and refreshed portal 
 });
 
 
-test('the homepage links to the current cinematic notes and past releases remain reachable', () => {
+test('the homepage links to the latest release notes and past releases remain reachable', () => {
   assert.ok(home.includes('class="release-notes-feature"'));
   assert.ok(history.includes('href="v0.8.6.5/index.html"'));
   assert.ok(history.includes('href="v0.8.1/index.html"'));

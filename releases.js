@@ -1,4 +1,4 @@
-import { siteConfig } from './config.js?v=20261203-v0890';
+import { siteConfig } from './config.js?v=20261209-v0900';
 import { trackEvent } from './analytics.js';
 import { translate } from './i18n.js?v=20261201-v0885';
 
@@ -35,6 +35,9 @@ function localNotesUrl(tag, config) {
   if (typeof path !== 'string') return null;
   try {
     const url = new URL(path, moduleRoot);
+    if (tag === 'v0.9.0' && globalThis.document?.documentElement?.lang === 'en') {
+      url.pathname = url.pathname.replace(/index\.html$/, 'en.html');
+    }
     // Configured notes stay inside the package; do not permit remote redirects.
     return url.href.startsWith(moduleRoot.href) ? url.href : null;
   } catch { return null; }

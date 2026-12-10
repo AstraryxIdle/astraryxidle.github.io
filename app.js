@@ -1,7 +1,16 @@
-import { mountReleases } from './releases.js?v=20261203-v0890';
+import { mountReleases } from './releases.js?v=20261209-v0900';
 import { mountAnalytics, trackEvent } from './analytics.js';
-import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261209-giro';
+import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261209-v0900';
 mountLanguagePicker();
+const syncPatchLanguage = () => {
+  const file = document.documentElement.lang === 'en' ? 'en.html' : 'index.html';
+  for (const link of document.querySelectorAll('[data-patch-notes]')) {
+    const href = new URL(link.href);
+    link.href = new URL(file, href).href;
+  }
+};
+syncPatchLanguage();
+document.addEventListener('astraforge:languagechange', syncPatchLanguage);
 mountAnalytics();
 document.addEventListener('click', event => {
   const element = event.target.closest?.('a[data-track-event]');
@@ -111,7 +120,14 @@ if (document.querySelector('[data-release-status]')) {
     const published = state.release;
     if (title) title.textContent = t('Última Release Android') + ': ' + published.tagName;
     const url = published.notesUrl || published.releaseUrl;
-    if (notes && url) { notes.href = url; notes.hidden = false; }
+    if (notes && url) {
+      notes.href = url;
+      notes.hidden = false;
+      if (published.tagName === 'v0.9.0') {
+        notes.dataset.patchNotes = '';
+        syncPatchLanguage();
+      }
+    }
     highlight.hidden = false;
   });
 }

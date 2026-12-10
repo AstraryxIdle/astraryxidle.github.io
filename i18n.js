@@ -1,5 +1,14 @@
 // Curated English copy for the public website. The original Portuguese stays in HTML.
 const english = {
+  "Crônicas da Cidadela": "Citadel Chronicles",
+  "Novo Diário de Missões, Perfil com Conquistas, chat global e resumo de Grondar.": "A new Mission Journal, Profile Achievements, global chat and Grondar’s summary.",
+  "ATUALIZAÇÃO EM DESTAQUE · V0.9.0": "FEATURED UPDATE · V0.9.0",
+  "Nova atualização · V0.9.0": "New update · V0.9.0",
+  "Atualização anterior · V0.8.9.0": "Previous update · V0.8.9.0",
+  "V0.9.0 · ANDROID E WINDOWS": "V0.9.0 · ANDROID AND WINDOWS",
+  "0.9.0 · Android e Windows": "0.9.0 · Android and Windows",
+  "Ler notas V0.9.0": "Read V0.9.0 notes",
+  "Ler notas V0.9.0 →": "Read V0.9.0 notes →",
   "Astraryx Idle v0.8.9.0. Estreia das Dungeons Infinitas, Kael e Nymeris renovados e novos golpes dos chefes da campanha.": "Astraryx Idle v0.8.9.0. Infinite Dungeons debut, with redesigned Kael and Nymeris and new moves for campaign bosses.",
   "Estreia das Dungeons Infinitas, Kael e Nymeris renovados e novos golpes dos chefes da campanha.": "Infinite Dungeons debut, with redesigned Kael and Nymeris and new moves for campaign bosses.",
   "Monte sua equipe, atravesse cinco mundos e desafie Skarnath e Nythor nas Dungeons Infinitas.": "Build your party, cross five worlds and challenge Skarnath and Nythor in Infinite Dungeons.",
