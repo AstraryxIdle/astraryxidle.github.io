@@ -30,8 +30,8 @@ test('visitor can reach APK early without losing release validation', () => {
 test('download section offers the public Windows x64 installer alongside the Android APK', () => {
   assert.ok(home.includes('id="download-android-title"'));
   assert.ok(home.includes('id="download-windows-title"'));
-  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.9.0/Astraryx-Idle-v0.9.0-Setup-x64-r1.msi"'));
-  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.9.0/Astraryx-Idle-v0.9.0-universal.apk"'));
+  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.9.0/Astraryx-Idle-v0.9.0-Setup-x64-r2.msi"'));
+  assert.ok(home.includes('href="https://github.com/AstraryxIdle/astraryx-releases/releases/download/v0.9.0.1/Astraryx-Idle-v0.9.0.1-universal.apk"'));
   assert.match(home, /Abra o arquivo \.msi, escolha a pasta e decida se quer um atalho na área de trabalho\./);
   assert.match(read('i18n.js'), /"Baixar para Windows": "Download for Windows"/);
 });
