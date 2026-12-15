@@ -23,7 +23,7 @@ test('visitor can reach APK early without losing release validation', () => {
   for (const hook of ['data-release-version','data-release-status','data-release-download','data-release-notes','data-release-action','data-release-size'])
     assert.ok(home.includes(hook), 'Missing release hook: ' + hook);
   assert.match(home,/releases\.js|app\.js/);
-  assert.ok(read('config.js').includes("previewVersion: '0.9.0'"));
+  assert.ok(read('config.js').includes("previewVersion: '0.9.0.2'"));
   assert.match(read('releases.js'),/selectPublicApkRelease/);
 });
 
@@ -37,11 +37,11 @@ test('download section offers the public Windows x64 installer alongside the And
 });
 
 test('illustrated notes cover both APKs and use the current universal download', () => {
-  assert.match(home, /class="release-notes-feature"[\s\S]*?href="updates\/v0\.9\.0\/index\.html"/);
+  assert.match(home, /class="release-notes-feature"[\s\S]*?href="updates\/brasas-e-estrelas\/index\.html"/);
   assert.match(read('updates/v0.9.0/index.html'), /lang="pt-BR"/);
   assert.match(read('updates/v0.9.0/en.html'), /lang="en"/);
   assert.ok(home.includes('aria-labelledby="release-notes-feature-title"'));
-  assert.match(home, /href="updates\/v0\.9\.0\/index\.html"[^>]*>Explorar todas as novidades/);
+  assert.match(home, /href="updates\/brasas-e-estrelas\/index\.html"[^>]*>Explorar todas as novidades/);
   assert.ok(home.includes('Astraryx Idle 0.8.7.6'));
   const current = read('updates/v0.8.7.6/index.html');
   assert.ok(current.includes('releases/download/v0.8.7.6/Astraryx-Idle-v0.8.7.6-universal.apk'));
@@ -137,14 +137,17 @@ test('homepage, historical index and current notes have no missing local href/sr
   }
 });
 
-test('the bilingual preview is separate from published releases and installers', () => {
-  const { preview, updates } = JSON.parse(read('data/updates.json'));
-  assert.equal(preview.status, 'preview');
-  assert.equal(preview.release_confirmed, false);
-  assert.ok(updates.every(entry => entry.slug !== preview.slug));
-  assert.ok(home.includes(`href="${preview.path}" data-patch-notes`));
-  assert.ok(history.includes(`href="${preview.slug}/index.html" data-patch-notes`));
-  for (const [file, language, other] of [[preview.path, 'pt-BR', 'en.html'], [preview.path_en, 'en', 'index.html']]) {
+test('the latest bilingual notes match the published beta', () => {
+  const { updates: [latest] } = JSON.parse(read('data/updates.json'));
+  assert.equal(latest.status, 'published_beta');
+  assert.equal(latest.version, '0.9.0.2');
+  for (const page of [home, history]) {
+    assert.ok(page.includes('Ler notas V0.9.0.2'));
+    assert.ok(!page.includes('PRÉVIA · EM OTIMIZAÇÃO'));
+  }
+  assert.ok(home.includes(`href="${latest.path}" data-patch-notes`));
+  assert.ok(history.includes(`href="${latest.slug}/index.html" data-patch-notes`));
+  for (const [file, language, other] of [[latest.path, 'pt-BR', 'en.html'], [latest.path_en, 'en', 'index.html']]) {
     const html = read(file);
     assert.ok(html.includes(`<html lang="${language}">`));
     assert.ok(html.includes(`href="${other}"`));
@@ -167,9 +170,9 @@ test('public editorial update metadata is current, unique, and has notes pages',
     paths.add(update.path);
     assert.ok(existsSync(resolve(root,update.path)), 'Missing notes '+update.path);
   }
-  assert.equal(content.updates[0].slug, 'v0.9.0');
+  assert.equal(content.updates[0].slug, 'brasas-e-estrelas');
   assert.equal(content.updates[0].release_confirmed, true);
-  for (const [index, slug] of ['v0.8.9.0','v0.8.8.5','v0.8.8.4','v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
+  for (const [index, slug] of ['v0.9.0','v0.8.9.0','v0.8.8.5','v0.8.8.4','v0.8.8.0','v0.8.7.7','v0.8.7.6','v0.8.7.5','v0.8.7.4','v0.8.7.3','v0.8.7.2','v0.8.7.1','v0.8.7.0','v0.8.6.9','v0.8.6.5','v0.8.6.4','v0.8.6.3','v0.8.6','v0.8.2'].entries()) {
     assert.equal(content.updates[index + 1].slug, slug);
     assert.equal(content.updates[index + 1].release_confirmed, true);
   }

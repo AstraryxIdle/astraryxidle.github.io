@@ -1,16 +1,21 @@
 {
   "schema_version": 1,
   "locale": "pt-BR",
-  "preview": {
-    "slug": "brasas-e-estrelas",
-    "title": "Brasas e Estrelas",
-    "status": "preview",
-    "release_confirmed": false,
-    "document_date": "2026-12-14",
-    "path": "updates/brasas-e-estrelas/index.html",
-    "path_en": "updates/brasas-e-estrelas/en.html"
-  },
   "updates": [
+    {
+      "version": "0.9.0.2",
+      "slug": "brasas-e-estrelas",
+      "title": "Brasas e Estrelas",
+      "title_origin": "Notas ilustradas da versão oficial",
+      "summary": "Conheça a nova Loja da Cidadela, as animações dos heróis e as mudanças na formação da equipe.",
+      "status": "published_beta",
+      "status_label": "Beta pública para Android e Windows",
+      "release_confirmed": true,
+      "document_date": "2026-12-15",
+      "path": "updates/brasas-e-estrelas/index.html",
+      "published_at": "2026-12-15T03:28:48Z",
+      "path_en": "updates/brasas-e-estrelas/en.html"
+    },
     {
       "version": "0.9.0",
       "slug": "v0.9.0",

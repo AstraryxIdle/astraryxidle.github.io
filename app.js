@@ -1,6 +1,6 @@
-import { mountReleases } from './releases.js?v=20261209-v0900';
+import { mountReleases } from './releases.js?v=20261215-v0902';
 import { mountAnalytics, trackEvent } from './analytics.js';
-import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261214-preview';
+import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261215-v0902';
 mountLanguagePicker();
 const syncPatchLanguage = () => {
   const file = document.documentElement.lang === 'en' ? 'en.html' : 'index.html';
@@ -123,7 +123,7 @@ if (document.querySelector('[data-release-status]')) {
     if (notes && url) {
       notes.href = url;
       notes.hidden = false;
-      if (published.tagName === 'v0.9.0') {
+      if (['v0.9.0.2', 'v0.9.0'].includes(published.tagName)) {
         notes.dataset.patchNotes = '';
         syncPatchLanguage();
       }
