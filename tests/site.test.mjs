@@ -124,7 +124,7 @@ test('progressive enhancement includes hero filters, gallery filters and searcha
 });
 
 test('homepage, historical index and current notes have no missing local href/src references', () => {
-  for (const page of ['index.html','updates/index.html','updates/v0.9.0/index.html','updates/v0.9.0/en.html','updates/v0.8.9.0/index.html','updates/v0.8.8.5/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
+  for (const page of ['index.html','updates/index.html','updates/brasas-e-estrelas/index.html','updates/brasas-e-estrelas/en.html','updates/v0.9.0/index.html','updates/v0.9.0/en.html','updates/v0.8.9.0/index.html','updates/v0.8.8.5/index.html','updates/v0.8.8.4/index.html','updates/v0.8.7.5/index.html','updates/v0.8.7.4/index.html','updates/v0.8.7.3/index.html','updates/v0.8.7.2/index.html']) {
     const content=read(page);
     const links=[...content.matchAll(/(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]);
     for (const href of links) {
@@ -134,6 +134,28 @@ test('homepage, historical index and current notes have no missing local href/sr
       assert.ok(absolute.startsWith(root), 'URL leaves repository: '+href);
       assert.ok(existsSync(absolute), 'Missing '+href+' in '+page);
     }
+  }
+});
+
+test('the bilingual preview is separate from published releases and installers', () => {
+  const { preview, updates } = JSON.parse(read('data/updates.json'));
+  assert.equal(preview.status, 'preview');
+  assert.equal(preview.release_confirmed, false);
+  assert.ok(updates.every(entry => entry.slug !== preview.slug));
+  assert.ok(home.includes(`href="${preview.path}" data-patch-notes`));
+  assert.ok(history.includes(`href="${preview.slug}/index.html" data-patch-notes`));
+  for (const [file, language, other] of [[preview.path, 'pt-BR', 'en.html'], [preview.path_en, 'en', 'index.html']]) {
+    const html = read(file);
+    assert.ok(html.includes(`<html lang="${language}">`));
+    assert.ok(html.includes(`href="${other}"`));
+    assert.doesNotMatch(html, /releases\/download|\.apk\b|\.msi\b/i);
+    const ids = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, 6);
+    for (const id of ids) assert.ok(html.includes(`href="#${id}"`));
+    assert.equal((html.match(/class="shot"/g) || []).length, 8);
+    assert.equal((html.match(/class="viewer /g) || []).length, 2);
+    const social = html.match(/property="og:image" content="https:\/\/astraryxidle\.github\.io\/([^"]+)"/);
+    assert.ok(social && existsSync(resolve(root, social[1])));
   }
 });
 

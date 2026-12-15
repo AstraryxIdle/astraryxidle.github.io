@@ -1,6 +1,15 @@
 {
   "schema_version": 1,
   "locale": "pt-BR",
+  "preview": {
+    "slug": "brasas-e-estrelas",
+    "title": "Brasas e Estrelas",
+    "status": "preview",
+    "release_confirmed": false,
+    "document_date": "2026-12-14",
+    "path": "updates/brasas-e-estrelas/index.html",
+    "path_en": "updates/brasas-e-estrelas/en.html"
+  },
   "updates": [
     {
       "version": "0.9.0",

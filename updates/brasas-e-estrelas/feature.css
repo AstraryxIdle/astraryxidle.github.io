@@ -1,0 +1,20 @@
+.portal-home .preview-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 12px; min-height: 44px;
+  font-size: .95rem; font-weight: 600; color: #ffdb98;
+}
+.portal-home .preview-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.update-card.preview-card {
+  display: grid; grid-column: 1 / -1; padding: 0;
+  grid-template-columns: 45% 1fr; align-items: stretch; text-align: left; overflow: hidden;
+}
+.preview-card > img { width: 100%; height: 100%; object-fit: cover; object-position: 24% center; }
+.preview-card > div { padding: clamp(20px,3vw,42px); align-self: center; }
+.preview-card :is(h2,h3) { color: #fff0cc; font-size: clamp(1.8rem,3vw,2.9rem); margin: 10px 0; }
+.preview-card p { margin: 0 0 12px; }
+.preview-card .button { min-height: 44px; }
+@media (max-width: 740px) {
+  .update-card.preview-card { grid-template-columns: 1fr; }
+  .preview-card > img { height: auto; }
+  .portal-home .preview-link { font-size: .88rem; }
+}

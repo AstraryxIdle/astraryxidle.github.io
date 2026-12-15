@@ -1,6 +1,6 @@
 import { mountReleases } from './releases.js?v=20261209-v0900';
 import { mountAnalytics, trackEvent } from './analytics.js';
-import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261209-v0900';
+import { mountLanguagePicker, t, translateSubtree } from './i18n.js?v=20261214-preview';
 mountLanguagePicker();
 const syncPatchLanguage = () => {
   const file = document.documentElement.lang === 'en' ? 'en.html' : 'index.html';
@@ -176,7 +176,10 @@ if (updateSearch) {
       card.hidden = !matches;
       if (matches) visible++;
     }
-    if (message) message.textContent = visible ? visible + ' ' + t('atualizações encontradas') : t('Nenhuma atualização encontrada');
+    if (message) {
+      const label = visible === 1 ? 'atualização encontrada' : 'atualizações encontradas';
+      message.textContent = visible ? visible + ' ' + t(label) : t('Nenhuma atualização encontrada');
+    }
   };
   updateSearch.addEventListener('input', search);
   search();

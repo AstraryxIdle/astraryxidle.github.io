@@ -1,5 +1,12 @@
 // Curated English copy for the public website. The original Portuguese stays in HTML.
 const english = {
+  "Brasas e Estrelas": "Embers and Stars",
+  "Prévia da atualização · Brasas e Estrelas": "Patch preview · Embers and Stars",
+  "Ler a prévia": "Read the preview",
+  "PRÉVIA · EM OTIMIZAÇÃO": "PREVIEW · OPTIMIZATION IN PROGRESS",
+  "Prévia de Brasas e Estrelas e histórico de atualizações de Astraryx Idle.": "Embers and Stars preview and Astraryx Idle update history.",
+  "Conheça a próxima atualização e consulte as notas das versões anteriores.": "Explore the next update and browse patch notes from previous versions.",
+  "Dorrik, Mira e Vaelor em destaque. Veja as novidades do login, da Loja, da formação, dos atributos, das habilidades e da HUD.": "Featuring Dorrik, Mira and Vaelor. See what’s new in the login screen, Shop, formations, attributes, skills and HUD.",
   "Crônicas da Cidadela": "Citadel Chronicles",
   "Novo Diário de Missões, Perfil com Conquistas, chat global e resumo de Grondar.": "A new Mission Journal, Profile Achievements, global chat and Grondar’s summary.",
   "ATUALIZAÇÃO EM DESTAQUE · V0.9.0": "FEATURED UPDATE · V0.9.0",
@@ -948,6 +955,7 @@ const english = {
   "← Anterior": "← Previous",
   "Próxima →": "Next →",
   "capturas": "screenshots",
+  "atualização encontrada": "update found",
   "atualizações encontradas": "updates found",
   "Nenhuma atualização encontrada": "No updates found",
   "V0.5.3 Beta — Registro histórico | Astraryx Idle": "V0.5.3 Beta — Historical Record | Astraryx Idle",
